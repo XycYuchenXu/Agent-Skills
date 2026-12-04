@@ -25,11 +25,10 @@
 > 一份申报书、一次代码审查——而不是按任务或产品打包。因此同一条规则只写一次，跨任务复用，
 > 也不会因为新增一个场景就要复制一份技能。
 
-> [!WARNING]
-> **开源状态：准备中，尚未发布。** 113 个技能中 112 个可公开分发，1 个含 NC/SA 条款需标注，
-> 1 处技能文件含他人个人路径。完整清单与解除步骤见
-> **[docs/OPEN-SOURCE-READINESS.md](docs/OPEN-SOURCE-READINESS.md)**。
-> 在此之前，请勿把本仓库内容用于对外发布或商业分发。
+> [!IMPORTANT]
+> **已公开发布**：<https://github.com/XycYuchenXu/Agent-Skills>。
+> 113 个技能中 112 个可自由再分发；`intro-drafter` 标注为 CC-BY-NC-SA 4.0（不可商用）。
+> 仓库不含专有许可内容，许可明细见 [docs/license-matrix.md](docs/license-matrix.md)。
 
 ## <a id="why"></a>🎯 为什么是 113 个
 
