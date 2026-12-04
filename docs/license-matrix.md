@@ -4,14 +4,16 @@
 
 | 状态 | 数量 | 含义 |
 |:--|--:|:--|
-| `ok` | 112 | 可随仓库公开分发（保留署名） |
-| `restricted` | 1 | 含不可商用或 SA 条款：可公开但须显著标注 |
+| `ok` | 110 | 可随仓库公开分发（保留署名） |
+| `restricted` | 3 | 含不可商用或 SA 条款：可公开但须显著标注 |
 | `needs-review` | 0 | 许可不明：公开前需人工确认 |
 | `blocked` | 0 | 无再分发授权：公开前必须移除或取得许可 |
 
 | 技能 | 分类 | 来源 | SPDX | 再分发 | 要求 |
 |:--|:--|:--|:--|:--|:--|
-| `intro-drafter` | 02_Manuscript_and_LaTeX | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
+| `intro-drafter` | 02_Manuscript_and_LaTeX | hkust | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
+| `pre-submission-reviewer` | 03_Review_and_Rebuttal | hkust | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
+| `idea-evaluator` | 04_Literature_and_Research_Design | hkust | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `academic-writing-standards` | 01_Text_Editing_Primitives | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |
 | `claim-calibration` | 01_Text_Editing_Primitives | deslop | MIT | `ok` | MIT：保留版权与许可全文 |
 | `de-ai-tone` | 01_Text_Editing_Primitives | lieflat | MIT | `ok` | MIT：保留版权与许可全文 |
@@ -37,7 +39,6 @@
 | `theory-paper-writing` | 02_Manuscript_and_LaTeX | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |
 | `academic-paper-reviewer` | 03_Review_and_Rebuttal | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |
 | `peer-review` | 03_Review_and_Rebuttal | kdense | MIT | `ok` | MIT：保留版权与许可全文 |
-| `pre-submission-reviewer` | 03_Review_and_Rebuttal | local | CC-BY-4.0 | `ok` | CC BY 4.0：保留署名与许可链接 |
 | `rebuttal-guidance` | 03_Review_and_Rebuttal | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |
 | `rebuttal-response` | 03_Review_and_Rebuttal | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |
 | `submission-audit` | 03_Review_and_Rebuttal | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |
@@ -47,7 +48,6 @@
 | `claim-source-verification` | 04_Literature_and_Research_Design | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |
 | `deep-research` | 04_Literature_and_Research_Design | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |
 | `hypothesis-formulation` | 04_Literature_and_Research_Design | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |
-| `idea-evaluator` | 04_Literature_and_Research_Design | local | CC-BY-4.0 | `ok` | CC BY 4.0：保留署名与许可链接 |
 | `literature-review` | 04_Literature_and_Research_Design | kdense | MIT | `ok` | MIT：保留版权与许可全文 |
 | `literature-search-arxiv` | 04_Literature_and_Research_Design | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |
 | `literature-search-openalex` | 04_Literature_and_Research_Design | local | MIT | `ok` | 沿用仓库 MIT；无需额外署名 |

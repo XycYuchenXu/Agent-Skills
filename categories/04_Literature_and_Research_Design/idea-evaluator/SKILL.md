@@ -2,7 +2,7 @@
 name: idea-evaluator
 description: 'MANDATORY / ALWAYS use to stress-test and score research ideas/hypotheses from a PI perspective (5-dimension framework, lifecycle, fatal-flaws audit) before committing scope. Triggers: evaluate idea, 课题评估, 点子把关, 研究可行性.'
 description_zh: 课题评估 点子把关 导师级评估 研究可行性评估
-license: CC-BY-4.0
+license: CC-BY-NC-SA-4.0
 ---
 # Idea Evaluator
 
@@ -317,3 +317,7 @@ Top three actions to take first:
 1. ...
 2. ...
 3. ...
+
+## 来源
+
+本技能内容来自 [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) 的 `idea-evaluator` 技能，Copyright (c) 2026 Yuyu Luo (methodology) and contributors，按 **CC BY-NC-SA 4.0** 使用：不可商用；改编作品须以相同许可共享；本仓库保留该限制，完整说明见 `docs/THIRD_PARTY_NOTICES.md` §1.6。

@@ -2,7 +2,7 @@
 name: pre-submission-reviewer
 description: 'MANDATORY / ALWAYS use for 5-dimension pre-submission manuscript audits (macro narrative, micro prose, evidence integrity, math rigor, LaTeX/figure formatting) before deadlines. Triggers: pre-submission review, 投稿前预审, 投递前自查.'
 description_zh: 投稿前预审 论文提交前全面审查 投递前自查
-license: CC-BY-4.0
+license: CC-BY-NC-SA-4.0
 ---
 # Pre-Submission Reviewer
 
@@ -336,3 +336,7 @@ and the delivered review stays free of internal checking rituals.
 
 ### Submission recommendation
 - <Ready to submit | Needs 1-2 days more work | Needs major revision before submission>
+
+## 来源
+
+本技能内容来自 [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) 的 `pre-submission-reviewer` 技能，Copyright (c) 2026 Yuyu Luo (methodology) and contributors，按 **CC BY-NC-SA 4.0** 使用：不可商用；改编作品须以相同许可共享；本仓库保留该限制，完整说明见 `docs/THIRD_PARTY_NOTICES.md` §1.6。

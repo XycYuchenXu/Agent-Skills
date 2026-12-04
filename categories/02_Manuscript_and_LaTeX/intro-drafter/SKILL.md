@@ -204,3 +204,7 @@ support is needed.
 Follow an explicit language request first; a named Chinese journal or
 Chinese thesis means Chinese prose; otherwise default to English. Never
 infer the output language from the language of the user's message.
+
+## 来源
+
+本技能内容来自 [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) 的 `intro-drafter` 技能，Copyright (c) 2026 Yuyu Luo (methodology) and contributors，按 **CC BY-NC-SA 4.0** 使用：不可商用；改编作品须以相同许可共享；本仓库保留该限制，完整说明见 `docs/THIRD_PARTY_NOTICES.md` §1.6。

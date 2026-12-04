@@ -27,7 +27,7 @@
 
 > [!IMPORTANT]
 > **已公开发布**：<https://github.com/XycYuchenXu/Agent-Skills>。
-> 113 个技能中 112 个可自由再分发；`intro-drafter` 标注为 CC-BY-NC-SA 4.0（不可商用）。
+> 113 个技能中 110 个可自由再分发；3 个来自 HKUSTDial/Supervisor-Skills 的技能标注为 CC BY-NC-SA 4.0（不可商用，改编须同许可）。
 > 仓库不含专有许可内容，许可明细见 [docs/license-matrix.md](docs/license-matrix.md)。
 
 ## <a id="why"></a>🎯 为什么是 113 个
@@ -273,14 +273,14 @@ python3 scripts/prepublish_scan.py                # 个人信息 / 专有许可 
 ## <a id="provenance"></a>📚 来源与许可
 
 > 完整逐技能归属（作者、许可原文、历史上游）见 **[docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md)**。
-> 113 个技能中 **30 个**可核实到公开上游或署名作者，**83 个**为本仓库原创 / 整理。
+> 113 个技能中 **33 个**可核实到公开上游或署名作者，**80 个**为本仓库原创 / 整理。
 
 | # | 分类 | 上游来源（技能数） |
 |:--:|:--|:--|
 | 01 | `Text_Editing_Primitives` | [skill-deslop](https://github.com/stephenturner/skill-deslop) 8 · [anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) 1 · [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) 1 · 本地 4 |
-| 02 | `Manuscript_and_LaTeX` | 本地原创 10 |
-| 03 | `Review_and_Rebuttal` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 1 · 本地 5 |
-| 04 | `Literature_and_Research_Design` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 5 · [nature-skills](https://github.com/ftdq/nature-skills) 1 · 本地 8 |
+| 02 | `Manuscript_and_LaTeX` | [HKUSTDial](https://github.com/HKUSTDial/Supervisor-Skills) 1 · 本地 9 |
+| 03 | `Review_and_Rebuttal` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 1 · [HKUSTDial](https://github.com/HKUSTDial/Supervisor-Skills) 1 · 本地 4 |
+| 04 | `Literature_and_Research_Design` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 5 · [nature-skills](https://github.com/ftdq/nature-skills) 1 · [HKUSTDial](https://github.com/HKUSTDial/Supervisor-Skills) 1 · 本地 7 |
 | 05 | `Statistics_and_Math_Theory` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 2 · 本地 10 |
 | 06 | `Econometrics_and_Causal_Inference` | 本地原创 11 |
 | 07 | `Statistical_Computing_and_ML` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 5 · 署名作者 1 · 本地 3 |
@@ -295,6 +295,7 @@ python3 scripts/prepublish_scan.py                # 个人信息 / 专有许可 
 | [ftdq/nature-skills](https://github.com/ftdq/nature-skills) | MIT | 2 | Nature 系列读写 |
 | Clayton Young / Superior Byte Works | 署名 | 2 | 无公开仓库，只署名 |
 | [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) | MIT | 1 | 去 AI 味证据层 |
+| [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | **CC BY-NC-SA 4.0** | 3 | 引言架构、想法评估、投稿前自审（不可商用） |
 | [anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) | MIT | 1 | 去防御性写作 |
 | 本仓库原创 / 整理 | 本仓库 MIT | 77 | 方法与流程类技能 |
 
@@ -323,8 +324,8 @@ python3 scripts/audit_provenance.py --local   # 只看无上游声明的技能
 
 | 项 | 状态 |
 |---|---|
-| 可公开分发 | **112 / 113** |
-| 含 NC / SA（可公开但须标注） | 1：`intro-drafter`（CC-BY-NC-SA-4.0） |
+| 可公开分发 | **110 / 113** |
+| 含 NC / SA（可公开但须标注） | 3：`intro-drafter` `idea-evaluator` `pre-submission-reviewer`（CC BY-NC-SA 4.0） |
 | 专有许可（不可再分发） | **0** |
 | 个人信息 | 1 处：`nature-reader/evals` 中的他人绝对路径 |
 | 工程就绪 | 许可清单、扫描器、CI、治理文件、引用信息均已就位 |
@@ -357,6 +358,7 @@ python3 scripts/check_docs.py                # 文档一致性
 | 文本编辑基元（8 项） | [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) |
 | 去 AI 味的语料与证据层 | [larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) |
 | 语体划分思路参考（无原文再分发） | [voidborne-d/humanize-chinese](https://github.com/voidborne-d/humanize-chinese) |
+| 引言架构 · 想法评估 · 投稿前自审（3 项，CC BY-NC-SA 4.0） | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) |
 | 去防御性 / 审计式写作 | [Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) |
 | 学术写作 · 文献 · 统计计算（16 项） | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) |
 | Nature 系列读写（2 项） | [ftdq/nature-skills](https://github.com/ftdq/nature-skills) |

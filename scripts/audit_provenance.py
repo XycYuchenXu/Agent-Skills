@@ -55,6 +55,8 @@ SUITES = {
     "lieflat": ({"de-ai-tone"}, "https://github.com/larashero3-dotcom/lieflat-less-ai-tone", "MIT"),
     "imbad": ({"academic-research-suite"},
               "https://github.com/Imbad0202/academic-research-skills", "CC BY-NC 4.0"),
+    "hkust": ({"intro-drafter", "idea-evaluator", "pre-submission-reviewer"},
+              "https://github.com/HKUSTDial/Supervisor-Skills", "CC BY-NC-SA 4.0"),
     "anti-defensive": ({"stance-and-posture-repair"},
                        "https://github.com/Kiterlin/anti-defensive-writing", "MIT"),
 }

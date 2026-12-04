@@ -33,6 +33,7 @@ SUITE_POLICY = {
     "deslop":         ("MIT",         "ok",           "随附 stephenturner 版权与 MIT 全文"),
     "nature-ftdq":    ("MIT",         "ok",           "随附 ftdq 版权与 MIT 全文"),
     "lieflat":        ("MIT",         "ok",           "随附 shiujan 版权与 MIT 全文"),
+    "hkust":          ("CC-BY-NC-SA-4.0", "restricted",  "不可商用；改编须同许可；须署名 Yuyu Luo"),
     "anti-defensive": ("MIT",         "ok",           "随附 Kiterlin 版权与 MIT 全文"),
     "clayton":        ("NOASSERTION", "needs-review", "仅署名，无公开许可文本；需作者确认或移除"),
 }

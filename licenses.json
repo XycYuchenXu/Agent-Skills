@@ -2,8 +2,8 @@
  "generated_by": "scripts/audit_licenses.py",
  "schema_version": 1,
  "counts": {
-  "ok": 112,
-  "restricted": 1
+  "ok": 110,
+  "restricted": 3
  },
  "skills": [
   {
@@ -159,7 +159,7 @@
   {
    "name": "intro-drafter",
    "category": "02_Manuscript_and_LaTeX",
-   "source": "local",
+   "source": "hkust",
    "declared_license": "CC-BY-NC-SA-4.0",
    "spdx": "CC-BY-NC-SA-4.0",
    "redistribution": "restricted",
@@ -269,12 +269,12 @@
   {
    "name": "pre-submission-reviewer",
    "category": "03_Review_and_Rebuttal",
-   "source": "local",
-   "declared_license": "CC-BY-4.0",
-   "spdx": "CC-BY-4.0",
-   "redistribution": "ok",
-   "requirement": "CC BY 4.0：保留署名与许可链接",
-   "notes": "declared: CC-BY-4.0"
+   "source": "hkust",
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "rebuttal-guidance",
@@ -369,12 +369,12 @@
   {
    "name": "idea-evaluator",
    "category": "04_Literature_and_Research_Design",
-   "source": "local",
-   "declared_license": "CC-BY-4.0",
-   "spdx": "CC-BY-4.0",
-   "redistribution": "ok",
-   "requirement": "CC BY 4.0：保留署名与许可链接",
-   "notes": "declared: CC-BY-4.0"
+   "source": "hkust",
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "literature-review",

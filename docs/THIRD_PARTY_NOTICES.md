@@ -37,20 +37,26 @@ Nature 系列论文写作、阅读与组会汇报技能。
 
 `stance-and-posture-repair`
 
+### 1.6 [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) — **CC BY-NC-SA 4.0** — 3 个技能
+
+Copyright (c) 2026 Yuyu Luo (methodology) and contributors。**不可商用**；改编作品须以相同许可共享；须保留署名。
+
+`intro-drafter` `idea-evaluator` `pre-submission-reviewer`
+
 ## 2. 仅署名、无公开仓库（1 位作者 / 2 个技能）
 
 Clayton Young / Superior Byte Works, LLC（@borealBytes）：`diagrams-as-code` `timesfm-forecasting`。
 仅署名、无公开仓库，不臆造链接。
 
-## 3. 本仓库原创 / 整理（83 个）
+## 3. 本仓库原创 / 整理（80 个）
 
 **01_Text_Editing_Primitives**（4）：`academic-writing-standards` `register-conversion` `text-edit-contract` `write-scientific-manuscript`
 
-**02_Manuscript_and_LaTeX**（10）：`draft-marker-discipline` `intro-drafter` `latex-math-notation-standards` `latex-source-editing` `latex-table-formatting` `manuscript-optimizer` `math-writing-practice` `ml-paper-writing` `paper-spine` `theory-paper-writing`
+**02_Manuscript_and_LaTeX**（9）：`draft-marker-discipline` `latex-math-notation-standards` `latex-source-editing` `latex-table-formatting` `manuscript-optimizer` `math-writing-practice` `ml-paper-writing` `paper-spine` `theory-paper-writing`
 
-**03_Review_and_Rebuttal**（5）：`academic-paper-reviewer` `pre-submission-reviewer` `rebuttal-guidance` `rebuttal-response` `submission-audit`
+**03_Review_and_Rebuttal**（4）：`academic-paper-reviewer` `rebuttal-guidance` `rebuttal-response` `submission-audit`
 
-**04_Literature_and_Research_Design**（8）：`ablation-studies-guide` `citation-verifier` `claim-source-verification` `deep-research` `hypothesis-formulation` `idea-evaluator` `literature-search-arxiv` `literature-search-openalex`
+**04_Literature_and_Research_Design**（7）：`ablation-studies-guide` `citation-verifier` `claim-source-verification` `deep-research` `hypothesis-formulation` `literature-search-arxiv` `literature-search-openalex`
 
 **05_Statistics_and_Math_Theory**（10）：`formula-derivation` `identification-proofs` `proof-architect` `proof-writer` `stat-result-validator` `statistical-experimental-evaluation` `statistical-method-design` `statistical-problem-formulation` `statistical-reporting` `statistical-theory-analysis`
 

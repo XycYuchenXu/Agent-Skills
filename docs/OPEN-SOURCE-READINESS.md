@@ -14,8 +14,8 @@
 | 维度 | 值 |
 |---|---|
 | 技能 | 113 |
-| 可自由再分发 | 112 |
-| 含 NC / SA（可公开但须标注） | 1：`intro-drafter`（CC-BY-NC-SA-4.0） |
+| 可自由再分发 | 110 |
+| 含 NC / SA（可公开但须标注） | 3：`intro-drafter` `idea-evaluator` `pre-submission-reviewer`（CC BY-NC-SA 4.0，源自 HKUSTDial/Supervisor-Skills） |
 | 专有许可 | 0 |
 | 个人信息 | 0 |
 
