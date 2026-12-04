@@ -1,0 +1,1140 @@
+{
+ "generated_by": "scripts/audit_licenses.py",
+ "schema_version": 1,
+ "counts": {
+  "ok": 112,
+  "restricted": 1
+ },
+ "skills": [
+  {
+   "name": "academic-writing-standards",
+   "category": "01_Text_Editing_Primitives",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "claim-calibration",
+   "category": "01_Text_Editing_Primitives",
+   "source": "deslop",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "de-ai-tone",
+   "category": "01_Text_Editing_Primitives",
+   "source": "lieflat",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "heading-and-list-hygiene",
+   "category": "01_Text_Editing_Primitives",
+   "source": "deslop",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "lexicon-deflation",
+   "category": "01_Text_Editing_Primitives",
+   "source": "deslop",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "paragraph-opening-repair",
+   "category": "01_Text_Editing_Primitives",
+   "source": "deslop",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "punctuation-discipline",
+   "category": "01_Text_Editing_Primitives",
+   "source": "deslop",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "register-conversion",
+   "category": "01_Text_Editing_Primitives",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "rhetoric-repair",
+   "category": "01_Text_Editing_Primitives",
+   "source": "deslop",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "sentence-chain-repair",
+   "category": "01_Text_Editing_Primitives",
+   "source": "deslop",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "sentence-syntax-repair",
+   "category": "01_Text_Editing_Primitives",
+   "source": "deslop",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "stance-and-posture-repair",
+   "category": "01_Text_Editing_Primitives",
+   "source": "anti-defensive",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "text-edit-contract",
+   "category": "01_Text_Editing_Primitives",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "write-scientific-manuscript",
+   "category": "01_Text_Editing_Primitives",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "draft-marker-discipline",
+   "category": "02_Manuscript_and_LaTeX",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "intro-drafter",
+   "category": "02_Manuscript_and_LaTeX",
+   "source": "local",
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
+  },
+  {
+   "name": "latex-math-notation-standards",
+   "category": "02_Manuscript_and_LaTeX",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "latex-source-editing",
+   "category": "02_Manuscript_and_LaTeX",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "latex-table-formatting",
+   "category": "02_Manuscript_and_LaTeX",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "manuscript-optimizer",
+   "category": "02_Manuscript_and_LaTeX",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "math-writing-practice",
+   "category": "02_Manuscript_and_LaTeX",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "ml-paper-writing",
+   "category": "02_Manuscript_and_LaTeX",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "paper-spine",
+   "category": "02_Manuscript_and_LaTeX",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "theory-paper-writing",
+   "category": "02_Manuscript_and_LaTeX",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "academic-paper-reviewer",
+   "category": "03_Review_and_Rebuttal",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "peer-review",
+   "category": "03_Review_and_Rebuttal",
+   "source": "kdense",
+   "declared_license": "MIT license",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT license"
+  },
+  {
+   "name": "pre-submission-reviewer",
+   "category": "03_Review_and_Rebuttal",
+   "source": "local",
+   "declared_license": "CC-BY-4.0",
+   "spdx": "CC-BY-4.0",
+   "redistribution": "ok",
+   "requirement": "CC BY 4.0：保留署名与许可链接",
+   "notes": "declared: CC-BY-4.0"
+  },
+  {
+   "name": "rebuttal-guidance",
+   "category": "03_Review_and_Rebuttal",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "rebuttal-response",
+   "category": "03_Review_and_Rebuttal",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "submission-audit",
+   "category": "03_Review_and_Rebuttal",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "ablation-studies-guide",
+   "category": "04_Literature_and_Research_Design",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "citation-management",
+   "category": "04_Literature_and_Research_Design",
+   "source": "kdense",
+   "declared_license": "MIT License",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT License"
+  },
+  {
+   "name": "citation-verifier",
+   "category": "04_Literature_and_Research_Design",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "claim-source-verification",
+   "category": "04_Literature_and_Research_Design",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "deep-research",
+   "category": "04_Literature_and_Research_Design",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "hypothesis-formulation",
+   "category": "04_Literature_and_Research_Design",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "idea-evaluator",
+   "category": "04_Literature_and_Research_Design",
+   "source": "local",
+   "declared_license": "CC-BY-4.0",
+   "spdx": "CC-BY-4.0",
+   "redistribution": "ok",
+   "requirement": "CC BY 4.0：保留署名与许可链接",
+   "notes": "declared: CC-BY-4.0"
+  },
+  {
+   "name": "literature-review",
+   "category": "04_Literature_and_Research_Design",
+   "source": "kdense",
+   "declared_license": "MIT license",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT license"
+  },
+  {
+   "name": "literature-search-arxiv",
+   "category": "04_Literature_and_Research_Design",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "literature-search-openalex",
+   "category": "04_Literature_and_Research_Design",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "nature-reader",
+   "category": "04_Literature_and_Research_Design",
+   "source": "nature-ftdq",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "随附 ftdq 版权与 MIT 全文",
+   "notes": ""
+  },
+  {
+   "name": "paper-lookup",
+   "category": "04_Literature_and_Research_Design",
+   "source": "kdense",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "随附 K-Dense 版权与 MIT 全文",
+   "notes": ""
+  },
+  {
+   "name": "pyzotero",
+   "category": "04_Literature_and_Research_Design",
+   "source": "kdense",
+   "declared_license": "MIT License",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT License"
+  },
+  {
+   "name": "scientific-critical-thinking",
+   "category": "04_Literature_and_Research_Design",
+   "source": "kdense",
+   "declared_license": "MIT license",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT license"
+  },
+  {
+   "name": "formula-derivation",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "identification-proofs",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "proof-architect",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "proof-writer",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "stat-result-validator",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "statistical-analysis",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "kdense",
+   "declared_license": "MIT license",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT license"
+  },
+  {
+   "name": "statistical-experimental-evaluation",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "statistical-method-design",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "statistical-problem-formulation",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "statistical-reporting",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "statistical-theory-analysis",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "sympy",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "kdense",
+   "declared_license": "https://github.com/sympy/sympy/blob/master/LICENSE",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "随附 K-Dense 版权与 MIT 全文",
+   "notes": "declared: https://github.com/sympy/sympy/blob/master/LICENSE"
+  },
+  {
+   "name": "aer-replication",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "causal-inference-mixtape",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "did-analysis",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "event-studies",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "full-empirical-analysis-python",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "full-empirical-analysis-r",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "iv-estimation",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "p-hacking-immunization",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "panel-data",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "rdd-analysis",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "synthetic-control",
+   "category": "06_Econometrics_and_Causal_Inference",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "aeon",
+   "category": "07_Statistical_Computing_and_ML",
+   "source": "kdense",
+   "declared_license": "BSD-3-Clause license",
+   "spdx": "BSD-3-Clause",
+   "redistribution": "ok",
+   "requirement": "BSD-3-Clause：保留版权与许可全文",
+   "notes": "declared: BSD-3-Clause license"
+  },
+  {
+   "name": "optimize-for-gpu",
+   "category": "07_Statistical_Computing_and_ML",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "parallel-computing",
+   "category": "07_Statistical_Computing_and_ML",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "pymc",
+   "category": "07_Statistical_Computing_and_ML",
+   "source": "kdense",
+   "declared_license": "Apache License, Version 2.0",
+   "spdx": "Apache-2.0",
+   "redistribution": "ok",
+   "requirement": "Apache-2.0：保留 NOTICE 与许可全文",
+   "notes": "declared: Apache License, Version 2.0"
+  },
+  {
+   "name": "pytorch-lightning",
+   "category": "07_Statistical_Computing_and_ML",
+   "source": "kdense",
+   "declared_license": "Apache-2.0 license",
+   "spdx": "Apache-2.0",
+   "redistribution": "ok",
+   "requirement": "Apache-2.0：保留 NOTICE 与许可全文",
+   "notes": "declared: Apache-2.0 license"
+  },
+  {
+   "name": "scikit-learn",
+   "category": "07_Statistical_Computing_and_ML",
+   "source": "kdense",
+   "declared_license": "BSD-3-Clause license",
+   "spdx": "BSD-3-Clause",
+   "redistribution": "ok",
+   "requirement": "BSD-3-Clause：保留版权与许可全文",
+   "notes": "declared: BSD-3-Clause license"
+  },
+  {
+   "name": "statsmodels",
+   "category": "07_Statistical_Computing_and_ML",
+   "source": "kdense",
+   "declared_license": "BSD-3-Clause license",
+   "spdx": "BSD-3-Clause",
+   "redistribution": "ok",
+   "requirement": "BSD-3-Clause：保留版权与许可全文",
+   "notes": "declared: BSD-3-Clause license"
+  },
+  {
+   "name": "timesfm-forecasting",
+   "category": "07_Statistical_Computing_and_ML",
+   "source": "clayton",
+   "declared_license": "Apache-2.0 license",
+   "spdx": "Apache-2.0",
+   "redistribution": "ok",
+   "requirement": "Apache-2.0：保留 NOTICE 与许可全文",
+   "notes": "declared: Apache-2.0 license"
+  },
+  {
+   "name": "torch-geometric",
+   "category": "07_Statistical_Computing_and_ML",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "fund-background-writer",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "fund-literature-review-writer",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "fund-research-content-writer",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "fund-technical-route-writer",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "nature-proposal-writer",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "nsfc-figure",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "nsfc-literature",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "nsfc-policy",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "nsfc-write",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "write-grant-proposal",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "ai-visual-assets",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "diagrams-as-code",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "clayton",
+   "declared_license": "Apache-2.0",
+   "spdx": "Apache-2.0",
+   "redistribution": "ok",
+   "requirement": "Apache-2.0：保留 NOTICE 与许可全文",
+   "notes": "declared: Apache-2.0"
+  },
+  {
+   "name": "document-to-markdown",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "kdense",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "excel-workbooks",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "figure-pipeline",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "figure-planning",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "latex-posters",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "paper-to-deck",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "nature-ftdq",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "pdf-documents",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "plot-specs",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "kdense",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "powerpoint-decks",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "talk-decks",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "kdense",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "word-documents",
+   "category": "09_Figures_Slides_and_Documents",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "code-review",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "content-consolidation",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "credentials",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "incremental-verification",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "karpathy-guidelines",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "MIT",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "MIT：保留版权与许可全文",
+   "notes": "declared: MIT"
+  },
+  {
+   "name": "planning-with-files",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "pre-run-consistency-check",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "project-organization",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "repomix",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "safe-destructive-changes",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "task-closeout",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "uv",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "verification-scope",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  },
+  {
+   "name": "verification-trust",
+   "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "",
+   "spdx": "MIT",
+   "redistribution": "ok",
+   "requirement": "沿用仓库 MIT；无需额外署名",
+   "notes": ""
+  }
+ ]
+}

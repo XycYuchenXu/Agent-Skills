@@ -1,0 +1,47 @@
+name: Skill request
+description: 提议新增或整合一个技能
+title: "[skill] "
+labels: [skill-request]
+body:
+  - type: input
+    id: object
+    attributes:
+      label: 它作用在什么对象上
+      placeholder: e.g. 一份 .tex 稿件 / 一个 DID 估计量 / 一次 PR diff
+    validations:
+      required: true
+  - type: input
+    id: action
+    attributes:
+      label: 它做什么动作
+      placeholder: e.g. 校对交叉引用 / 检查平行趋势 / 找出空指针
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: 现有技能为什么不够
+      description: 若只是补充，请给出应并入哪个技能（本仓库原则：一条规则只有一个主人）
+    validations:
+      required: true
+  - type: input
+    id: triggers
+    attributes:
+      label: 建议的触发短语（中英）
+      placeholder: e.g. 平行趋势检验, parallel trends test
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: 上游来源与许可（若源自他处）
+      placeholder: repo + license（MIT / CC-BY-4.0 …）
+    validations:
+      required: false
+  - type: checkboxes
+    id: license
+    attributes:
+      label: 许可声明
+      options:
+        - label: 我可以提供该内容，且其许可允许在本仓库（含 MIT 代码）中分发
+          required: true

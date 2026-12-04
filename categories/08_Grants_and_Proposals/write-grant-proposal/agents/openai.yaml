@@ -1,0 +1,4 @@
+interface:
+  display_name: "写本子总控"
+  short_description: "Orchestrate Chinese grant proposal writing"
+  default_prompt: "Use $write-grant-proposal to parse a grant template, freeze an outline, and route section writing to the right proposal skills."

@@ -1,0 +1,53 @@
+# ── 生成物（由 scripts/ 重建，不纳入版本控制）────────────────────────
+all_skills/
+
+# ── 上游大体积测试基准（27 MB 模型响应快照，两份副本都不入库）──────
+# 恢复方式见 categories/*/gstack*/.../test/fixtures/README.md
+**/security-bench-haiku-responses.json
+
+# ── 备份与临时文件 ────────────────────────────────────────────────
+backups/
+*.bak
+*.bak.*
+*.orig
+*~
+.licenses/
+.draft-notes/
+
+# ── macOS ────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# ── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# ── Node / 前端工具链 ────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# ── 编辑器与 IDE ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── 本地环境与密钥 ───────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json

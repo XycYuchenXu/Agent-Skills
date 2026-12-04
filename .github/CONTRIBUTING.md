@@ -1,0 +1,88 @@
+# 贡献指南
+
+感谢你愿意改进这个技能库。本仓库的第一原则是：**一条规则只有一个主人**。
+
+## 1. 什么内容可以进来
+
+一个技能 = **一个对象上的一个动作**。
+
+- ✅ 对象明确：一段文字 / 一份稿子 / 一个估计量 / 一个源码仓库 / 运行中的服务
+- ✅ 动作明确：检测、修复、生成、校验、转换、测量
+- ❌ 按任务打包（"帮我写论文"）、按环境打包（"NeurIPS 专用"）、按产品打包（"某 CLI 全家桶"）
+- ❌ 与已有技能重复的方法论。重复的应该是**指针**，不是段落
+
+判断方法：把它交给同事时，你能一句话说清"它作用在什么上、做什么"吗？说不清就是太宽。
+
+## 2. 目录与命名
+
+```
+categories/<NN>_<Category_Name>/<skill-name>/SKILL.md
+```
+
+- `skill-name` 必须 **kebab-case**，且与 frontmatter 的 `name` 完全一致
+- 分类只按**作用对象**选；不确定就提 issue，不要新开分类
+- 可选目录：`references/`（按需加载的长文档）、`scripts/`（可执行）、`assets/`、`examples/`
+
+## 3. frontmatter 硬性要求
+
+```yaml
+---
+name: my-skill
+description: "一句话说明它作用在什么对象上、做什么；Triggers on: 触发短语 A, 触发短语 B, 中文触发词."
+license: MIT
+description_zh: "【可选】中文概要"
+tags: "tag1, tag2"
+---
+```
+
+客户端解析失败时**不会报错，只会静默丢弃整个技能**。以下写法一律拒绝：
+
+| 禁止 | 后果 |
+|---|---|
+| 重复键（两个 `description:`） | `Map keys must be unique`，技能被丢弃 |
+| 双引号内的裸引号 | `Nested mappings are not allowed` |
+| `\C`、`\e` 等非法转义 | `Invalid escape sequence` |
+
+`description` 必须包含**具体的触发短语**（中英都要），否则发现不了。不要写"可用于多种场景"。
+
+## 4. 提交前自检
+
+```bash
+python3 scripts/rebuild_all_skills_and_index.py        # 重建软链池与索引
+python3 scripts/verify_skills.py                       # 必须 112/112 通过
+python3 scripts/audit_licenses.py --json > licenses.json
+python3 scripts/audit_licenses.py --markdown > docs/license-matrix.md
+python3 scripts/check_docs.py                          # 锚点/链接/表格/计数
+python3 scripts/prepublish_scan.py                     # 个人信息、专有许可、疑似密钥
+```
+
+若新增/删除技能，同时更新受影响技能的指针，并在 `docs/CHANGELOG.md` 记一行。
+CI 会重跑上面全部步骤，并校验 `docs/SKILLS_INDEX.md`、`licenses.json`、`docs/license-matrix.md`
+与仓库一致（有漂移即失败）。
+
+池里不得出现 `xxx 2` 这类同名副本（macOS 在目标已存在时会自动加数字后缀）：
+`rebuild_all_skills_and_index.py` 现在会对「名字与链接目标不一致」或「含空格」的条目直接报错退出，
+`verify_skills.py` 也会把它们判为错误。遇到时先确认内容，再手工删除该副本并重跑。
+
+## 5. 上游来源与许可
+
+- 技能内容若来自其他项目，**必须**在目录内保留 `LICENSE` / `NOTICE`，并在
+  `docs/THIRD_PARTY_NOTICES.md` 增加一行（仓库地址 + 许可 + 技能名）。
+- 不允许引入 **NC（不可商用）** 或 **无许可** 的内容而不加标注。
+  实际分类见 [../docs/license-matrix.md](../docs/license-matrix.md) 与 [../licenses.json](../licenses.json)。
+- **禁止引入 Proprietary（保留所有权利）内容**：这类内容无法随本仓库公开分发。
+  如确需引用，只能提供安装脚本让用户自行从上游获取。
+- 不要为了"整合"而删掉上游署名。许可是随内容走的。
+
+## 5.1 安全与隐私
+
+- 不在技能正文、示例或脚本里写真实密钥、内网地址、他人个人路径（如 `/Users/<name>/`）。
+- 示例路径用 `/Users/yourname/` 或 `~/path/to/` 这类占位符。
+- 涉及批量删除、覆盖、迁移的技能，必须给出基线与回滚，参见 `safe-destructive-changes`。
+- 发现安全问题请走 [SECURITY.md](SECURITY.md) 的渠道，不要开公开 issue。
+
+## 6. 改动风格
+
+- 一个 PR 只做一件事：新增一个技能、或修一类缺陷、或一次重构
+- 删除规则前，先在 PR 描述里写它现在归谁
+- 不改上游数值、脚本与许可文本；要改就单独提，并说明依据

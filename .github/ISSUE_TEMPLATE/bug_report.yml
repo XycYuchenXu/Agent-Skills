@@ -1,0 +1,50 @@
+name: Bug report
+description: 报告技能、脚本或挂载问题
+title: "[bug] "
+labels: [bug]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: 涉及的技能或脚本
+      placeholder: e.g. latex-source-editing / scripts/verify_skills.py
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: 客户端
+      options:
+        - Claude Code
+        - OpenAI Codex
+        - DeepSeek Harness (DSH)
+        - Qoder / QoderWork
+        - Kimi / Kimi Code
+        - Doubao
+        - Cursor / Windsurf / Trae / Continue
+        - ZCode / CodeBuddy / Copilot
+        - 与客户端无关（脚本/文档）
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 期望结果 vs 实际结果；如有报错请附最小复现
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: verify_skills.py 输出
+      description: 粘贴 python3 scripts/verify_skills.py 的结果
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查
+      options:
+        - label: 已确认 SKILL.md 的 frontmatter 能通过严格 YAML 解析
+        - label: 已确认不是客户端缓存导致（重启客户端后仍复现）
