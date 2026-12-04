@@ -6,7 +6,7 @@ license: CC-BY-NC-SA-4.0
 ---
 # Rebuttal Guidance — decision layer
 
-This skill answers one question per concern: **concede, clarify, or defend?** It stops there. Once the stance is chosen, the prose, alignment matrix, quoted changes, and final audit belong to `rebuttal-response`. The journal package (cover letter, redline, LaTeX) belongs to `nature-response`.
+This skill answers one question per concern: **concede, clarify, or defend?** It stops there. Once the stance is chosen, the prose, alignment matrix, quoted changes, and final audit belong to `rebuttal-response`. The journal package (cover letter, redline, LaTeX) belongs to `rebuttal-response`.
 
 ## What this skill owns
 
@@ -21,7 +21,7 @@ This skill answers one question per concern: **concede, clarify, or defend?** It
 | Object | Owner |
 |---|---|
 | Reply prose, point-by-point alignment, quoted changes, audit | `rebuttal-response` |
-| Revision package, cover letter, redline, LaTeX | `nature-response` |
+| Revision package, cover letter, redline, LaTeX | `rebuttal-response` |
 | Claim strength and hedge calibration | `claim-calibration` |
 | Review criteria and severity | `peer-review` |
 

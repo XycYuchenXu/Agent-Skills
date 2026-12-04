@@ -15,7 +15,7 @@ This skill owns clarity and logic diagnosis. It carries no house style and no pu
 - `manuscript-optimizer` when the problem is above the prose: the claim hierarchy, evidence chain,
   or figure logic is unstable. Fix that first. Polishing a paragraph whose scientific role is wrong
   wastes the edit.
-- `scientific-writing` when a section needs drafting or rewriting into full paragraphs, or when the
+- `academic-writing-standards` when a section needs drafting or rewriting into full paragraphs, or when the
   task names a citation style or a reporting guideline.
 - `stance-and-posture-repair` after the passage logic is settled, when the text reads like an audit
   report, a rebuttal or a self-critique.
@@ -23,7 +23,7 @@ This skill owns clarity and logic diagnosis. It carries no house style and no pu
   em-dash rule; that skill owns it, and its cap is at most one em dash per paragraph and none in
   the abstract.
 - `write-scientific-manuscript` when only Results subsection flow and paragraph openings need repair.
-- `scientific-writing` when the piece is a Review, survey, or Perspective.
+- `academic-writing-standards` when the piece is a Review, survey, or Perspective.
 - `rebuttal-response` when the prose is a reply to reviewers rather than manuscript text. The
   claim-calibration ladder there is the same one used below.
 

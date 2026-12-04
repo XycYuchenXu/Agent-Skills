@@ -1,6 +1,6 @@
 ---
 name: nsfc-write
-description: 'MANDATORY / ALWAYS use as the master router for writing, planning, or reviewing NSFC proposals (青年项目、面上项目、重点项目), dispatching to fund-* and nsfc-* skills. Triggers: NSFC, 国家自然科学基金, 国自然, 青年基金, 面上项目, 标书撰写.'
+description: 'MANDATORY / ALWAYS use as master router for NSFC proposals (青年/面上/重点), 2026+ policies, 限项, and 申请代码, dispatching to fund-* and nsfc-figure. Triggers: NSFC, 国家自然科学基金, 国自然, 限项, 申请代码, 标书撰写.'
 description_zh: 国家自然科学基金   青年基金、面上项目、重点项目、区域联合基金等                            国家自然科学基金 国自然 青年基金 面上项目 基金申请书 撰写基金 基金申报 基金评审 标书撰写
 version: 0.1.0
 license: CC-BY-NC-SA-4.0
@@ -14,11 +14,11 @@ license: CC-BY-NC-SA-4.0
 | 任务 | 优先使用 |
 |---|---|
 | 研究意义、项目背景、立项依据 1.1 | `fund-background-writer` |
-| 国内外研究现状、文献综述、文献评述、立项依据 1.2 | `fund-literature-review-writer` 或 `nsfc-literature` |
+| 国内外研究现状、文献综述、文献评述、立项依据 1.2 | `fund-literature-review-writer` |
 | 研究目标、研究内容、关键科学问题 | `fund-research-content-writer` |
 | 研究方法、技术路线、创新和特色 | `fund-technical-route-writer` |
 | 图表、概念图、技术路线图、研究内容关系图 | `nsfc-figure` |
-| 限项、AI 使用规范、申请代码、项目类型定位、年度政策 | `nsfc-policy` |
+| 限项、AI 使用规范、申请代码、项目类型定位、年度政策 | [references/policy-2026.md](references/policy-2026.md) |
 | 完整模板解析、指南映射、大纲冻结、产学研/企业揭榜/专项申报、考核指标、预期成果、进度安排、验收方法 | `write-grant-proposal` |
 
 使用原则：`nsfc-write` 负责总体结构、官方提纲约束和跨章节一致性；专项 skill 负责对应章节的深度写作范式、知识库和验证清单。不要把专项 skill 中的示例研究对象、数据来源或结论迁移到新申请书。

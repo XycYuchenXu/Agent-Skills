@@ -1,14 +1,3 @@
----
-name: stat-result-validator
-description: 'Validate statistical methodology outputs for problem-method alignment, mathematical regularity conditions, asymptotic correctness, simulation design, and claim consistency. Triggers: stat validator, 统计结果验证, 渐近性质核验.'
-description_zh: 实证统计分析结果与效应量检验器：自动化核验置信区间、p值一致性、自由度匹配及检验力大小。 适用场景与触发词：统计结果核验, p值一致性检验, 效应量校验, 实验结果复核, 统计稳健性检查。
-metadata:
-  category: domain
-  trigger-keywords: validation,audit,formulation,theory,comparison,claims,statistical sanity,quality gate
-  applicable-stages: 10,11,12,13,14,15,16,17,20
-  priority: '1'
-license: CC-BY-NC-SA-4.0
----
 # Stat Result Validator
 
 ## Overview
@@ -124,4 +113,3 @@ Use:
 - `WARN`: usable but has limitations that must be disclosed.
 - `FAIL`: missing formulation, theory, evidence, or fair comparison prevents a
   valid conclusion.
-

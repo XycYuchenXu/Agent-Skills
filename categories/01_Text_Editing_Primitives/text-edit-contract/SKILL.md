@@ -111,13 +111,13 @@ tags:
 
 论证层面的问题无法靠润色修复，姿态问题无法靠标点修复。分层执行：
 
-1. **论证与主张层级** — `manuscript-optimizer` / `scientific-writing`
+1. **论证与主张层级** — `manuscript-optimizer` / `academic-writing-standards`
 2. **作者姿态** — `stance-and-posture-repair`
 3. **段落逻辑与衔接** — `write-scientific-manuscript` / `paragraph-opening-repair`
 4. **对象层基元** — 词 / 修辞 / 句法 / 句间 / 标点 / 标题（按命中调用）
 5. **主张强度** — `claim-calibration`
 6. **语域** — `register-conversion`（仅当用户要求换语体）
-7. **体例与场地风格** — `nature-polishing` / 期刊要求
+7. **体例与场地风格** — `academic-writing-standards` / 期刊要求
 
 顺序理由：姿态层会重写段首与句界，也就是对象层接着要判断的位置；先做对象层等于做两遍。
 
@@ -144,9 +144,9 @@ tags:
 
 - 具体规则：见上文"适用性"表的十个基元。
 - 去 AI 味的完整编排与证据：`de-ai-tone`。
-- 学术润色与忠实度：`paper-polish`。
+- 学术润色与忠实度：`academic-writing-standards`。
 - 投稿前审查：`pre-submission-reviewer`。
 
 ## 来源
 
-契约层由本库原有规则整合而成：原 `anti-ai-tone`（已拆分） 的硬性边界与"不作为改写理由"表（源自 `lieflat-less-ai-tone`，MIT，629 篇语料）、`anti-defensive-writing` 的 rule zero、`paper-polish` 的"忠实于作者原意/绝不虚构"、`academic-writing-standards` 的编辑范围、原 `register-genre.md`（已并入本文件与 `de-ai-tone`）的冲突裁决与顺序。逐条来源见 `de-ai-tone/references/research-method.md`。
+契约层由本库原有规则整合而成：原 `anti-ai-tone`（已拆分） 的硬性边界与"不作为改写理由"表（源自 `lieflat-less-ai-tone`，MIT，629 篇语料）、`anti-defensive-writing` 的 rule zero、`academic-writing-standards` 的"忠实于作者原意/绝不虚构"、`academic-writing-standards` 的编辑范围、原 `register-genre.md`（已并入本文件与 `de-ai-tone`）的冲突裁决与顺序。逐条来源见 `de-ai-tone/references/research-method.md`。

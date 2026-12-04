@@ -1,6 +1,6 @@
 ---
 name: figure-pipeline
-description: 'MANDATORY / ALWAYS use when producing or revising a paper figure end to end: inventory data/code/references, write a figure manifest, implement panels with plotting code, and verify the rendered artifact by inspection before delivery. Triggers: 论文配图, 科研配图, 多面板主图, 参考图复刻, figure pipeline.'
+description: 'MANDATORY / ALWAYS use when producing or revising a paper figure end to end: data/code inventory, figure manifest, plotting, and visual verification. Triggers: 论文配图, 科研配图, 多面板主图, figure pipeline.'
 description_zh: 从数据与参考图到可复现成图的管线：清单、渲染、目检验收。触发词：论文配图, 科研配图, 多面板主图, 参考图复刻.
 license: CC-BY-NC-SA-4.0
 ---

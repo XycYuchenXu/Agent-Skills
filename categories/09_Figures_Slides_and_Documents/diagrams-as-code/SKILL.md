@@ -1,6 +1,6 @@
 ---
 name: diagrams-as-code
-description: 'MANDATORY / ALWAYS use when writing text-defined diagrams: Mermaid flowcharts, sequence/class/state/ER diagrams, Gantt charts, architecture topology, and Graphviz, embedded in Markdown, docs, or slides. Covers syntax pitfalls, theming, decomposition of large diagrams, and export. Triggers: mermaid, graphviz, 流程图, 系统架构图, 状态图, 时序图, markdown画图.'
+description: 'MANDATORY / ALWAYS use when writing text-defined diagrams: Mermaid flowcharts, sequence, class, state, ER, Gantt, architecture, or Graphviz in Markdown. Triggers: mermaid, graphviz, 流程图, 架构图.'
 description_zh: 用文本定义图表：Mermaid/Graphviz 的语法、主题、拆分与导出。触发词：mermaid, graphviz, 流程图, 架构图, 时序图.
 allowed-tools: Read Write Edit Bash
 license: Apache-2.0
@@ -240,27 +240,27 @@ radar-beta
 
 ## 🔗 Integration with other skills
 
-### With `scientific-schematics`
+### With `ai-visual-assets`
 
-`scientific-schematics` generates AI-powered publication-quality images (PNG). Use the Mermaid diagram as the **brief** for the schematic:
+`ai-visual-assets` generates AI-powered publication-quality images (PNG). Use the Mermaid diagram as the **brief** for the schematic:
 
 ```
 Workflow:
 1. Create the concept as Mermaid in .md (this skill — Phase 1)
-2. Describe the same concept to scientific-schematics for a polished PNG (Phase 3)
+2. Describe the same concept to ai-visual-assets for a polished PNG (Phase 3)
 3. Commit both — the .md as source, the PNG as a supplementary figure
 ```
 
-### With `scientific-writing`
+### With `academic-writing-standards`
 
-When `scientific-writing` produces a manuscript, all diagrams and structural figures should use this skill's standards. The writing skill handles prose and citations; this skill handles visual structure.
+When `academic-writing-standards` produces a manuscript, all diagrams and structural figures should use this skill's standards. The writing skill handles prose and citations; this skill handles visual structure.
 
 ```
 Workflow:
 1. Use scientific-writing to draft the manuscript
 2. For every figure that shows a workflow, architecture, or relationship:
    - Replace placeholder with a Mermaid diagram following this skill's guide
-3. Use scientific-schematics only for figures that truly need photorealistic/complex rendering
+3. Use ai-visual-assets only for figures that truly need photorealistic/complex rendering
 ```
 
 ### With `literature-review`

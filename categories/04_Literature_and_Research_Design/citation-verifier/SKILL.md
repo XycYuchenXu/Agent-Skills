@@ -10,14 +10,14 @@ license: CC-BY-NC-SA-4.0
 
 Use this skill when citation integrity is the bottleneck. It is narrower and more operational than general writing skills: the goal is to catch unverifiable references, missing identifiers, duplicated BibTeX keys, placeholder citations, and mismatches between local citation artifacts before they become submission problems.
 
-Use this skill together with `scientific-writing` or `submission-audit`, not instead of them.
+Use this skill together with `academic-writing-standards` or `submission-audit`, not instead of them.
 
 Two passes live here, and they answer different questions. The **local pass** shows the
 bibliography is well-formed. The **online pass** shows the cited records are real and correctly
 transcribed, by resolving DOIs and comparing fields against trusted sources. Neither shows that a
 real paper supports the sentence citing it — that is `claim-source-verification`.
 
-`nature-ref-verifier` is a thin scope profile over this skill (Nature/CNS-family bibliographies);
+`citation-verifier` is a thin scope profile over this skill (Nature/CNS-family bibliographies);
 it adds no method. If no online source is reachable, say that existence was **not machine-verified**
 rather than letting a clean local scan stand in for it. A fabricated citation carrying a well-formed
 DOI passes the local pass and fails the online one.

@@ -35,14 +35,14 @@ tags:
 | 翻案腔、假范围等框架 | `rhetoric-repair` |
 | 名词化、被动、从句 | `sentence-syntax-repair` |
 | 数据是否可信、统计是否做对、实验设计 | 数据分析与同行评议，不在本套技能内 |
-| 章节语体切换 | `register-conversion`；章节惯例见 `paper-polish` |
+| 章节语体切换 | `register-conversion`；章节惯例见 `academic-writing-standards` |
 
 **与 lexicon-deflation 的边界（必读）**：它换的是词（groundbreaking → 具体动词），本技能判断的是**这个词背后的主张是否被证据允许**。顺序是先定强度、再换词，同一个 hit 只改一次。本技能不改词表，也不得建议"补一条证据"来保住强词——补证据是作者的事。
 
 ## 契约
 
 - 先加载 `text-edit-contract`。本技能是**唯一被允许改变主张强度**的基元：契约要求保留限定词，这条在此让位于"强度必须匹配证据"。但改变必须由文中已有的证据描述支撑，且必须报告，不静默。
-- 只动情态词、动词、范围限定与声称范围；不新增数据、引文、实验、机制解释（`paper-polish` 的 never fabricate 同样适用）。
+- 只动情态词、动词、范围限定与声称范围；不新增数据、引文、实验、机制解释（`academic-writing-standards` 的 never fabricate 同样适用）。
 - 不凭外部知识判证据强弱：只看文内给出的设计、样本、对照与统计描述；也不评价数据本身可不可信、统计做得对不对。文内没写的证据按规则 8 处理。
 - 一次只调到证据允许的那一档；不确定时保留原强度，并在报告里写明。
 - 章节语域先判：Results 陈述观察、Discussion 解释并 hedge、Abstract 是全文缩影；同一强度在不同章节的合法性不同（`[register-dependent]`）。
@@ -177,7 +177,7 @@ tags:
 - 词面：`lexicon-deflation`——它换词，本技能定强度；先强度，后换词。
 - 姿态：`stance-and-posture-repair`——防御腔、过度 caveat、以局限开段。
 - 框架与句法：`rhetoric-repair`（翻案腔常伴随强度翻转）、`sentence-syntax-repair`（名词化掩盖施动者与强度）。
-- 语域与章节惯例：`register-conversion`、`paper-polish`。
+- 语域与章节惯例：`register-conversion`、`academic-writing-standards`。
 - 上游：`pre-submission-reviewer`（overclaim 清单）、`academic-writing-standards`（非防御写作）。
 
 ## 来源

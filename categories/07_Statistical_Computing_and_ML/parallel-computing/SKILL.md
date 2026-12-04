@@ -21,7 +21,7 @@ The principles below are language-agnostic. When parallelism is warranted, pick 
 
 | Environment | Parallel mechanisms |
 |---|---|
-| **Python** | `multiprocessing`, `concurrent.futures`, `joblib`, threads (I/O), `numba`/Cython, `dask` |
+| **Python** | `multiprocessing`, `concurrent.futures`, `joblib`, threads (I/O), `numba`/Cython, Dask |
 | **R** | `parallel` (`mclapply`/cluster), `future` + `furrr`, `RcppParallel`, `RhpcBLASctl` |
 | **C / C++** | OpenMP (`#pragma omp parallel for`), `std::thread` / `std::async` / `std::jthread`, C++17 parallel algorithms (`std::execution::par`), Intel TBB, pthreads, MPI, CUDA/HIP/SYCL |
 | **Fortran** | OpenMP, coarrays, MPI |
@@ -61,7 +61,7 @@ Poor candidates — stay sequential:
 
 Before reaching for explicit parallel workers, check whether the operation is already parallel underneath:
 
-* **Python**: NumPy/pandas/SciPy operations, `np.einsum`, BLAS-backed matmul, `sklearn` estimators with `n_jobs`, `polars` (multi-threaded by default), `numba`/`Cython` with parallel loops.
+* **Python**: NumPy/pandas/SciPy operations, `np.einsum`, BLAS-backed matmul, `sklearn` estimators with `n_jobs`, Polars (multi-threaded by default), `numba`/`Cython` with parallel loops.
 * **R**: vectorized base functions, `data.table` (multi-threaded), `matrixStats`, BLAS/LAPACK-backed linear algebra (`%*%`, `crossprod`, `solve`), `RcppParallel`-backed packages.
 
 Vectorizing or relying on a threaded library is often faster and simpler than an explicit parallel loop. Reach for explicit parallelism when the unit of work is a bulky, non-vectorizable computation.
@@ -78,7 +78,7 @@ Match the model to the nature of the work — do not default to one tool for eve
   * R: `future` with a `multicore` plan (Unix) forks processes; use a `multisession` plan for process isolation and portability.
   * C/C++, Rust, Go, Java: threads/goroutines are the native default and scale to all cores — no GIL. Prefer a task/thread-pool abstraction (OpenMP, TBB, `rayon`, `errgroup`, `ForkJoinPool`) over hand-rolled thread management.
 * **Data parallelism / SIMD and vectorization** — when the operation is a uniform computation over an array, use compiler auto-vectorization, explicit SIMD intrinsics, or a language's parallel array primitives before spawning threads. This is the cheapest win and often the largest.
-* **Distributed / larger-than-memory** — use when the data or the total work does not fit one machine, or the job must persist across sessions. `dask` (Python), `future` with a cluster backend, MPI (C/C++/Fortran), Julia `Distributed`, batch schedulers (SLURM), or cloud runners.
+* **Distributed / larger-than-memory** — use when the data or the total work does not fit one machine, or the job must persist across sessions. Dask (Python), `future` with a cluster backend, MPI (C/C++/Fortran), Julia `Distributed`, batch schedulers (SLURM), or cloud runners.
 * **GPU** — for dense array/linear-algebra/tensor workloads, a GPU can outperform CPU parallelism by a wide margin. Check availability before assuming CPU-only. (For detailed GPU guidance, defer to the GPU-focused skills.)
 
 State the chosen model and why in a short comment, so the reasoning is not lost.
@@ -97,7 +97,7 @@ Do not hardcode a worker count. Derive it from detected resources, and expose it
 
 This is the most common performance-destroying mistake.
 
-* If a threaded library (BLAS/MKL/OpenMP, `data.table`, `polars`, NumPy) is already using all cores inside each worker, launching N workers creates N x N threads. Set the thread count to 1 inside workers instead.
+* If a threaded library (BLAS/MKL/OpenMP, `data.table`, Polars, NumPy) is already using all cores inside each worker, launching N workers creates N x N threads. Set the thread count to 1 inside workers instead.
   * Python: set `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1` (and `NUMEXPR_NUM_THREADS=1`) **before** importing NumPy, or via the environment at launch.
   * R: set `RhpcBLASctl::blas_set_num_threads(1)` inside workers, and prefer `data.table`'s single-threaded mode when already parallelizing outside.
   * C/C++/Fortran: use `omp_set_num_threads(1)` (or `num_threads(1)` clauses) inside the inner region, or build the linked BLAS/LAPACK single-threaded (e.g. sequential MKL/OpenBLAS) when you parallelize at the outer level.

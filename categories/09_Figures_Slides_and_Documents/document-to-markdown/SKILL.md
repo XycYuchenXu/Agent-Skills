@@ -1,6 +1,6 @@
 ---
 name: document-to-markdown
-description: 'MANDATORY / ALWAYS use when converting PDF, DOCX, PPTX, XLSX, HTML, images (OCR), or audio into clean structured Markdown, or when a downstream step needs plain text from a binary document. Covers format coverage, table fidelity, image extraction, OCR fallback, and refusing when conversion would silently lose content. Triggers: 转Markdown, PDF转MD, 文档解析, markitdown, convert to markdown.'
+description: 'MANDATORY / ALWAYS use when converting PDF, DOCX, PPTX, XLSX, HTML, images (OCR), or audio into clean structured Markdown. Triggers: 转Markdown, PDF转MD, 文档解析, markitdown, convert to markdown.'
 description_zh: 任意格式转结构化 Markdown：格式覆盖、表格保真、OCR 回退、有损时拒绝。触发词：转Markdown, PDF转MD, 文档解析.
 allowed-tools: Read Write Edit Bash
 license: MIT
@@ -21,7 +21,7 @@ MarkItDown is a Python tool developed by Microsoft for converting various file f
 - OCR for images and scanned documents
 - Speech transcription for audio files
 
-Scientific diagrams: if the deliverable needs a schematic, load `scientific-schematics`;
+Scientific diagrams: if the deliverable needs a schematic, load `ai-visual-assets`;
 the generation method, prompt style and QA loop live there and are not restated here.
 
 ## Supported Formats

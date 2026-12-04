@@ -31,7 +31,7 @@ Use this skill when:
 
 ## Visuals
 
-Concept diagrams are optional and delegated to `scientific-schematics`; this skill has no diagram
+Concept diagrams are optional and delegated to `ai-visual-assets`; this skill has no diagram
 method of its own.
 
 ## Core Workflow
@@ -40,10 +40,10 @@ Citation management follows a systematic process:
 
 ### Phase 1: Paper Discovery and Search
 
-Discovery is delegated: route the query with `research-lookup` (see
+Discovery is delegated: route the query with `paper-lookup` (see
 `research-lookup/references/database-selection.md`), then call the database adapter —
-`pubmed-database`, `literature-search-arxiv`, `literature-search-biorxiv`,
-`literature-search-europepmc`, `literature-search-openalex`, or `paper-lookup`. The helper scripts
+`paper-lookup`, `literature-search-arxiv`, `paper-lookup`,
+`paper-lookup`, `literature-search-openalex`, or `paper-lookup`. The helper scripts
 in this skill (`search_google_scholar.py`, `search_pubmed.py`) are legacy convenience wrappers for the
 same APIs; prefer the adapters when they are installed.
 
@@ -483,7 +483,7 @@ python scripts/doi_to_bibtex.py 10.1038/nature12345 --clipboard
 
 ### Search Strategy
 
-Discovery routing and query syntax are not restated here: use `research-lookup` to choose the
+Discovery routing and query syntax are not restated here: use `paper-lookup` to choose the
 backend and the database adapters for phrasing. What this skill keeps is the record-keeping rule:
 save the query, date, result count and any filters, because a bibliography that cannot be
 reconstructed is not reproducible.

@@ -1,10 +1,9 @@
 ---
 name: ai-visual-assets
-description: 'Use when a poster, slide deck, or manuscript needs a generated illustration, concept diagram, or abstract visual (not a data chart): plan the element, write a provider-agnostic prompt, lock a consistent style across images, review the output for fabricated text and wrong science, and integrate it into LaTeX, PPTX, or DOCX. Triggers: AI 配图, 生成示意图, 概念图, 海报配图, 幻灯片配图, scientific schematic, conceptual illustration.'
+description: 'Generate non-data scientific illustrations, concept diagrams, or abstract visuals for posters/slides/papers with style locks and science checks. Triggers: AI配图, 示意图, 概念图, scientific schematic.'
 description_zh: 生成 示意图 概念图 配图
 license: CC-BY-NC-SA-4.0
 ---
-
 # AI 视觉素材
 
 对象是**一张被生成出来的视觉素材**（示意图、概念图、流程插画、抽象背景），不是数据图。

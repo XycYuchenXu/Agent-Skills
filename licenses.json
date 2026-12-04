@@ -2,7 +2,7 @@
  "generated_by": "scripts/audit_licenses.py",
  "schema_version": 1,
  "counts": {
-  "restricted": 83,
+  "restricted": 76,
   "ok": 30
  },
  "skills": [
@@ -357,16 +357,6 @@
    "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
-   "name": "hypothesis-formulation",
-   "category": "04_Literature_and_Research_Design",
-   "source": "local",
-   "declared_license": "CC-BY-NC-SA-4.0",
-   "spdx": "CC-BY-NC-SA-4.0",
-   "redistribution": "restricted",
-   "requirement": "不可商用（含 SA 时改编须同许可）",
-   "notes": "declared: CC-BY-NC-SA-4.0"
-  },
-  {
    "name": "idea-evaluator",
    "category": "04_Literature_and_Research_Design",
    "source": "hkust",
@@ -487,16 +477,6 @@
    "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
-   "name": "stat-result-validator",
-   "category": "05_Statistics_and_Math_Theory",
-   "source": "local",
-   "declared_license": "CC-BY-NC-SA-4.0",
-   "spdx": "CC-BY-NC-SA-4.0",
-   "redistribution": "restricted",
-   "requirement": "不可商用（含 SA 时改编须同许可）",
-   "notes": "declared: CC-BY-NC-SA-4.0"
-  },
-  {
    "name": "statistical-analysis",
    "category": "05_Statistics_and_Math_Theory",
    "source": "kdense",
@@ -517,37 +497,7 @@
    "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
-   "name": "statistical-method-design",
-   "category": "05_Statistics_and_Math_Theory",
-   "source": "local",
-   "declared_license": "CC-BY-NC-SA-4.0",
-   "spdx": "CC-BY-NC-SA-4.0",
-   "redistribution": "restricted",
-   "requirement": "不可商用（含 SA 时改编须同许可）",
-   "notes": "declared: CC-BY-NC-SA-4.0"
-  },
-  {
-   "name": "statistical-problem-formulation",
-   "category": "05_Statistics_and_Math_Theory",
-   "source": "local",
-   "declared_license": "CC-BY-NC-SA-4.0",
-   "spdx": "CC-BY-NC-SA-4.0",
-   "redistribution": "restricted",
-   "requirement": "不可商用（含 SA 时改编须同许可）",
-   "notes": "declared: CC-BY-NC-SA-4.0"
-  },
-  {
-   "name": "statistical-reporting",
-   "category": "05_Statistics_and_Math_Theory",
-   "source": "local",
-   "declared_license": "CC-BY-NC-SA-4.0",
-   "spdx": "CC-BY-NC-SA-4.0",
-   "redistribution": "restricted",
-   "requirement": "不可商用（含 SA 时改编须同许可）",
-   "notes": "declared: CC-BY-NC-SA-4.0"
-  },
-  {
-   "name": "statistical-theory-analysis",
+   "name": "statistical-methodology-study",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
    "declared_license": "CC-BY-NC-SA-4.0",
@@ -818,26 +768,6 @@
   },
   {
    "name": "nsfc-figure",
-   "category": "08_Grants_and_Proposals",
-   "source": "local",
-   "declared_license": "CC-BY-NC-SA-4.0",
-   "spdx": "CC-BY-NC-SA-4.0",
-   "redistribution": "restricted",
-   "requirement": "不可商用（含 SA 时改编须同许可）",
-   "notes": "declared: CC-BY-NC-SA-4.0"
-  },
-  {
-   "name": "nsfc-literature",
-   "category": "08_Grants_and_Proposals",
-   "source": "local",
-   "declared_license": "CC-BY-NC-SA-4.0",
-   "spdx": "CC-BY-NC-SA-4.0",
-   "redistribution": "restricted",
-   "requirement": "不可商用（含 SA 时改编须同许可）",
-   "notes": "declared: CC-BY-NC-SA-4.0"
-  },
-  {
-   "name": "nsfc-policy",
    "category": "08_Grants_and_Proposals",
    "source": "local",
    "declared_license": "CC-BY-NC-SA-4.0",

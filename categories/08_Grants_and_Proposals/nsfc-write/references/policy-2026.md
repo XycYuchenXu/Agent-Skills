@@ -1,10 +1,3 @@
----
-name: nsfc-policy
-description: 'MANDATORY / ALWAYS use when auditing NSFC 2026+ grant application policies, eligibility, funding limits (限项), discipline codes, AI rules, and review reforms. Triggers: 基金政策, 国自然限项, 申请代码, NSFC policy.'
-description_zh: 限项规定               基金政策 国自然限项 申请代码 申报规定 评审政策     资助政策 查重限项
-version: 0.1.0
-license: CC-BY-NC-SA-4.0
----
 # NSFC 2026年度申报政策速查
 
 > 具体政策以基金委当年指南为准。

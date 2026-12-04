@@ -1,6 +1,6 @@
 ---
 name: statistical-analysis
-description: 'MANDATORY / ALWAYS use for guided statistical test selection, assumption checking, power analysis, and APA-compliant result reporting. Triggers: statistical test selection, 假设检验选型, 检验力分析, 统计选型.'
+description: 'MANDATORY / ALWAYS use for statistical test selection, assumption checking, power analysis, effect sizes, and APA-compliant statistical reporting. Triggers: statistical test selection, statistical reporting, 假设检验选型, 统计结果报告.'
 description_zh: 向导式统计检验方法选择与规范报告：针对数据分布特征选择正确检验方法，并生成符合 APA 标准的报告。 适用场景与触发词：统计检验选型, 假设检验指南, 差异显著性检验, apa统计报告, 统计选型建议。
 license: MIT license
 metadata:

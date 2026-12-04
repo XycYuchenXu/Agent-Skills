@@ -1,10 +1,9 @@
 ---
 name: latex-posters
-description: 'MANDATORY / ALWAYS use when creating or editing academic conference posters in LaTeX (beamerposter, baposter, tikzposter): column grid, poster-size typography, overflow prevention, figure placement, colour and accessibility, compile-and-proof loop, print preparation, and the 90-second poster pitch. Triggers: latex poster, 学术海报, 会议海报, 海报排版, poster.'
+description: 'MANDATORY / ALWAYS use when creating or editing academic conference posters in LaTeX (beamerposter, baposter, tikzposter): grid, typography, print prep. Triggers: latex poster, 学术海报, 会议海报.'
 description_zh: 学术海报 会议海报 海报排版 展板
 license: CC-BY-NC-SA-4.0
 ---
-
 # 学术海报（LaTeX）
 
 对象是**一张海报**：版面、字号、留白、图表位置和编译产物。数据图归 `plot-specs` /

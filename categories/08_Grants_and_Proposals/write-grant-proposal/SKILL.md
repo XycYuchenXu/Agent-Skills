@@ -22,11 +22,11 @@ license: CC-BY-NC-SA-4.0
 |---|---|
 | NSFC 总体结构、官方提纲、跨章节一致性 | `nsfc-write` |
 | NSFC 研究意义、项目背景、立项依据 1.1 | `fund-background-writer` |
-| NSFC 国内外研究现状、文献综述、文献评述、立项依据 1.2 | `fund-literature-review-writer` 或 `nsfc-literature` |
+| NSFC 国内外研究现状、文献综述、文献评述、立项依据 1.2 | `fund-literature-review-writer` 或 `fund-literature-review-writer` |
 | NSFC 研究目标、研究内容、关键科学问题 | `fund-research-content-writer` |
 | NSFC 研究方法、技术路线、创新特色 | `fund-technical-route-writer` |
 | NSFC 图表、技术路线图、概念图 | `nsfc-figure` |
-| NSFC 年度政策、限项、AI 使用规范、申请代码 | `nsfc-policy` |
+| NSFC 年度政策、限项、AI 使用规范、申请代码 | `nsfc-write` |
 
 融合原则：
 - 如果用户提供的是完整申报指南或模板，先用本 skill 完成模板解析、指南映射、写作模式选择、方法体系和大纲冻结，再调用专项 skill 写对应章节。

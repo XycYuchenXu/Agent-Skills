@@ -30,8 +30,8 @@ A profile, not a criteria catalog. It simulates an international journal review 
 | Object | Owner |
 |---|---|
 | Review criteria, severity taxonomy, report anatomy | `peer-review` |
-| Quantitative scoring rubric and aggregation | `scholar-evaluation` |
-| Nature/CNS evaluation lens and forensic consistency audit | `nature-reviewer` |
+| Quantitative scoring rubric and aggregation | `academic-paper-reviewer` |
+| Nature/CNS evaluation lens and forensic consistency audit | `peer-review` |
 | Author response prose and point-by-point replies | `rebuttal-response` |
 | Reviewer mindset and concede-vs-defend strategy | `rebuttal-guidance` |
 
@@ -143,8 +143,8 @@ deep-research -> academic-paper -> integrity check -> academic-paper-reviewer
   -> academic-paper (revision) -> academic-paper-reviewer (re-review) -> finalize
 ```
 
-The Revision Roadmap is the hand-off format for `academic-paper` revision mode. Agent definitions live in `agents/`; examples in `examples/`.
+The Revision Roadmap is the hand-off format for `manuscript-optimizer` revision mode. Agent definitions live in `agents/`; examples in `examples/`.
 
 ## Version
 
-Skill 1.9.0, last updated 2026-04-23, maintainer Cheng-I Wu. Sibling profiles: `nature-reviewer` for the CNS lens, `scholar-evaluation` for scores.
+Skill 1.9.0, last updated 2026-04-23, maintainer Cheng-I Wu. Sibling profiles: `peer-review` for the CNS lens, `academic-paper-reviewer` for scores.

@@ -22,13 +22,13 @@ on an unstable claim, a missing evidence link, or a false scientific premise.
 Use this skill above the sentence level. Own the paper's scientific direction, claim architecture,
 evidence boundaries, section and paragraph functions, figure-text logic, and terminology.
 
-- Use `scientific-writing` after the architecture is stable to draft or rewrite full prose.
+- Use `academic-writing-standards` after the architecture is stable to draft or rewrite full prose.
 - Use `write-scientific-manuscript` to repair paragraph-level clarity and local reasoning.
 - Use `stance-and-posture-repair` once the claims are stable, to remove audit, defensive and
   self-critical writing from the main text and SI.
 - Use `punctuation-discipline` (marks) and `sentence-chain-repair` (rhythm) last.
 - Use `write-scientific-manuscript` only when the claims are stable and Results needs local flow repair.
-- Use `scientific-writing` instead for a Review, survey, or Perspective.
+- Use `academic-writing-standards` instead for a Review, survey, or Perspective.
 
 For review-only requests, diagnose and stop. For revision requests, diagnose first and then edit in
 the macro-to-micro order below.

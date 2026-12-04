@@ -35,15 +35,15 @@ writing begins.
 ## When NOT to use this skill
 
 - The user has already implemented the idea and is writing the paper.
-  Use `intro-drafter`, `tech-paper-template`, or
-  `benchmark-paper-template` (separate plugin) instead.
+  Use `intro-drafter`, `manuscript-optimizer`, or
+  `manuscript-optimizer` (separate plugin) instead.
 - The user explicitly wants brainstorming of new ideas from scratch.
   Use plain conversation; see handbook 2.3 for a disruptive-innovation
   playbook.
 - The user asks for review of an existing manuscript. Use
   `pre-submission-reviewer`.
 - The user asks to evaluate a benchmark contribution specifically.
-  Use `benchmark-paper-template` (separate plugin) in targeted mode.
+  Use `manuscript-optimizer` (separate plugin) in targeted mode.
 
 ## Core procedure
 

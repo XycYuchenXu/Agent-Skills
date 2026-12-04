@@ -1,10 +1,9 @@
 ---
 name: powerpoint-decks
-description: 'MANDATORY / ALWAYS use when creating, reading, editing, or auditing PowerPoint (.pptx) files: slide and layout enumeration, text and speaker notes, tables, native charts, images with alt text, slide transitions, and PDF/PNG rendering. Triggers: pptx, PowerPoint, PPT, 幻灯片文件, 演示文稿, 演讲备注, 转PDF.'
+description: 'MANDATORY / ALWAYS use when creating, reading, editing, or auditing PowerPoint (.pptx) decks: layouts, speaker notes, tables, native charts, PDF/PNG render. Triggers: pptx, PowerPoint, PPT, 幻灯片文件.'
 description_zh: PowerPoint 文件 幻灯片 备注 图表 转图
 license: CC-BY-NC-SA-4.0
 ---
-
 # PowerPoint 演示文稿（.pptx）
 
 对象是**一个 .pptx 文件**。叙事与节奏归 `talk-decks`，这里只管文件本身：

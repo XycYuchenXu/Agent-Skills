@@ -46,8 +46,8 @@ should block submission until addressed.
 
 ## When NOT to use this skill
 
-- The paper is still being structured. Use `tech-paper-template`,
-  `intro-drafter`, or `benchmark-paper-template` (separate plugin) first.
+- The paper is still being structured. Use `manuscript-optimizer`,
+  `intro-drafter`, or `manuscript-optimizer` (separate plugin) first.
 - The user wants structural advice rather than review. Use the
   drafting skills instead.
 

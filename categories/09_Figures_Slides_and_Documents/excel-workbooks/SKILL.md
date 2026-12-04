@@ -1,10 +1,9 @@
 ---
 name: excel-workbooks
-description: 'MANDATORY / ALWAYS use when creating, reading, editing, or auditing Excel (.xlsx) workbooks: multi-sheet layouts, formulas instead of hardcoded results, recalculation through LibreOffice, charts, conditional formatting, data validation, defined names, freeze panes and print setup. Triggers: xlsx, Excel, 电子表格, 工作簿, 公式计算, 数据表, 财务模型.'
+description: 'MANDATORY / ALWAYS use when creating, reading, editing, or auditing Excel (.xlsx) workbooks: formulas, LibreOffice recalc, charts, validation, print setup. Triggers: xlsx, Excel, 电子表格, 公式计算.'
 description_zh: Excel 工作簿 电子表格 公式 图表 重算
 license: CC-BY-NC-SA-4.0
 ---
-
 # Excel 工作簿（.xlsx）
 
 对象是**一个工作簿**。.xlsx 是 zip：`xl/workbook.xml` 存表结构，`xl/worksheets/sheetN.xml` 存单元格，

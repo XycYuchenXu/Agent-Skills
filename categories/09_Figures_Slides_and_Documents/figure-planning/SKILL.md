@@ -1,6 +1,6 @@
 ---
 name: figure-planning
-description: 'Use when designing, restructuring, or auditing manuscript figures: define one main claim per figure, assign panel roles, align legends with the text, decide main figure versus supplement, and keep the figure arc consistent with the paper argument. Triggers: 图表规划, 主图设计, 面板分配, 图注对齐, 补充材料取舍, figure structure.'
+description: 'Design, restructure, or audit manuscript figures: one main claim per figure, panel roles, legend-text sync, and main vs supplement placement. Triggers: 图表规划, 主图设计, 面板分配, 图注对齐.'
 description_zh: 设计、重构或审计稿件图表：每张主图一个主张、面板角色分配、图注与正文对齐。触发词：图表规划, 主图设计, 面板分配, 图注对齐.
 license: CC-BY-NC-SA-4.0
 ---

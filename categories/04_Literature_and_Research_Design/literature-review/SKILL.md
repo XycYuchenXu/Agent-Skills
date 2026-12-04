@@ -28,7 +28,7 @@ Use this skill when:
 
 ## Visuals
 
-Concept diagrams and schematics are optional. When one is needed, use `scientific-schematics`;
+Concept diagrams and schematics are optional. When one is needed, use `ai-visual-assets`;
 this skill does not carry its own diagram method.
 
 ## Core Workflow
@@ -64,10 +64,10 @@ Literature reviews follow a structured, multi-phase workflow:
 1. **Design the strategy (owned here).** 2–4 concepts from the question; synonyms, abbreviations and
    related terms per concept; Boolean combination; inclusion/exclusion criteria fixed before searching;
    minimum three complementary databases; document the date, range, string and hit count for each.
-2. **Execute the searches (delegated).** Query routing is `research-lookup`; each database's API and
-   syntax belong to its adapter — `literature-search-arxiv`, `literature-search-biorxiv`,
-   `literature-search-europepmc`, `literature-search-openalex`, `pubmed-database`, `paper-lookup`,
-   `nature-downloader` for full text. Do not restate their query syntax here.
+2. **Execute the searches (delegated).** Query routing is `paper-lookup`; each database's API and
+   syntax belong to its adapter — `literature-search-arxiv`, `paper-lookup`,
+   `paper-lookup`, `literature-search-openalex`, `paper-lookup`, `paper-lookup`,
+   `paper-lookup` for full text. Do not restate their query syntax here.
 3. **Aggregate and de-duplicate.** Export JSON per database, merge, then run
    `scripts/search_databases.py --deduplicate` (DOI first, title fallback) and record how many
    duplicates were removed.
@@ -216,12 +216,12 @@ Each database is an adapter; this skill does not repeat their syntax:
 
 | Source | Adapter |
 |---|---|
-| PubMed / PMC | `pubmed-database`, `paper-lookup` |
+| PubMed / PMC | `paper-lookup`, `paper-lookup` |
 | arXiv | `literature-search-arxiv` |
-| bioRxiv / medRxiv | `literature-search-biorxiv` |
-| Europe PMC | `literature-search-europepmc` |
+| bioRxiv / medRxiv | `paper-lookup` |
+| Europe PMC | `paper-lookup` |
 | OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall | `paper-lookup`, `literature-search-openalex` |
-| Full-text PDF retrieval | `nature-downloader` |
+| Full-text PDF retrieval | `paper-lookup` |
 
 **Citation chaining** is part of the protocol, not of any adapter: take the included studies'
 reference lists (backward) and the papers citing them (forward), screen the new hits with the same
@@ -233,13 +233,13 @@ Formatting is owned by `citation-management` (APA, Nature, Vancouver, Chicago, I
 requires one style used consistently and a reference list checked by `citation-verifier`.
 
 **Source prioritization** (citation thresholds, venue tiers, author reputation) is owned by
-`research-lookup`; see `research-lookup/references/database-selection.md` rather than
+`paper-lookup`; see `research-lookup/references/database-selection.md` rather than
 duplicating the tables here.
 
 ## Best Practices
 
 ### Search Strategy
-Search design is in Phase 1–2; routing belongs to `research-lookup`. The protocol-level
+Search design is in Phase 1–2; routing belongs to `paper-lookup`. The protocol-level
 requirements here are: ≥3 complementary databases, preprints included, every string and hit count
 documented, and a pilot search used to refine terms before the formal run.
 

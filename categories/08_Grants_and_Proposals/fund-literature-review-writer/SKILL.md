@@ -1,6 +1,6 @@
 ---
 name: fund-literature-review-writer
-description: 'MANDATORY / ALWAYS use when writing or updating NSFC Domestic & International Research Status and Trends (国内外研究现状及发展动态分析、文献评述). Triggers: 国内外研究现状, 发展动态分析, 基金现状综述.'
+description: 'MANDATORY / ALWAYS use when writing or updating NSFC Domestic & International Research Status, Literature Review (1.2), and OpenAlex grant citation discovery. Triggers: 国内外研究现状, 基金文献, 国自然文献检索, 标书参考文献.'
 description_zh: 国内外研究现状及发展动态分析、文献评述、部分                     国内外研究现状 文献综述 文献评述 发展动态分析    基金现状综述 前沿发展动态
 license: CC-BY-NC-SA-4.0
 ---
@@ -258,3 +258,8 @@ python search/scripts/format_bibtex.py --input runs/final.json --output runs/nsf
 > 文献综述的结构，应当从NSFC成功本子中"学习出来"，而不是"写死出来"。
 
 文献不是独立成体系，而是服务用户研究构想。每篇文献都应在"文献→研究问题/方法/创新"的论证链中找到位置。
+
+
+## 快速文献检索与引用生成（OpenAlex）
+
+如需快速检索近3–5年权威文献并生成统一格式参考文献列表，参见 [references/nsfc-openalex-quicksearch.md](references/nsfc-openalex-quicksearch.md)（配套脚本：`scripts/search_literature.py`、`scripts/generate_references.py`）。

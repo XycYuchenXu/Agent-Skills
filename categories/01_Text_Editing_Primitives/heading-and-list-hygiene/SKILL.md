@@ -155,7 +155,7 @@ tags:
 - 句内句法 → `sentence-syntax-repair`；相邻句同构 → `sentence-chain-repair`
 - 段首回指、一点稀释 → `paragraph-opening-repair`
 - 编辑边界与结构冻结 → `text-edit-contract`；完整编排 → `de-ai-tone`
-- 期刊章节编号与版式体例 → `academic-writing-standards` / `venue-templates`
+- 期刊章节编号与版式体例 → `academic-writing-standards` / `latex-source-editing`
 
 ## 来源
 

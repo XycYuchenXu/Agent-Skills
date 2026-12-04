@@ -13,7 +13,7 @@ metadata:
 
 Peer review is a systematic process for evaluating scientific manuscripts. Assess methodology, statistics, design, reproducibility, ethics, and reporting standards. Apply this skill for manuscript and grant review across disciplines with constructive, rigorous evaluation.
 
-The criteria catalog, severity taxonomy, and report anatomy below are the shared baseline. `academic-paper-reviewer` applies them through a multi-reviewer panel, `nature-reviewer` through a CNS lens, and `scholar-evaluation` turns them into scores; none of the three restates them.
+The criteria catalog, severity taxonomy, and report anatomy below are the shared baseline. `academic-paper-reviewer` applies them through a multi-reviewer panel, `peer-review` through a CNS lens, and `academic-paper-reviewer` turns them into scores; none of the three restates them.
 
 ## When to Use This Skill
 
@@ -543,7 +543,7 @@ Guidelines for major reporting standards across disciplines (CONSORT, PRISMA, AR
 ### references/common_issues.md
 Catalog of frequent methodological and statistical issues encountered in peer review, with guidance on identifying and addressing them.
 
-Generating figures or schematics for a review, a response, or a manuscript is out of scope for this skill; use `scientific-schematics` for the drawing itself.
+Generating figures or schematics for a review, a response, or a manuscript is out of scope for this skill; use `ai-visual-assets` for the drawing itself.
 
 ## Final Checklist
 

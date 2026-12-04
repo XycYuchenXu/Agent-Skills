@@ -23,7 +23,7 @@ A thin entry for one situation: the manuscript has already been reviewed once an
 | Claim support, figure-panel coverage, legend sync, methods anchoring, terminology, venue preflight | `pre-submission-reviewer` Step 6 |
 | Five writing dimensions and severity taxonomy | `pre-submission-reviewer` + `peer-review` |
 | Comment-level response alignment, quoted changes, evidence reuse | `rebuttal-response` |
-| Journal revision package, cover letter, redline | `nature-response` |
+| Journal revision package, cover letter, redline | `rebuttal-response` |
 
 ## Resubmission-specific checks
 

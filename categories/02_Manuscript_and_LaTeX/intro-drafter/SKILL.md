@@ -37,7 +37,7 @@ scenarios, mechanisms, magnitudes, procedures, identifiers) are omitted, not
 invented.
 
 See: references/evidence-discipline.md and references/prose-delivery.md
-(shared with `paper-writer`).
+(shared with `manuscript-optimizer`).
 
 ## When to use this skill
 
@@ -49,9 +49,9 @@ See: references/evidence-discipline.md and references/prose-delivery.md
 
 ## When NOT to use this skill
 
-- Benchmark papers: `benchmark-paper-template` (the flowchart differs).
-- Any non-Introduction section: `paper-writer`.
-- Prose exists and needs polishing: `paper-polish`.
+- Benchmark papers: `manuscript-optimizer` (the flowchart differs).
+- Any non-Introduction section: `manuscript-optimizer`.
+- Prose exists and needs polishing: `academic-writing-standards`.
 - The user wants a submission-readiness verdict: `pre-submission-reviewer`.
 
 ## Pre-check: STEM or not
@@ -59,10 +59,10 @@ See: references/evidence-discipline.md and references/prose-delivery.md
 The six-paragraph model (background, limitations, goal, challenges,
 solution, contributions) is built for STEM and technical papers. If the
 research is non-STEM by method (humanities, social science, economics,
-law), do not force it through this scaffold; hand the task to `paper-writer`,
+law), do not force it through this scaffold; hand the task to `manuscript-optimizer`,
 whose CER planning covers those paradigms, while all evidence rules still
 apply. The test is the research method: experiments, benchmarks, models, or
-algorithms come here; everything else routes to `paper-writer`.
+algorithms come here; everything else routes to `manuscript-optimizer`.
 
 ## Core procedure (STEM)
 
@@ -140,7 +140,7 @@ Six flowing paragraphs, under these disciplines:
   source cannot be found is rewritten to drop the need, never tagged. The
   prose is followed by a **References** list matching the marks
   bidirectionally. At three or more citations, run the independent
-  citation-verification ladder defined in `paper-writer` (a fresh-context
+  citation-verification ladder defined in `manuscript-optimizer` (a fresh-context
   check of every entry when the environment allows it, with honest
   degradation and disclosure otherwise).
 - **Numbers and claims**: no invented percentages, speedups, or benchmark
@@ -188,13 +188,13 @@ The tone pass is owned by `de-ai-tone` (routing) and its atomic skills:
 `lexicon-deflation` for word-level inflation, `claim-calibration` for verb and
 claim strength, `punctuation-discipline` for dashes and colons,
 `stance-and-posture-repair` for posture. Section conventions and the academic
-phrasebank stay with `paper-polish`; consult them there when finer wording
+phrasebank stay with `academic-writing-standards`; consult them there when finer wording
 support is needed.
 
 ## Cross-skill handoffs
 
-- Introduction done, rest of the paper wanted: `paper-writer`.
-- Prose in place but stiff: `paper-polish`.
+- Introduction done, rest of the paper wanted: `manuscript-optimizer`.
+- Prose in place but stiff: `academic-writing-standards`.
 - Doubts that the idea itself can carry a top-venue paper: do not write
   that into the Introduction; put one line in the closing note and point to
   `idea-evaluator`.

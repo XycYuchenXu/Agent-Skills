@@ -53,8 +53,8 @@ Do not use this skill for:
 - deciding whether a claim is interesting. That is `manuscript-optimizer`.
 
 The stack: `citation-verifier` owns both bibliography hygiene and online existence/field
-verification (its online pass absorbs the former `nature-ref-verifier` method;
-`nature-ref-verifier` remains only as a Nature/CNS scope entry). This skill owns the last
+verification (its online pass absorbs the former `citation-verifier` method;
+`citation-verifier` remains only as a Nature/CNS scope entry). This skill owns the last
 question: whether a real, correctly cited paper actually supports the sentence.
 
 ## The Two-Role Protocol

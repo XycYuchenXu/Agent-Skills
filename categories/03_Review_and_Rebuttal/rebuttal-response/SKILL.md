@@ -10,7 +10,7 @@ Build reviewer replies for a busy reader. Begin every formal response with a bri
 
 ## Method ownership
 
-This is the operator for the reply: it owns the alignment matrix, response architecture, reviewer navigation, reply-level claim calibration, response-manuscript synchronization, and the final audit. It does not own the decision to concede, clarify, or defend (`rebuttal-guidance`), the journal revision package, cover letter, and redline/LaTeX conventions (`nature-response`), or the review criteria themselves (`peer-review`).
+This is the operator for the reply: it owns the alignment matrix, response architecture, reviewer navigation, reply-level claim calibration, response-manuscript synchronization, and the final audit. It does not own the decision to concede, clarify, or defend (`rebuttal-guidance`), the journal revision package, cover letter, and redline/LaTeX conventions (`rebuttal-response`), or the review criteria themselves (`peer-review`).
 
 ## Start from the authoritative materials
 

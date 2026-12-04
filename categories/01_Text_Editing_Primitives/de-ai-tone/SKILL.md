@@ -142,7 +142,7 @@ python3 scripts/check-translationese.py <dir...>
 
 - 契约：`text-edit-contract`
 - 基元：见上表
-- 学术润色与忠实度：`paper-polish`
+- 学术润色与忠实度：`academic-writing-standards`
 - 投稿前审查：`pre-submission-reviewer`
 
 ## 来源

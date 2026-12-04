@@ -1,10 +1,9 @@
 ---
 name: talk-decks
-description: 'MANDATORY / ALWAYS use when structuring and delivering a scientific talk deck: seminar, conference talk, thesis defence, or group meeting. Covers the narrative arc, slide budget, assertion-evidence titles, text and figure limits, speaker notes, timing, Q&A preparation, and the render-and-review loop. Triggers: 学术汇报, 答辩PPT, 组会汇报, 会议报告, scientific talk, seminar slides.'
+description: 'MANDATORY / ALWAYS use when structuring and delivering a scientific talk deck: seminar, conference talk, thesis defence, narrative arc, slide budget, Q&A. Triggers: 学术汇报, 答辩PPT, 组会汇报, talk slides.'
 description_zh: 学术汇报 答辩 组会 幻灯片 会议报告
 license: MIT
 ---
-
 # 学术报告幻灯片
 
 对象是**一场报告**：叙事、每页一个观点、节奏、讲稿和验收。文件级 PPTX 读写归

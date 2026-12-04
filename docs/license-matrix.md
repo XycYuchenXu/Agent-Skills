@@ -5,7 +5,7 @@
 | 状态 | 数量 | 含义 |
 |:--|--:|:--|
 | `ok` | 30 | 可随仓库公开分发（保留署名） |
-| `restricted` | 83 | 含不可商用或 SA 条款：可公开但须显著标注 |
+| `restricted` | 76 | 含不可商用或 SA 条款：可公开但须显著标注 |
 | `needs-review` | 0 | 许可不明：公开前需人工确认 |
 | `blocked` | 0 | 无再分发授权：公开前必须移除或取得许可 |
 
@@ -34,7 +34,6 @@
 | `citation-verifier` | 04_Literature_and_Research_Design | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `claim-source-verification` | 04_Literature_and_Research_Design | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `deep-research` | 04_Literature_and_Research_Design | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
-| `hypothesis-formulation` | 04_Literature_and_Research_Design | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `idea-evaluator` | 04_Literature_and_Research_Design | hkust | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `literature-search-arxiv` | 04_Literature_and_Research_Design | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `literature-search-openalex` | 04_Literature_and_Research_Design | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
@@ -42,12 +41,8 @@
 | `identification-proofs` | 05_Statistics_and_Math_Theory | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `proof-architect` | 05_Statistics_and_Math_Theory | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `proof-writer` | 05_Statistics_and_Math_Theory | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
-| `stat-result-validator` | 05_Statistics_and_Math_Theory | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `statistical-experimental-evaluation` | 05_Statistics_and_Math_Theory | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
-| `statistical-method-design` | 05_Statistics_and_Math_Theory | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
-| `statistical-problem-formulation` | 05_Statistics_and_Math_Theory | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
-| `statistical-reporting` | 05_Statistics_and_Math_Theory | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
-| `statistical-theory-analysis` | 05_Statistics_and_Math_Theory | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
+| `statistical-methodology-study` | 05_Statistics_and_Math_Theory | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `aer-replication` | 06_Econometrics_and_Causal_Inference | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `causal-inference-mixtape` | 06_Econometrics_and_Causal_Inference | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `did-analysis` | 06_Econometrics_and_Causal_Inference | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
@@ -68,8 +63,6 @@
 | `fund-technical-route-writer` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `nature-proposal-writer` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `nsfc-figure` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
-| `nsfc-literature` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
-| `nsfc-policy` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `nsfc-write` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `write-grant-proposal` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `ai-visual-assets` | 09_Figures_Slides_and_Documents | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |

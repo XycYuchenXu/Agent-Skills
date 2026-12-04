@@ -3,11 +3,11 @@
 
 # 🧠 Universal Agent Skills
 
-**113 个技能 · 10 个对象分类 · 一处维护，全机客户端共享的精简技能中枢**
+**106 个技能 · 10 个对象分类 · 一处维护，全机客户端共享的精简技能中枢**
 
-[![Skills](https://img.shields.io/badge/skills-113-4f8cff?style=flat-square)](#categories)
+[![Skills](https://img.shields.io/badge/skills-106-4f8cff?style=flat-square)](#categories)
 [![Categories](https://img.shields.io/badge/categories-10-7c5cff?style=flat-square)](#categories)
-[![Verified](https://img.shields.io/badge/frontmatter-113%2F113%20passing-2ecc71?style=flat-square)](#verify)
+[![Verified](https://img.shields.io/badge/frontmatter-106%2F106%20passing-2ecc71?style=flat-square)](#verify)
 [![Mounts](https://img.shields.io/badge/mount_points-30-ff9f43?style=flat-square)](#mounts)
 [![Metadata](https://img.shields.io/badge/metadata-~25%20KB-e67e22?style=flat-square)](#why)
 [![Python](https://img.shields.io/badge/python-3.9%E2%80%943.13-3776ab?style=flat-square&logo=python&logoColor=white)](#quickstart)
@@ -30,9 +30,9 @@
 > **整仓许可是 CC BY-NC-SA 4.0**（不可商用；改编须同许可；须署名）。
 > 部分第三方技能保留各自的 MIT / Apache-2.0 / CC BY 4.0 许可，单独使用这些组件时按其自身条款；明细见 [docs/license-matrix.md](docs/license-matrix.md)。
 
-## <a id="why"></a>🎯 为什么是 113 个
+## <a id="why"></a>🎯 为什么是 106 个
 
-113 个技能按对象分层，覆盖从文本编辑原语到交付件的完整科研链路：
+106 个技能按对象分层，覆盖从文本编辑原语到交付件的完整科研链路：
 文本 → 稿件与 LaTeX → 审稿与回复 → 文献与研究设计 → 统计与数学理论 → 计量因果推断 →
 统计计算与机器学习 → 基金申报 → 交付件与视觉产物 → 代码与工作流纪律。
 
@@ -84,7 +84,7 @@ bash scripts/link_to_agents.sh     # 4) DSH / Qoder / Kimi / 豆包 / 编辑器 
 ```mermaid
 flowchart LR
     subgraph SRC["唯一手写源"]
-        C["categories/<br/>10 类 × 113 技能"]
+        C["categories/<br/>10 类 × 106 技能"]
         S["scripts/<br/>rebuild · verify · link · audit"]
     end
     subgraph GEN["生成物"]
@@ -186,11 +186,11 @@ python3 scripts/link_all_agents.py --purge-dangling # entries 模式顺带清理
 | 01 | [`Text_Editing_Primitives`](categories/01_Text_Editing_Primitives) | 一段既有文本（词 / 句 / 段 / 标题 / 标点 / 语域 / 主张强度） | 14 |
 | 02 | [`Manuscript_and_LaTeX`](categories/02_Manuscript_and_LaTeX) | 一份学术稿件与 LaTeX 源码（结构、章节、公式、表格与排版机制） | 10 |
 | 03 | [`Review_and_Rebuttal`](categories/03_Review_and_Rebuttal) | 被评审的稿件、同行评议报告与逐条答辩回复信 | 6 |
-| 04 | [`Literature_and_Research_Design`](categories/04_Literature_and_Research_Design) | 文献检索、引文核查、Zotero、立项构思、假设构建与消融设计 | 14 |
-| 05 | [`Statistics_and_Math_Theory`](categories/05_Statistics_and_Math_Theory) | 统计方法论、蒙特卡洛仿真、公式推导、定理证明、SymPy | 12 |
+| 04 | [`Literature_and_Research_Design`](categories/04_Literature_and_Research_Design) | 文献检索、引文核查、Zotero、立项构思、假设构建与消融设计 | 13 |
+| 05 | [`Statistics_and_Math_Theory`](categories/05_Statistics_and_Math_Theory) | 统计方法论、蒙特卡洛仿真、公式推导、定理证明、SymPy | 8 |
 | 06 | [`Econometrics_and_Causal_Inference`](categories/06_Econometrics_and_Causal_Inference) | 因果估计量（DID / IV / RDD / SCM / 事件研究 / R 与 Python 实证） | 11 |
 | 07 | [`Statistical_Computing_and_ML`](categories/07_Statistical_Computing_and_ML) | 统计建模、时间序列、贝叶斯、PyTorch、并行与 GPU 加速 | 9 |
-| 08 | [`Grants_and_Proposals`](categories/08_Grants_and_Proposals) | 基金申报书与开题报告（NSFC 青年 / 面上 / 重点研发与技术路线） | 10 |
+| 08 | [`Grants_and_Proposals`](categories/08_Grants_and_Proposals) | 基金申报书与开题报告（NSFC 青年 / 面上 / 重点研发与技术路线） | 8 |
 | 09 | [`Figures_Slides_and_Documents`](categories/09_Figures_Slides_and_Documents) | 交付件与视觉产物（Word / Excel / PPT / PDF、文档转换、海报、幻灯片、数据图、图表、生成式插图） | 13 |
 | 10 | [`Code_and_Workflow_Discipline`](categories/10_Code_and_Workflow_Discipline) | 代码审查、任务规划、运行前检查、增量验证、安全与收尾纪律 | 14 |
 

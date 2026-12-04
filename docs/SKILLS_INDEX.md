@@ -1,6 +1,6 @@
 # Universal Agent Skills Index (全量通用技能索引表)
 
-> **本电脑统一技能库全景索引** | 涵盖 **113** 个高精度专业 Agent 技能，划分为 **10 个核心领域**。
+> **本电脑统一技能库全景索引** | 涵盖 **106** 个高精度专业 Agent 技能，划分为 **10 个核心领域**。
 > 所有技能均已完成去重、结构拆解、跨领域重组，并原生支持 **DeepSeek**, **Kimi**, **通义千问 Qwen**, **Qoder**, **豆包**, **Claude Code**, **OpenAI Codex**, **Gemini / Antigravity**, **Cursor** 等所有终端与编辑器 Agent。
 
 ## 目录速查
@@ -8,11 +8,11 @@
 - [01_Text_Editing_Primitives (14)](#01-text-editing-primitives)
 - [02_Manuscript_and_LaTeX (10)](#02-manuscript-and-latex)
 - [03_Review_and_Rebuttal (6)](#03-review-and-rebuttal)
-- [04_Literature_and_Research_Design (14)](#04-literature-and-research-design)
-- [05_Statistics_and_Math_Theory (12)](#05-statistics-and-math-theory)
+- [04_Literature_and_Research_Design (13)](#04-literature-and-research-design)
+- [05_Statistics_and_Math_Theory (8)](#05-statistics-and-math-theory)
 - [06_Econometrics_and_Causal_Inference (11)](#06-econometrics-and-causal-inference)
 - [07_Statistical_Computing_and_ML (9)](#07-statistical-computing-and-ml)
-- [08_Grants_and_Proposals (10)](#08-grants-and-proposals)
+- [08_Grants_and_Proposals (8)](#08-grants-and-proposals)
 - [09_Figures_Slides_and_Documents (13)](#09-figures-slides-and-documents)
 - [10_Code_and_Workflow_Discipline (14)](#10-code-and-workflow-discipline)
 
@@ -63,7 +63,7 @@
 | **`rebuttal-response`** | 分析、起草、修改或审计科学同行评审回复信与逐条答辩：审稿意见、回复信、rebuttal、修改说明、引用的稿件改动，以及回复必须与稿件一致的情形。附带分诊与立场、回复模式、最终审计参考。触发词：审稿意见回复, 逐条答辩, rebuttal, 回复审稿人, 修改说明, 返修信, 审稿... |
 | **`submission-audit`** | 投稿或返修前的终检：主张支撑、图表面板覆盖、图注同步、方法引用、术语稳定性与面向期刊的风险点。附带图表引用检查脚本。触发词：投稿前检查, 终检, 返修检查, 图表覆盖, 图注同步, 术语稳定, 投稿风险.... |
 
-### <a id="04-literature-and-research-design"></a>04_Literature_and_Research_Design (共 14 项)
+### <a id="04-literature-and-research-design"></a>04_Literature_and_Research_Design (共 13 项)
 
 | 技能名称 | 功能与触发范围描述 |
 |---|---|
@@ -72,7 +72,6 @@
 | **`citation-verifier`** | 检查稿件引用与参考文献的卫生状况：DOI 或 PMID 完整性、占位参考文献、BibTeX 一致性，投稿或返修前使用。附带 BibTeX 工具链参考与两个审计脚本（audit_bib.py、scan_citations.py）。触发词：引用检查, 参考文献核验, BibTeX 一... |
 | **`claim-source-verification`** | 核对稿件中的主张与其所引来源是否相符，在文献检索结果进入草稿前先行验证，并检查代理或合作者提议但缺乏依据的参考文献。附带对抗性验证协议与拒稿分类参考。适用于防止引用幻觉与来源误引。触发词：主张核验, 来源核对, 引用真实性, 文献核验, 防止幻觉引用, 证据对应, 引文支撑.... |
 | **`deep-research`** | 研究 深度研究 文獻回顧 文献综述 系统性文献综述 元分析 事实查核 引导研究 梳理前沿... |
-| **`hypothesis-formulation`** | 假说构建 科学假说提出 可证伪假设设计... |
 | **`idea-evaluator`** | 课题评估 点子把关 导师级评估 研究可行性评估... |
 | **`literature-review`** | 系统性学术文献综述：跨多个核心数据库执行文献收集、证据综合、研究脉络梳理与空白分析。 适用场景与触发词：文献综述, 系统性文献回顾, 研究现状梳理, 文献脉络分析, 领域进展综述。... |
 | **`literature-search-arxiv`** | ArXiv 科学预印本文献检索：搜索最新预印本论文、提取摘要元数据并下载完整 PDF 或 HTML 文本。 适用场景与触发词：arxiv搜索, arxiv文献, 预印本检索, 下载arxiv论文, 论文检索。... |
@@ -82,7 +81,7 @@
 | **`pyzotero`** | 文献库 导入 条目 文献同步... |
 | **`scientific-critical-thinking`** | 批判性思维 科学质疑 论证严谨性 实验设计把关 识别偏倚... |
 
-### <a id="05-statistics-and-math-theory"></a>05_Statistics_and_Math_Theory (共 12 项)
+### <a id="05-statistics-and-math-theory"></a>05_Statistics_and_Math_Theory (共 8 项)
 
 | 技能名称 | 功能与触发范围描述 |
 |---|---|
@@ -90,13 +89,9 @@
 | **`identification-proofs`** | 识别证明 因果识别证明 点识别与边界推导... |
 | **`proof-architect`** | 证明结构规划 引理分解 定理证明架构... |
 | **`proof-writer`** | 数学证明 定理证明 严格证明 证明撰写 理论证明 补全证明 写证明 证明某个命题... |
-| **`stat-result-validator`** | 实证统计分析结果与效应量检验器：自动化核验置信区间、p值一致性、自由度匹配及检验力大小。 适用场景与触发词：统计结果核验, p值一致性检验, 效应量校验, 实验结果复核, 统计稳健性检查。... |
 | **`statistical-analysis`** | 向导式统计检验方法选择与规范报告：针对数据分布特征选择正确检验方法，并生成符合 APA 标准的报告。 适用场景与触发词：统计检验选型, 假设检验指南, 差异显著性检验, apa统计报告, 统计选型建议。... |
 | **`statistical-experimental-evaluation`** | 严格实验评估协议设计：规范制定基线选取、消融对照、超参数调优网格及统计抽样方案。 适用场景与触发词：实验评估协议, 实验对照设计, 基线对比方案, 统计抽样规范, 严谨实验方案。... |
-| **`statistical-method-design`** | 面向新场景的统计推断方法设计：推导目标估计量、渐近方差及在违背常规分布假设下的修正方法。 适用场景与触发词：统计方法设计, 估计量推导, 渐近性质分析, 非标准统计推断, 理论推导。... |
-| **`statistical-problem-formulation`** | 实际科学问题的规范统计形式化建模：将领域问题准确转化为参数估计、假设检验或因果图识别问题。 适用场景与触发词：统计问题形式化, 科学问题建模, 变量定义与识别, 因果图构建, 统计建模界定。... |
-| **`statistical-reporting`** | 国际权威期刊标准统计报告撰写：输出精准符合 Nature/Science/APA 规范的统计值描述与置信区间段落。 适用场景与触发词：统计报告规范, 学术统计撰写, 置信区间标准表述, nature统计标准, 论文统计结果。... |
-| **`statistical-theory-analysis`** | 统计理论框架推导与极限性质分析：利用大数定律、中心极限定理证明估计量的一致性与渐近正态性。 适用场景与触发词：统计理论分析, 估计量一致性证明, 渐近正态性, 渐近方差推导, 统计理论推演。... |
+| **`statistical-methodology-study`** | 统计方法论全流程研究：问题形式化（DGP/目标参数）、估计量与算法设计、渐近理论分析（一致性/渐近正态/极小极大）及结果链条校验。... |
 | **`sympy`** | Python 符号代数与符号数学计算库：支持精确微积分、矩阵代数、符号方程求解、泰勒级数展开及定理公式验证。 适用场景与触发词：sympy, 符号计算, 符号代数, 符号微积分, 符号求导, 方程求解, 矩阵化简, 理论推导计算。... |
 
 ### <a id="06-econometrics-and-causal-inference"></a>06_Econometrics_and_Causal_Inference (共 11 项)
@@ -129,7 +124,7 @@
 | **`timesfm-forecasting`** | Google TimesFM 零样本时间序列预测大模型：无需训练微调，直接对销售、传感器、能耗等单变量时序进行高精度外推。 适用场景与触发词：timesfm, 零样本时序预测, 时序大模型, 趋势外推, 销量传感器预测。... |
 | **`torch-geometric`** | PyTorch Geometric (PyG) 工业级图神经网络库：构建节点分类、边预测、图分类及大规模分子拓扑网络深度模型。 适用场景与触发词：torch-geometric, pyg, 图神经网络, gnn模型开发, 图卷积网络, 拓扑图深度学习。... |
 
-### <a id="08-grants-and-proposals"></a>08_Grants_and_Proposals (共 10 项)
+### <a id="08-grants-and-proposals"></a>08_Grants_and_Proposals (共 8 项)
 
 | 技能名称 | 功能与触发范围描述 |
 |---|---|
@@ -139,8 +134,6 @@
 | **`fund-technical-route-writer`** | 研究方法、技术路线、创新特色、可行性分析 技术路线 研究方案 研究方法 创新特色 可行性分析 基金技术路线 方案设计... |
 | **`nature-proposal-writer`** | 开题报告 开题报告 课题开题 研究计划书 课题立项报告 基金立项依据 研究计划、开题报告、科研项目申请书... |
 | **`nsfc-figure`** | 路线图 技术路线图 概念图 假说机制图 基金配图 标书画图 申报书图表... |
-| **`nsfc-literature`** | 基金文献 国自然文献检索 标书参考文献 申请书佐证文献... |
-| **`nsfc-policy`** | 限项规定 基金政策 国自然限项 申请代码 申报规定 评审政策 资助政策 查重限项... |
 | **`nsfc-write`** | 国家自然科学基金 青年基金、面上项目、重点项目、区域联合基金等 国家自然科学基金 国自然 青年基金 面上项目 基金申请书 撰写基金 基金申报 基金评审 标书撰写... |
 | **`write-grant-proposal`** | 产学研联合基金 揭榜挂帅 基金申报 科技重大专项 产学研合作申报 揭榜挂帅 省市基金 重点研发计划 申请书撰写... |
 

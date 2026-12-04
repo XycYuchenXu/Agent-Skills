@@ -189,7 +189,7 @@ tags:
 - 框架与修辞：`rhetoric-repair`；句内句法：`sentence-syntax-repair`；相邻句：`sentence-chain-repair`。
 - 标点：`punctuation-discipline`；段首：`paragraph-opening-repair`；标题与列表：`heading-and-list-hygiene`。
 - 主张强度：`claim-calibration`；姿态：`stance-and-posture-repair`；语体：`register-conversion`。
-- 词表的上游：`pre-submission-reviewer`（投稿前审查）、`paper-polish`（润色）。
+- 词表的上游：`pre-submission-reviewer`（投稿前审查）、`academic-writing-standards`（润色）。
 
 ## 来源
 

@@ -279,7 +279,7 @@ hyperparameters, architecture details sufficient to reimplement, final design de
 what to observe; report error-bar methodology, tuning ranges, compute, and seeds. Claim
 strength: `claim-calibration`.
 
-**Step 7: Related Work** — organization and fair positioning: `scientific-writing`. ML-local
+**Step 7: Related Work** — organization and fair positioning: `academic-writing-standards`. ML-local
 habit: cite generously, because reviewers are often the authors of the neighbouring work.
 
 **Step 8: Limitations** — write the scope once, not a defence; the voice rules are in
@@ -748,7 +748,7 @@ Route by symptom:
 
 | Symptom | Owner |
 |---|---|
-| Abstract generic, introduction too long, contribution not front-loaded | `scientific-writing` / `intro-drafter` |
+| Abstract generic, introduction too long, contribution not front-loaded | `academic-writing-standards` / `intro-drafter` |
 | Experiment does not name the claim it tests | `manuscript-optimizer` |
 | Reviewers cannot follow the prose | `write-scientific-manuscript` |
 | Claim outruns the evidence | `claim-calibration` |
@@ -792,7 +792,7 @@ keep decimal precision consistent.
 
 ### Figures
 
-Figure design and export are owned by `scientific-visualization`. ML-local convention:
+Figure design and export are owned by `plot-specs`. ML-local convention:
 vector graphics (PDF/EPS) for plots, 600 dpi raster only for photographs, a colorblind-safe
 palette (Okabe-Ito or Paul Tol), a grayscale readability check, no title inside the figure,
 and a caption that stands alone.

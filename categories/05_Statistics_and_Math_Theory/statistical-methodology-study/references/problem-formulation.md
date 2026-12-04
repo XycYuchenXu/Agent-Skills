@@ -1,14 +1,3 @@
----
-name: statistical-problem-formulation
-description: 'Formulate statistical research problems with formal notation, target parameters, data-generating processes (DGP), and identifiability assumptions. Triggers: dgp formulation, 统计问题形式化, 数据生成过程, 目标参数.'
-description_zh: 实际科学问题的规范统计形式化建模：将领域问题准确转化为参数估计、假设检验或因果图识别问题。 适用场景与触发词：统计问题形式化, 科学问题建模, 变量定义与识别, 因果图构建, 统计建模界定。
-metadata:
-  category: domain
-  trigger-keywords: problem formulation,statistical formulation,estimand,assumptions,data model,hypothesis,theory target
-  applicable-stages: 1,2,3,4,5
-  priority: '1'
-license: CC-BY-NC-SA-4.0
----
 # Statistical Problem Formulation
 
 ## Overview

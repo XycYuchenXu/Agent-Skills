@@ -1,10 +1,9 @@
 ---
 name: pdf-documents
-description: 'MANDATORY / ALWAYS use when reading, extracting, splitting, merging, rotating, generating, or form-filling PDF (.pdf) files: text and table extraction with page anchors, page-level operations, AcroForm field enumeration and filling with flattening, encryption, metadata, and OCR escalation for scanned files. Triggers: pdf, 读取PDF, 提取PDF内容, PDF表格, 合并PDF, 拆分PDF, 填表, 加水印.'
+description: 'MANDATORY / ALWAYS use when reading, extracting text/tables, splitting, merging, rotating, generating, or form-filling PDF (.pdf) files. Triggers: pdf, 读取PDF, 提取PDF内容, PDF表格, 合并PDF.'
 description_zh: PDF 读取 抽取 合并 拆分 表单 水印
 license: CC-BY-NC-SA-4.0
 ---
-
 # PDF 文档（.pdf）
 
 对象是**一份 PDF 文件**。PDF 是页对象 + 内容流 + 可选表单字典（AcroForm）。

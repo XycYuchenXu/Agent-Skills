@@ -577,11 +577,11 @@ print(f"TimesFM MAE: {np.mean(np.abs(actual - tfm_point[0])):.2f}")
 print(f"ARIMA MAE:   {np.mean(np.abs(actual - arima_forecast)):.2f}")
 ```
 
-### With `matplotlib` / `scientific-visualization`
+### With Matplotlib / `plot-specs`
 
 Plot forecasts with prediction intervals as publication-quality figures.
 
-### With `exploratory-data-analysis`
+### With `statistical-analysis`
 
 Run EDA on the time series before forecasting to understand trends, seasonality, and stationarity.
 
