@@ -1,5 +1,12 @@
 # 变更记录
 
+## 7.6 — 2026-12
+
+- **参考锚点与获取渠道校准（Evergreen Calibration）**：
+  - **第 8 类（基金与申报）**：在 `nsfc-write/references/policy-and-compliance.md`、`SKILL.md`、`review-criteria.md`、`talent-program-application`、`nsfc-figure` 与 `fund-background-writer` 中，以「参考锚点 + 当年度官方核验」语态保留有价值的近年改革动向（正文瘦身提质、代表作个人实质贡献、AI 使用声明、交叉/科学工具/非共识试点）、典型项目规模量级、五年规划范例及国家自然科学基金委官方检索渠道。
+  - **第 2 类（`ml-paper-writing`）**：升级 `templates/README.md` 与相关参考文档，补充各顶会（ICML/ICLR/NeurIPS/ACL/AAAI/COLM）官方门户、Git 仓库、明确检索关键词及下载后校验清单，并保留近年材料要求与季节节奏参考。
+  - **元技能**：在 `meta/skill-library-architecture` 中将去时效化原则细化为四级分诊（直接保留 / 参考锚点+核验 / 提供获取渠道 / 直接删除 + 豁免保留）。
+
 ## 7.5 — 2026-12
 
 - **全库去时效化与长效重构（Evergreen De-Dating）**：

@@ -196,7 +196,7 @@ ICML requires a Broader Impact Statement at the end of the paper, before referen
 
 ### LLM Disclosure Policy
 
-> Verify the target edition's exact disclosure wording in the official Author Guide.
+> Recent editions of major venues — notably ICLR, NeurIPS, ICML, and ACL — increasingly require explicit LLM-use disclosure when LLMs act as substantial contributors; verify the target edition's exact scope and placement in the official Author Guide.
 
 ICLR has a specific LLM disclosure requirement:
 

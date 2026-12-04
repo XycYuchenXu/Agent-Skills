@@ -103,7 +103,7 @@ Reviewers are explicitly instructed to:
 
 ### Typical Review Cycle (NeurIPS / Major ML Venues)
 
-> Exact dates are published in each edition's official Call for Papers.
+> For example, NeurIPS typically follows a spring submission → early-summer reviewing → mid-summer rebuttal/discussion → early-autumn notification cadence; exact calendar dates vary each year — verify in the target edition's official Call for Papers.
 
 - Bidding → Reviewing period → Author rebuttals → Reviewer–AC discussion → Final notifications
 

@@ -240,7 +240,7 @@ Understanding reviewer behavior helps prioritize your effort:
 
 ### ML/AI Conferences
 
-> Typical recurring limits shown below; always verify the target edition's official Call for Papers (CFP) and author kit.
+> Typical recurring limits and recent venue-policy conventions (checklist, lay summary, broader impact, contributor-level LLM disclosure, reciprocal reviewing, mandatory limitations) are shown below; always verify against the target edition's official Call for Papers (CFP) and fetch templates via the official portals/search channels in [templates/README.md](templates/README.md).
 
 | Conference | Page Limit | Extra for Camera-Ready | Key Requirement |
 |---|---|---|---|

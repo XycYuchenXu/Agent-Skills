@@ -2,16 +2,23 @@
 
 > **Important**: Never reuse a prior year's `.sty` / `.bst` template files (which can cause desk rejection). Always download the target edition's official author kit from the venue's website or official repository before preparing a submission.
 
-## Official Template Portals
+## Official Template Portals & Retrieval Channels
 
-| Conference | Official Portal / Template Repo | Typical Style Package Pattern |
-|---|---|---|
-| **ICML** | https://icml.cc/ | `icml<YYYY>` (`\usepackage{icml<YYYY>}` / `[accepted]`) |
-| **ICLR** | https://iclr.cc/ · https://github.com/ICLR/Master-Template | `iclr<YYYY>_conference` (`[submission]` / `[final]`) |
-| **NeurIPS** | https://neurips.cc/ | `neurips_<YYYY>` (`\usepackage{neurips_<YYYY>}` / `[final]`) |
-| **ACL / EMNLP / NAACL** | https://github.com/acl-org/acl-style-files | `acl` (`\usepackage[review]{acl}` / `\usepackage{acl}`) |
-| **AAAI** | https://aaai.org/ | `aaai<YYYY>` (`\usepackage[submission]{aaai<YYYY>}` / `\usepackage{aaai<YYYY>}`) |
-| **COLM** | https://colmweb.org/ · https://github.com/COLM-org/Template | `colm<YYYY>_conference` (`[submission]` / `[final]`) |
+| Conference | Official Portal / Git Repo | Recommended Search / Retrieval Channel | Typical Style Package Pattern |
+|---|---|---|---|
+| **ICML** | https://icml.cc/ | Search `site:icml.cc "<YYYY>" "AuthorInstructions" OR "style files"` or Overleaf official ICML template | `icml<YYYY>` (`\usepackage{icml<YYYY>}` / `[accepted]`) |
+| **ICLR** | https://iclr.cc/ · https://github.com/ICLR/Master-Template | Clone/download target `<YYYY>` branch or release from `ICLR/Master-Template`, or search `site:iclr.cc "<YYYY>" "AuthorGuide"` | `iclr<YYYY>_conference` (`[submission]` / `[final]`) |
+| **NeurIPS** | https://neurips.cc/ | Search `site:neurips.cc "<YYYY>" "PaperInformation/StyleFiles"` or Overleaf official NeurIPS template | `neurips_<YYYY>` (`\usepackage{neurips_<YYYY>}` / `[final]`) |
+| **ACL / EMNLP / NAACL** | https://github.com/acl-org/acl-style-files · https://aclrollingreview.org/ | Clone or download latest `main` directly from `acl-org/acl-style-files` (rolling evergreen repo) | `acl` (`\usepackage[review]{acl}` / `\usepackage{acl}`) |
+| **AAAI** | https://aaai.org/ | Search `site:aaai.org "Author Kit" "<YYYY>"` (AAAI enforces strict layout/package rules; read the Author Kit README carefully) | `aaai<YYYY>` (`\usepackage[submission]{aaai<YYYY>}` / `\usepackage{aaai<YYYY>}`) |
+| **COLM** | https://colmweb.org/ · https://github.com/COLM-org/Template | Check latest release/edition directory in `COLM-org/Template` | `colm<YYYY>_conference` (`[submission]` / `[final]`) |
+
+### Template Verification Checklist After Download
+
+1. Confirm the `.sty` running header/footer matches the **target edition year** (never submit with a prior year's header);
+2. Confirm submission vs camera-ready package option (`[submission]` / `[review]` / `[final]` / `[accepted]`);
+3. Check the target edition's CFP for newly added or modified mandatory sections (paper checklist, LLM disclosure, broader impact, limitations, ethics);
+4. Smoke-compile the official template's sample `.tex` (`latexmk -pdf`) before migrating manuscript sections.
 
 ## Typical Page Limits Summary
 
