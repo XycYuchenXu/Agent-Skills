@@ -2,6 +2,7 @@
 name: fund-technical-route-writer
 description: 'MANDATORY / ALWAYS use when designing or refining NSFC Methodology, Technical Route, Feasibility, and Innovations (研究方案、技术路线、创新特色、可行性分析). Triggers: 技术路线, 研究方案, 创新特色, 可行性分析.'
 description_zh: 研究方法、技术路线、创新特色、可行性分析                      技术路线 研究方案 研究方法 创新特色 可行性分析     基金技术路线 方案设计
+license: CC-BY-NC-SA-4.0
 ---
 # NSFC「研究方法—技术路线—创新和特色」写作技能
 

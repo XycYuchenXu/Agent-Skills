@@ -2,6 +2,7 @@
 name: claim-source-verification
 description: 'Adversarial claim-to-source verification before references enter a draft: verify every cited paper actually supports the exact claim attributed to it. Triggers: verify claims against sources, 核对引文真实性, 引文核查.'
 description_zh: 核对稿件中的主张与其所引来源是否相符，在文献检索结果进入草稿前先行验证，并检查代理或合作者提议但缺乏依据的参考文献。附带对抗性验证协议与拒稿分类参考。适用于防止引用幻觉与来源误引。触发词：主张核验, 来源核对, 引用真实性, 文献核验, 防止幻觉引用, 证据对应, 引文支撑.
+license: CC-BY-NC-SA-4.0
 ---
 # Claim-Source Verification
 

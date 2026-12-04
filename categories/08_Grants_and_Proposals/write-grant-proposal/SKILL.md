@@ -2,6 +2,7 @@
 name: write-grant-proposal
 description: 'MANDATORY / ALWAYS use when writing or reviewing major non-NSFC science grants, provincial/key R&D programs (重点研发计划), or industry-university challenge grants (揭榜挂帅). Triggers: 重点研发计划, 省市基金, 揭榜挂帅, grant proposal.'
 description_zh: 产学研联合基金    揭榜挂帅                     基金申报 科技重大专项 产学研合作申报 揭榜挂帅 省市基金 重点研发计划 申请书撰写
+license: CC-BY-NC-SA-4.0
 ---
 # 写本子技能
 

@@ -2,6 +2,7 @@
 name: submission-audit
 description: 'Run a resubmission preflight on a revised manuscript, response letter, and delta: claim support, figure-panel coverage, legend sync, methods refs, terminology stability. Triggers: resubmission preflight, 返修检查, 重投核查.'
 description_zh: 投稿或返修前的终检：主张支撑、图表面板覆盖、图注同步、方法引用、术语稳定性与面向期刊的风险点。附带图表引用检查脚本。触发词：投稿前检查, 终检, 返修检查, 图表覆盖, 图注同步, 术语稳定, 投稿风险.
+license: CC-BY-NC-SA-4.0
 ---
 # Submission Audit — resubmission delta preflight
 

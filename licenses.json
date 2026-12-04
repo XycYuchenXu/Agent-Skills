@@ -2,19 +2,19 @@
  "generated_by": "scripts/audit_licenses.py",
  "schema_version": 1,
  "counts": {
-  "ok": 110,
-  "restricted": 3
+  "restricted": 83,
+  "ok": 30
  },
  "skills": [
   {
    "name": "academic-writing-standards",
    "category": "01_Text_Editing_Primitives",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "claim-calibration",
@@ -80,11 +80,11 @@
    "name": "register-conversion",
    "category": "01_Text_Editing_Primitives",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "rhetoric-repair",
@@ -130,31 +130,31 @@
    "name": "text-edit-contract",
    "category": "01_Text_Editing_Primitives",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "write-scientific-manuscript",
    "category": "01_Text_Editing_Primitives",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "draft-marker-discipline",
    "category": "02_Manuscript_and_LaTeX",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "intro-drafter",
@@ -170,91 +170,91 @@
    "name": "latex-math-notation-standards",
    "category": "02_Manuscript_and_LaTeX",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "latex-source-editing",
    "category": "02_Manuscript_and_LaTeX",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "latex-table-formatting",
    "category": "02_Manuscript_and_LaTeX",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "manuscript-optimizer",
    "category": "02_Manuscript_and_LaTeX",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "math-writing-practice",
    "category": "02_Manuscript_and_LaTeX",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "ml-paper-writing",
    "category": "02_Manuscript_and_LaTeX",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "paper-spine",
    "category": "02_Manuscript_and_LaTeX",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "theory-paper-writing",
    "category": "02_Manuscript_and_LaTeX",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "academic-paper-reviewer",
    "category": "03_Review_and_Rebuttal",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "peer-review",
@@ -280,41 +280,41 @@
    "name": "rebuttal-guidance",
    "category": "03_Review_and_Rebuttal",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "rebuttal-response",
    "category": "03_Review_and_Rebuttal",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "submission-audit",
    "category": "03_Review_and_Rebuttal",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "ablation-studies-guide",
    "category": "04_Literature_and_Research_Design",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "citation-management",
@@ -330,41 +330,41 @@
    "name": "citation-verifier",
    "category": "04_Literature_and_Research_Design",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "claim-source-verification",
    "category": "04_Literature_and_Research_Design",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "deep-research",
    "category": "04_Literature_and_Research_Design",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "hypothesis-formulation",
    "category": "04_Literature_and_Research_Design",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "idea-evaluator",
@@ -390,21 +390,21 @@
    "name": "literature-search-arxiv",
    "category": "04_Literature_and_Research_Design",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "literature-search-openalex",
    "category": "04_Literature_and_Research_Design",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "nature-reader",
@@ -450,51 +450,51 @@
    "name": "formula-derivation",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "identification-proofs",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "proof-architect",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "proof-writer",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "stat-result-validator",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "statistical-analysis",
@@ -510,51 +510,51 @@
    "name": "statistical-experimental-evaluation",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "statistical-method-design",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "statistical-problem-formulation",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "statistical-reporting",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "statistical-theory-analysis",
    "category": "05_Statistics_and_Math_Theory",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "sympy",
@@ -570,111 +570,111 @@
    "name": "aer-replication",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "causal-inference-mixtape",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "did-analysis",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "event-studies",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "full-empirical-analysis-python",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "full-empirical-analysis-r",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "iv-estimation",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "p-hacking-immunization",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "panel-data",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "rdd-analysis",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "synthetic-control",
    "category": "06_Econometrics_and_Causal_Inference",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "aeon",
@@ -690,21 +690,21 @@
    "name": "optimize-for-gpu",
    "category": "07_Statistical_Computing_and_ML",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "parallel-computing",
    "category": "07_Statistical_Computing_and_ML",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "pymc",
@@ -760,121 +760,121 @@
    "name": "torch-geometric",
    "category": "07_Statistical_Computing_and_ML",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "fund-background-writer",
    "category": "08_Grants_and_Proposals",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "fund-literature-review-writer",
    "category": "08_Grants_and_Proposals",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "fund-research-content-writer",
    "category": "08_Grants_and_Proposals",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "fund-technical-route-writer",
    "category": "08_Grants_and_Proposals",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "nature-proposal-writer",
    "category": "08_Grants_and_Proposals",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "nsfc-figure",
    "category": "08_Grants_and_Proposals",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "nsfc-literature",
    "category": "08_Grants_and_Proposals",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "nsfc-policy",
    "category": "08_Grants_and_Proposals",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "nsfc-write",
    "category": "08_Grants_and_Proposals",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "write-grant-proposal",
    "category": "08_Grants_and_Proposals",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "ai-visual-assets",
    "category": "09_Figures_Slides_and_Documents",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "diagrams-as-code",
@@ -900,41 +900,41 @@
    "name": "excel-workbooks",
    "category": "09_Figures_Slides_and_Documents",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "figure-pipeline",
    "category": "09_Figures_Slides_and_Documents",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "figure-planning",
    "category": "09_Figures_Slides_and_Documents",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "latex-posters",
    "category": "09_Figures_Slides_and_Documents",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "paper-to-deck",
@@ -950,11 +950,11 @@
    "name": "pdf-documents",
    "category": "09_Figures_Slides_and_Documents",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "plot-specs",
@@ -970,11 +970,11 @@
    "name": "powerpoint-decks",
    "category": "09_Figures_Slides_and_Documents",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "talk-decks",
@@ -990,151 +990,151 @@
    "name": "word-documents",
    "category": "09_Figures_Slides_and_Documents",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "code-review",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "content-consolidation",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "credentials",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "incremental-verification",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "karpathy-guidelines",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "MIT",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "MIT：保留版权与许可全文",
-   "notes": "declared: MIT"
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "planning-with-files",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "pre-run-consistency-check",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "project-organization",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "repomix",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "safe-destructive-changes",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "task-closeout",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "uv",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "verification-scope",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "verification-trust",
    "category": "10_Code_and_Workflow_Discipline",
    "source": "local",
-   "declared_license": "",
-   "spdx": "MIT",
-   "redistribution": "ok",
-   "requirement": "沿用仓库 MIT；无需额外署名",
-   "notes": ""
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   }
  ]
 }

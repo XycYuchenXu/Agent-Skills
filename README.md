@@ -11,7 +11,7 @@
 [![Mounts](https://img.shields.io/badge/mount_points-30-ff9f43?style=flat-square)](#mounts)
 [![Metadata](https://img.shields.io/badge/metadata-~25%20KB-e67e22?style=flat-square)](#why)
 [![Python](https://img.shields.io/badge/python-3.9%E2%80%943.13-3776ab?style=flat-square&logo=python&logoColor=white)](#quickstart)
-[![License](https://img.shields.io/badge/license-MIT%20%2B%20per--skill-lightgrey?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-open--source%20prep-d97706?style=flat-square)](docs/OPEN-SOURCE-READINESS.md)
 
 [为什么](#why) · [快速开始](#quickstart) · [架构](#arch) · [挂载](#mounts) · [分类](#categories) · [来源](#provenance) · [开源状态](#readiness) · [致谢](#ack)
@@ -27,8 +27,8 @@
 
 > [!IMPORTANT]
 > **已公开发布**：<https://github.com/XycYuchenXu/Agent-Skills>。
-> 113 个技能中 110 个可自由再分发；3 个来自 HKUSTDial/Supervisor-Skills 的技能标注为 CC BY-NC-SA 4.0（不可商用，改编须同许可）。
-> 仓库不含专有许可内容，许可明细见 [docs/license-matrix.md](docs/license-matrix.md)。
+> **整仓许可是 CC BY-NC-SA 4.0**（不可商用；改编须同许可；须署名）。
+> 部分第三方技能保留各自的 MIT / Apache-2.0 / CC BY 4.0 许可，单独使用这些组件时按其自身条款；明细见 [docs/license-matrix.md](docs/license-matrix.md)。
 
 ## <a id="why"></a>🎯 为什么是 113 个
 
@@ -229,7 +229,7 @@ Agent Skills/
 │   ├── CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md
 │   ├── ISSUE_TEMPLATE/
 │   └── workflows/
-├── LICENSES/                  # 许可文本位置 + 仓库 MIT 全文
+├── LICENSES/                  # 许可文本位置 + 第三方许可副本
 ├── licenses.json              # 生成物：逐技能许可清单（CI 校验）
 └── CITATION.cff · LICENSE · README.md
 ```
@@ -297,7 +297,7 @@ python3 scripts/prepublish_scan.py                # 个人信息 / 专有许可 
 | [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) | MIT | 1 | 去 AI 味证据层 |
 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | **CC BY-NC-SA 4.0** | 3 | 引言架构、想法评估、投稿前自审（不可商用） |
 | [anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) | MIT | 1 | 去防御性写作 |
-| 本仓库原创 / 整理 | 本仓库 MIT | 77 | 方法与流程类技能 |
+| 本仓库原创 / 整理 | **CC BY-NC-SA 4.0** | 80 | 方法与流程类技能 |
 
 随时核对当前分组：
 
@@ -308,9 +308,11 @@ python3 scripts/audit_provenance.py --local   # 只看无上游声明的技能
 
 ## <a id="license"></a>📜 许可
 
-- **本仓库原创部分**（分类体系、脚本、文档）：MIT，见 [LICENSE](LICENSE)。
-- **第三方技能**：保留各自上游许可，逐条列在 [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md)，
-  并在技能目录内保留 `LICENSE` / `NOTICE` 原文。**许可是随内容走的**，不因整合而消失。
+- **整个仓库**（分类体系、脚本、文档与原创技能）：**CC BY-NC-SA 4.0**，全文见 [LICENSE](LICENSE)。
+  可以自由分享与改编，但不可商用，且改编作品须以相同许可发布、保留署名。
+- **第三方技能**：保留各自上游许可（MIT / Apache-2.0 / CC BY 4.0 / CC BY-NC-SA 4.0 等），
+  逐条列在 [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md)。单独使用某个 MIT 组件时，
+  该组件仍按其自身许可可用；整仓的 NC 限制不外溢到这些组件。
 
 > [!CAUTION]
 > **不可商用成分**（当前仍在本库中，均 MIT-NC）：`register-conversion` 的语体表
@@ -324,10 +326,11 @@ python3 scripts/audit_provenance.py --local   # 只看无上游声明的技能
 
 | 项 | 状态 |
 |---|---|
-| 可公开分发 | **110 / 113** |
-| 含 NC / SA（可公开但须标注） | 3：`intro-drafter` `idea-evaluator` `pre-submission-reviewer`（CC BY-NC-SA 4.0） |
-| 专有许可（不可再分发） | **0** |
-| 个人信息 | 1 处：`nature-reader/evals` 中的他人绝对路径 |
+| 整仓许可 | **CC BY-NC-SA 4.0**（不可商用；改编须同许可；须署名） |
+| 原创技能 | 80 个，按 CC BY-NC-SA 4.0 |
+| 第三方技能 | 33 个：MIT / Apache-2.0 / CC BY 4.0 / CC BY-NC-SA 4.0，逐个保留原许可 |
+| 专有许可 | **0** |
+| 个人信息 | **0**（他人路径已替换为公开 DOI） |
 | 工程就绪 | 许可清单、扫描器、CI、治理文件、引用信息均已就位 |
 
 逐技能状态见 [docs/license-matrix.md](docs/license-matrix.md)（由 [licenses.json](licenses.json) 生成），

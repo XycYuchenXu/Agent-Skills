@@ -2,6 +2,7 @@
 name: rdd-analysis
 description: 'MANDATORY / ALWAYS use for sharp and fuzzy Regression Discontinuity Design (RDD): CCT optimal bandwidth (rdrobust), McCrary density test, covariate balance, RD plots. Triggers: RDD, regression discontinuity, 断点回归, 模糊断点, 最优带宽.'
 description_zh: 断点回归 模糊断点 清晰断点 最优带宽 操纵检验                                                    断点回归 回归不连续 运行变量 截断值 带宽选择  精确断点 模糊断点 密度检验 局部线性回归
+license: CC-BY-NC-SA-4.0
 ---
 # Regression Discontinuity Design (RDD) Skill
 

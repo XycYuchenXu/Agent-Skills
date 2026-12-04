@@ -4,7 +4,7 @@ description: 'MANDATORY / ALWAYS use when writing ML/AI conference papers (NeurI
 description_zh: 机器学习论文写作 顶会 消融实验设计
 version: 1.2.0
 author: Orchestra Research
-license: MIT
+license: CC-BY-NC-SA-4.0
 tags:
 - Academic Writing
 - NeurIPS

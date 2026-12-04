@@ -2,6 +2,7 @@
 name: citation-verifier
 description: Use when checking manuscript citations, bibliography hygiene, DOI or PMID completeness, placeholder references, or BibTeX consistency before submission or revision.
 description_zh: 检查稿件引用与参考文献的卫生状况：DOI 或 PMID 完整性、占位参考文献、BibTeX 一致性，投稿或返修前使用。附带 BibTeX 工具链参考与两个审计脚本（audit_bib.py、scan_citations.py）。触发词：引用检查, 参考文献核验, BibTeX 一致性, DOI 补全, PMID 缺失, 占位引用, 投稿前引用检查.
+license: CC-BY-NC-SA-4.0
 ---
 # Citation Verifier
 

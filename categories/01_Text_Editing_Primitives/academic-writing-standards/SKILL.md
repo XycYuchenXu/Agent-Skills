@@ -3,6 +3,7 @@ name: academic-writing-standards
 description: 'MANDATORY / ALWAYS use when drafting, revising, polishing, reviewing, or critiquing academic manuscripts, papers, reports, or rebuttals. Enforces claim calibration, academic tone, default English/LaTeX deliverables. Triggers: 学术写作规范, 论文撰写修改, 润色评价.'
 description_zh: 论文撰写 论文修改 文稿评价 论文润色 学术写作规范 批改论文 审阅文稿 措辞优化 降重改写 论文降重 论文评估 评审意见修改
 allowed-tools: Read Write Edit Grep Glob Bash
+license: CC-BY-NC-SA-4.0
 ---
 # Academic Writing Standards
 

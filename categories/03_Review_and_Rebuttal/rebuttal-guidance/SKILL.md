@@ -2,6 +2,7 @@
 name: rebuttal-guidance
 description: 'MANDATORY / ALWAYS use to decide strategic stance (concede, clarify, defend) per reviewer concern using conditional persuasion before drafting rebuttal prose. Triggers: rebuttal strategy, OpenReview rebuttal, 答辩策略, 应对审稿意见.'
 description_zh: 答辩策略的决策层：每条审稿意见先定立场（让步 / 澄清 / 反驳），再给所需证据、风险与优先级；不写成品回复。条件说服 P(Z|X,Y)：识别审稿人心态 X，推荐策略 Y，可选用稿件证据与历史成功对子支撑。触发词：答辩策略, 策略, 应对审稿意见, 审稿答辩指南, rebuttal guidance, rebuttal strategy, conference rebuttal, how to reply to R1.W2, Op...
+license: CC-BY-NC-SA-4.0
 ---
 # Rebuttal Guidance — decision layer
 

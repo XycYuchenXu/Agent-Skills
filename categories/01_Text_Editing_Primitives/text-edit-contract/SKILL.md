@@ -2,7 +2,7 @@
 name: text-edit-contract
 description: 'Shared boundary contract before editing prose, reviews, or comments: whitelist discipline, information conservation, structure freeze, minimal span, do-not-touch registry. Triggers: edit contract, 改写边界, 最小改动, 信息守恒, 保留限定词.'
 description_zh: 任何"修改既有文本"行为的共同契约：白名单、信息守恒、结构冻结、最小改动、证据分级、不改清单。它只回答"我能不能改、最多改多少"，不回答"应该写成什么"。适用性按文本对象而非文档类型判定：翻案腔在论文句子、审稿意见、代码注释、博客里是同一个缺陷。触发词：改写边界, 能改多少, 最小改动, 信息守恒, 结构冻结, 不要过度改写, 保留限定词, 哪些不能改, 过度润色, 编辑纪律, edit contract, minimal edi...
-license: MIT
+license: CC-BY-NC-SA-4.0
 tags:
 - TextEditing
 - Contract

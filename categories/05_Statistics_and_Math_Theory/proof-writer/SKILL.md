@@ -4,6 +4,7 @@ description: 'MANDATORY / ALWAYS use when constructing, writing, or completing r
 description_zh: 数学证明 定理证明 严格证明 证明撰写 理论证明                            补全证明 写证明 证明某个命题
 argument-hint: '[theorem-statement-and-assumptions]'
 allowed-tools: Read, Write, Edit, Grep, Glob
+license: CC-BY-NC-SA-4.0
 ---
 # Proof Write: Rigorous Theorem / Lemma Drafting
 

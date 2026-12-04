@@ -2,6 +2,7 @@
 name: content-consolidation
 description: 'Use whenever producing or revising docs, notes, or code before adding a parallel file/section: fold into the authoritative source by function without losing caveats. Triggers: consolidate, merge docs, 文档合并, 内容整合, 去重.'
 description_zh: 写作时即按"最终会被整合"来组织：产出或修改文档、正文、笔记、报告、代码时，优先并入已有的权威文档或模块，而不是新增平行副本；按实际功能而非名称判断内容关系，合并时不得丢失论断、精度与限定条件。适用于新增文件/版本/模块/章节之前的判断。不用于决定重新验证的范围，也不用于任务收尾。
+license: CC-BY-NC-SA-4.0
 ---
 # Content Consolidation
 

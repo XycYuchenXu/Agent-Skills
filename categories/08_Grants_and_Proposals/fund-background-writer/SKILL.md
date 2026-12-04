@@ -2,6 +2,7 @@
 name: fund-background-writer
 description: 'MANDATORY / ALWAYS use when writing or revising NSFC Research Significance & Justification (立项依据、研究意义、科学问题背景). Triggers: 立项依据, 研究意义, 项目背景, 基金立项依据.'
 description_zh: 立项依据、研究意义、国家战略需求、国内外研究现状                    立项依据 研究意义 项目背景 国家自然科学基金背景     基金立项依据 科学问题背景
+license: CC-BY-NC-SA-4.0
 ---
 # fund-background-writer
 

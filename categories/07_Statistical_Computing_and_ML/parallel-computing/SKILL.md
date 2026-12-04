@@ -3,6 +3,7 @@ name: parallel-computing
 description: 'MANDATORY / ALWAYS use when designing or accelerating compute-heavy loops, simulations, bootstraps, or batch jobs across cores/GPUs in R, Python, or C++ (RNG safety, no nested oversubscription). Triggers: parallel computing, 并行计算, 加速.'
 description_zh: 多核 CPU 与集群多进程并行计算加速：利用 multiprocessing、joblib 与 MPI 实现任务的高效并行加速。 适用场景与触发词：并行计算, 多进程加速, joblib多核, 批量任务并行, 计算吞吐优化。
 allowed-tools: Read Write Edit Grep Glob Bash
+license: CC-BY-NC-SA-4.0
 ---
 # Parallel Computing
 

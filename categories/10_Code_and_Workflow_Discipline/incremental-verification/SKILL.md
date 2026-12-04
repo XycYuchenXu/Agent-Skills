@@ -2,6 +2,7 @@
 name: incremental-verification
 description: 'MANDATORY / PROACTIVELY use when wrapping up multi-step edits to papers, scripts, or pipelines: check only invalidated dependencies and confirm deliverables are current. Triggers: verify incrementally, 增量验证, 验证修改, 结果核验.'
 description_zh: 增量验证 验证修改 确认结果 检查修改 结果核验
+license: CC-BY-NC-SA-4.0
 ---
 # Incremental Verification
 

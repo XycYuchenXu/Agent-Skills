@@ -11,6 +11,7 @@ metadata:
   related_skills:
   - academic-paper
   - academic-pipeline
+license: CC-BY-NC-SA-4.0
 ---
 # Deep Research — Universal Academic Research Agent Team
 

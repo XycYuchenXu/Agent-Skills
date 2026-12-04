@@ -2,6 +2,7 @@
 name: verification-trust
 description: 'Decide if a passing check actually proves anything before claiming success or editing failing checks: independent verification, count drift, honest support labels. Triggers: is this verified, flaky check, 验证可信度, 如实报告.'
 description_zh: 判断"检查通过"是否真的说明问题：报告已验证之前、修改刚刚失败的检查之前、怀疑校验器本身有误时、或需要如实说明已证实与未证实内容时使用。涵盖"运行检查"与"引用检查"之别、为何做事的智能体不构成第二双眼睛、如何区分校验器缺陷与真实回归、为何数量变化本身就是发现，以及无法支撑的结论该如何标注。不涉及验证范围（见 verification-scope）。
+license: CC-BY-NC-SA-4.0
 ---
 # Verification Trust
 

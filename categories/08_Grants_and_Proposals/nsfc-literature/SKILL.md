@@ -3,6 +3,7 @@ name: nsfc-literature
 description: 'MANDATORY / ALWAYS use for literature discovery and citation synthesis specifically supporting NSFC grant justification and review sections. Triggers: 基金文献, 国自然文献检索, 标书参考文献.'
 description_zh: 基金文献 国自然文献检索 标书参考文献     申请书佐证文献
 version: 0.1.0
+license: CC-BY-NC-SA-4.0
 ---
 # NSFC 申请书文献检索与引用生成
 

@@ -2,7 +2,7 @@
 name: register-conversion
 description: 'Restyle existing text into a target register (casual, academic, tech, blog, 知乎/小红书/公众号/文学) while holding all facts fixed and never inventing detail. Triggers: 语体转换, 换语体, 小红书, 知乎体, 公众号, restyle, register.'
 description_zh: 语体转换：把同一份内容改成目标语体，事实不动。覆盖八种中文语体（口语、知乎、小红书、公众号、学术、文学、微博、长篇叙事）与三种英文语域（学术、技术、博客）的读者、人称、段形、句长、词汇、标点与禁忌，以及转语体的失败模式。触发词：语体转换, 换语体, 小红书, 知乎体, 公众号, 微博体, 文学化, register.
-license: MIT
+license: CC-BY-NC-SA-4.0
 tags:
 - TextEditing
 - Register

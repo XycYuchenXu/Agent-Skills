@@ -7,6 +7,7 @@ metadata:
   trigger-keywords: method proposal,estimator,algorithm,baseline,ablation,diagnostic,statistical method
   applicable-stages: 3,4,5,6,7,8
   priority: '1'
+license: CC-BY-NC-SA-4.0
 ---
 # Statistical Method Design
 

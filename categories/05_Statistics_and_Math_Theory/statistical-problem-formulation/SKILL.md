@@ -7,6 +7,7 @@ metadata:
   trigger-keywords: problem formulation,statistical formulation,estimand,assumptions,data model,hypothesis,theory target
   applicable-stages: 1,2,3,4,5
   priority: '1'
+license: CC-BY-NC-SA-4.0
 ---
 # Statistical Problem Formulation
 

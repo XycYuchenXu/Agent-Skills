@@ -2,6 +2,7 @@
 name: rebuttal-response
 description: 'Analyze, draft, revise, or audit point-by-point peer-review response letters, revision summaries, quoted manuscript diffs, and Q&A alignment checks. Triggers: response letter, point-by-point rebuttal, 审稿回复信, 逐条答辩.'
 description_zh: 分析、起草、修改或审计科学同行评审回复信与逐条答辩：审稿意见、回复信、rebuttal、修改说明、引用的稿件改动，以及回复必须与稿件一致的情形。附带分诊与立场、回复模式、最终审计参考。触发词：审稿意见回复, 逐条答辩, rebuttal, 回复审稿人, 修改说明, 返修信, 审稿回复一致性.
+license: CC-BY-NC-SA-4.0
 ---
 # Revise Reviewer Responses
 

@@ -7,6 +7,7 @@ metadata:
   trigger-keywords: experiment,simulation,evaluation,comparison,baseline,ablation,metrics,diagnostics,statistical evidence
   applicable-stages: 7,8,9,10,11,12,13,14
   priority: '1'
+license: CC-BY-NC-SA-4.0
 ---
 # Statistical Experimental Evaluation
 

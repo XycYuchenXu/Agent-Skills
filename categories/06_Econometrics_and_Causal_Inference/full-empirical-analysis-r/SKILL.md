@@ -75,6 +75,7 @@ triggers:
 - causal discovery PC NOTEARS R
 - pcalg bnlearn
 - 因果机器学习 R
+license: CC-BY-NC-SA-4.0
 ---
 # Full Empirical Analysis — Classical R Workflow
 

@@ -2,6 +2,7 @@
 name: panel-data
 description: 'MANDATORY / ALWAYS use for panel data econometrics: Fixed Effects (FE), Random Effects (RE), Hausman test, dynamic panel GMM (Arellano-Bond), multi-way clustered SEs. Triggers: panel data, fixed effects, 面板数据, 固定效应, 豪斯曼检验.'
 description_zh: 面板数据 固定效应 随机效应 豪斯曼检验 双向固定效应                                                          面板数据 固定效应 随机效应 豪斯曼检验 双向固定效应  面板回归 个体效应 时间效应 一阶差分
+license: CC-BY-NC-SA-4.0
 ---
 # Panel Data Models Skill
 

@@ -10,6 +10,7 @@ metadata:
   version: '1.0'
   author: researchclaw
   references: adapted from K-Dense-AI/claude-scientific-skills
+license: CC-BY-NC-SA-4.0
 ---
 ## Hypothesis Formulation Best Practice
 

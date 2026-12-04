@@ -2,6 +2,7 @@
 name: verification-scope
 description: 'Decide what and how much to verify before executing or after edits: trace real dependencies, spot cheap staleness signals, skip redundant reruns. Triggers: scope of verification, 验证范围, 增量验证, 重跑范围.'
 description_zh: 决定验证范围与时机：某次检查是否值得运行、一次改动后哪些结果仍然有效。涵盖依赖的构成、一句话暴露陈旧状态的廉价信号、使昂贵运行成为"需显式请求"的成本不对称，以及"廉价闸门"与"昂贵调查"的边界。不是通用测试或 QA 技能。
+license: CC-BY-NC-SA-4.0
 ---
 # Verification Scope
 

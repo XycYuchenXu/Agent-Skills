@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "Agent Skills contributors"
 version: "6.0.0"
-license: MIT
+license: CC-BY-NC-SA-4.0
 abstract: >-
   112 agent skills organised into 10 object-based categories, covering academic writing and LaTeX,
   peer review and rebuttal, literature and research design, statistics and mathematical theory,

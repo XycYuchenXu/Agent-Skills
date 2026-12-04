@@ -2,6 +2,7 @@
 name: fund-literature-review-writer
 description: 'MANDATORY / ALWAYS use when writing or updating NSFC Domestic & International Research Status and Trends (国内外研究现状及发展动态分析、文献评述). Triggers: 国内外研究现状, 发展动态分析, 基金现状综述.'
 description_zh: 国内外研究现状及发展动态分析、文献评述、部分                     国内外研究现状 文献综述 文献评述 发展动态分析    基金现状综述 前沿发展动态
+license: CC-BY-NC-SA-4.0
 ---
 # NSFC 文献综述与文献评述写作技能
 

@@ -29,7 +29,7 @@ categories/<NN>_<Category_Name>/<skill-name>/SKILL.md
 ---
 name: my-skill
 description: "一句话说明它作用在什么对象上、做什么；Triggers on: 触发短语 A, 触发短语 B, 中文触发词."
-license: MIT
+license: CC-BY-NC-SA-4.0
 description_zh: "【可选】中文概要"
 tags: "tag1, tag2"
 ---
@@ -68,7 +68,8 @@ CI 会重跑上面全部步骤，并校验 `docs/SKILLS_INDEX.md`、`licenses.js
 
 - 技能内容若来自其他项目，**必须**在目录内保留 `LICENSE` / `NOTICE`，并在
   `docs/THIRD_PARTY_NOTICES.md` 增加一行（仓库地址 + 许可 + 技能名）。
-- 不允许引入 **NC（不可商用）** 或 **无许可** 的内容而不加标注。
+- 新增内容默认按 **CC BY-NC-SA 4.0** 提交；引入的第三方内容必须保留其原始许可与署名，并在
+  `docs/THIRD_PARTY_NOTICES.md` 记录。
   实际分类见 [../docs/license-matrix.md](../docs/license-matrix.md) 与 [../licenses.json](../licenses.json)。
 - **禁止引入 Proprietary（保留所有权利）内容**：这类内容无法随本仓库公开分发。
   如确需引用，只能提供安装脚本让用户自行从上游获取。

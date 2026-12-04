@@ -3,6 +3,7 @@ name: latex-source-editing
 description: 'MANDATORY / ALWAYS use when working with any LaTeX (.tex) files: editing, patching, debugging compile errors, minimal diff, macro preservation, Cref/eqref, bibtex, verification. Triggers: LaTeX, .tex, TeX, 编译报错, 论文排版, 宏包, 交叉引用.'
 description_zh: 排版 修改 编写 报错 编译错误 交叉引用 论文排版 宏包
 allowed-tools: Read Write Edit Grep Glob Bash
+license: CC-BY-NC-SA-4.0
 ---
 # LaTeX Source Editing
 

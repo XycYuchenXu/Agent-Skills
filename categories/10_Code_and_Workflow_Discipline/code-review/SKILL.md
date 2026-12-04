@@ -8,6 +8,7 @@ triggers:
 - audit (my |the |this )?code
 - look for bugs
 allowed-tools: Read, Grep, Glob, Bash
+license: CC-BY-NC-SA-4.0
 ---
 > 🌐 **Language:** All user-facing output must match the user's language. Code, paths, and commands stay in English.
 

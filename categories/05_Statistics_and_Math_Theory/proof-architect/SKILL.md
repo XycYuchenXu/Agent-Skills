@@ -2,6 +2,7 @@
 name: proof-architect
 description: 'MANDATORY / ALWAYS use to decompose complex mathematical theorems into a modular DAG of helper lemmas, assumptions, and proof dependencies. Triggers: proof architect, lemma decomposition, 证明结构规划, 引理分解, 证明架构.'
 description_zh: 证明结构规划 引理分解 定理证明架构
+license: CC-BY-NC-SA-4.0
 ---
 # Proof Architect
 

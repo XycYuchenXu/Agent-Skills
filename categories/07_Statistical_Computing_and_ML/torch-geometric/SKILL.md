@@ -2,6 +2,7 @@
 name: torch-geometric
 description: 'MANDATORY / ALWAYS use when building Graph Neural Networks with PyTorch Geometric (PyG): GCN/GAT/GraphSAGE, node/edge/graph prediction, message passing, relational/network data. Triggers: PyG, torch-geometric, 图神经网络, GNN.'
 description_zh: PyTorch Geometric (PyG) 工业级图神经网络库：构建节点分类、边预测、图分类及大规模分子拓扑网络深度模型。 适用场景与触发词：torch-geometric, pyg, 图神经网络, gnn模型开发, 图卷积网络, 拓扑图深度学习。
+license: CC-BY-NC-SA-4.0
 ---
 # PyTorch Geometric (PyG)
 

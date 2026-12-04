@@ -1,24 +1,21 @@
 # 许可文本位置
 
-本仓库**不整仓单一许可**：原创部分为 MIT，其余技能保留各自上游许可。
-逐技能的机器可读状态见 [`../licenses.json`](../licenses.json)，
-人类可读矩阵见 [`../docs/license-matrix.md`](../docs/license-matrix.md)，
-完整归属见 [`../docs/THIRD_PARTY_NOTICES.md`](../docs/THIRD_PARTY_NOTICES.md)。
+本仓库**整体**以 **CC BY-NC-SA 4.0** 发布，全文见根目录 [`../LICENSE`](../LICENSE)。
+
+部分技能来自第三方，仍保留各自的原始许可（MIT / Apache-2.0 / CC BY 4.0 / CC BY-NC-SA 4.0 等）；
+逐技能的来源与条款见 [`../docs/THIRD_PARTY_NOTICES.md`](../docs/THIRD_PARTY_NOTICES.md)，
+机器可读清单见 [`../licenses.json`](../licenses.json)，人读矩阵见 [`../docs/license-matrix.md`](../docs/license-matrix.md)。
 
 ## 映射表
 
 | SPDX | 文本位置 |
 |---|---|
-| `MIT`（本仓库原创） | [`MIT.txt`](./MIT.txt) 与 [`../LICENSE`](../LICENSE) |
-| `MIT`（上游技能） | 上游仓库的 LICENSE；本仓库在 `docs/THIRD_PARTY_NOTICES.md` 记录仓库与版权人 |
-| `Apache-2.0` | 上游仓库 LICENSE；如技能目录内附带则以其为准 |
-| `BSD-3-Clause` | 上游仓库 LICENSE |
-| `CC-BY-4.0` | https://creativecommons.org/licenses/by/4.0/legalcode |
-| `CC-BY-NC-SA-4.0` | https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode （不可商用 + 相同方式共享） |
-| `MIT-NC` | 技能目录内 `references/LICENSE-humanize-chinese.txt` |
+| `CC-BY-NC-SA-4.0`（整仓与原创技能） | [`../LICENSE`](../LICENSE) |
+| `MIT`（第三方技能） | 上游仓库 LICENSE；本仓库在 `docs/THIRD_PARTY_NOTICES.md` 记录仓库与版权人，副本见 [`MIT.txt`](./MIT.txt) |
+| `Apache-2.0` / `BSD-3-Clause` / `CC-BY-4.0`（第三方技能） | 上游仓库 LICENSE；技能目录内附带时以其为准 |
 
-## 待补
+## 说明
 
-公开前应把 `CC-BY-4.0` / `CC-BY-NC-SA-4.0` / `Apache-2.0` / `BSD-3-Clause` 的全文
-落到本目录（REUSE 要求 LICENSES/ 内放全文）。当前先以 URL 与技能内文件为准，
-避免手抄法条产生差异。见 [`../docs/OPEN-SOURCE-READINESS.md`](../docs/OPEN-SOURCE-READINESS.md)。
+- 整仓 CC BY-NC-SA 4.0 **禁止商业使用**；改编作品须以相同许可发布并保留署名。
+- 第三方 MIT / Apache-2.0 组件单独使用时，仍可按其自身许可使用，不受整仓 NC 限制影响。
+- 新增内容默认按 CC BY-NC-SA 4.0 提交；第三方内容保留原许可并登记。

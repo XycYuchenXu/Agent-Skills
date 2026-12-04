@@ -2,6 +2,7 @@
 name: did-analysis
 description: 'MANDATORY / ALWAYS use for Difference-in-Differences (DID): TWFE, staggered adoption, Callaway-Sant''Anna, Sun-Abraham, Bacon decomposition, parallel trends. Triggers: DID, parallel trends, 双重差分, 多期DID, 平行趋势检验.'
 description_zh: 双重差分 多期 平行趋势检验 交错 政策评估                                                    双重差分 倍差法 平行趋势 处理组 对照组 政策评估  事件研究 交错 渐进处理
+license: CC-BY-NC-SA-4.0
 ---
 # Difference-in-Differences (DID) Skill
 

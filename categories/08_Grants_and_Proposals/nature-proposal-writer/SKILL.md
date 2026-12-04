@@ -2,7 +2,7 @@
 name: nature-proposal-writer
 description: 'MANDATORY / ALWAYS use when composing or auditing research proposals, thesis opening reports (开题报告), and grant plans grounded in evidence. Triggers: opening report, 开题报告, 研究计划书, 课题开题.'
 description_zh: 开题报告                  开题报告 课题开题 研究计划书 课题立项报告 基金立项依据                 研究计划、开题报告、科研项目申请书
-license: MIT
+license: CC-BY-NC-SA-4.0
 metadata:
   hermes:
     tags:

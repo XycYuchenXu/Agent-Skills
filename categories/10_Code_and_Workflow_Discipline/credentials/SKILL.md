@@ -2,6 +2,7 @@
 name: credentials
 description: 'MANDATORY / ALWAYS use when handling API keys and credentials safely: checking .env/env vars without printing secret values and guiding safe user configuration. Triggers: credentials, api密钥配置, 环境变量检测, 敏感信息防护.'
 description_zh: API 密钥与私密凭据安全注入与检测规范：安全核验环境变量配置，遵循零泄漏协议引导用户安全配置凭据。 适用场景与触发词：凭据安全处理, api密钥配置, 环境变量检测, 敏感信息防护, 密钥安全注入。
+license: CC-BY-NC-SA-4.0
 ---
 # Safe Credentials Protocol
 

@@ -3,6 +3,7 @@ name: identification-proofs
 description: 'Derive and write formal causal/econometric identification proofs: point or partial identification bounds, regularity/rank conditions, exclusion restrictions, observational equivalence. Triggers: identification proof, 识别证明, 因果识别, 秩条件.'
 description_zh: 识别证明 因果识别证明 点识别与边界推导
 argument-hint: <target parameter or identification result>
+license: CC-BY-NC-SA-4.0
 ---
 # Identification Proofs
 

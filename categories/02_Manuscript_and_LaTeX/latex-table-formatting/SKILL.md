@@ -9,6 +9,7 @@ tags:
 - Typesetting
 - Academic Formatting
 version: 1.0.0
+license: CC-BY-NC-SA-4.0
 ---
 # Academic LaTeX Table Formatting Guide
 

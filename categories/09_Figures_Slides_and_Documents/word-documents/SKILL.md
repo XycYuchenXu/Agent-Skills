@@ -2,7 +2,7 @@
 name: word-documents
 description: 'MANDATORY / ALWAYS use when creating, reading, editing, or auditing Word (.docx) documents: headings and styles, lists, tables, images with alt text, headers/footers with page numbers, comments, tracked changes, and PDF export through LibreOffice. Triggers: docx, Word, Word文档, 编辑Word, 生成文档, 批注, 修订.'
 description_zh: Word 文档 创建 读取 编辑 表格 批注 修订
-license: MIT
+license: CC-BY-NC-SA-4.0
 ---
 
 # Word 文档（.docx）

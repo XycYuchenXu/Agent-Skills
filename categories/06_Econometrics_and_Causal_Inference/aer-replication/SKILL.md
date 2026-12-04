@@ -2,6 +2,7 @@
 name: aer-replication
 description: 'MANDATORY / ALWAYS use when assembling or auditing an empirical replication package under AEA/AER Data and Code Availability policy (README, master scripts, seed/data provenance). Triggers: aer replication, 实证代码复现, AER可重复性.'
 description_zh: 可重复性 实证代码复现 计量复现检验
+license: CC-BY-NC-SA-4.0
 ---
 # AER Replication
 

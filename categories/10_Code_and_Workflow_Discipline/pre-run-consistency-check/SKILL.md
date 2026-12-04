@@ -3,6 +3,7 @@ name: pre-run-consistency-check
 description: 'MANDATORY / PROACTIVELY use before running scripts, simulations, builds, or LaTeX compilation to catch stale configs, mismatched paths, or syntax errors cheaply. Triggers: before running, pre-run check, 运行前检查, 编译前检查.'
 description_zh: 运行前检查 执行前校验 检查依赖一致性 编译前检查
 allowed-tools: Read Grep Glob Bash
+license: CC-BY-NC-SA-4.0
 ---
 # Pre-Run Consistency Check
 

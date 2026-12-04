@@ -3,6 +3,7 @@ name: causal-inference-mixtape
 description: 'MANDATORY / ALWAYS use for causal identification in observational/quasi-experimental settings: potential outcomes, DAGs, matching/IPW/AIPW, IV, DID, RDD, SCM. Triggers: causal inference, DAG, 因果推断, 潜在结果, 内生性.'
 description_zh: 因果推断 潜在结果框架 因果图 混杂控制
 argument-hint: <method or identification strategy>
+license: CC-BY-NC-SA-4.0
 ---
 # Causal Inference
 

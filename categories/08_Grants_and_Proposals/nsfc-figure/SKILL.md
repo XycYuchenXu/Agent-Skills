@@ -3,6 +3,7 @@ name: nsfc-figure
 description: 'MANDATORY / ALWAYS use when designing or generating diagram code (Mermaid, Graphviz, Python/Matplotlib) for NSFC technical route flowcharts and concept diagrams. Triggers: 技术路线图, 概念图, 标书画图, NSFC figure.'
 description_zh: 路线图 技术路线图 概念图 假说机制图 基金配图     标书画图 申报书图表
 version: 0.1.0
+license: CC-BY-NC-SA-4.0
 ---
 # NSFC 申请书图表制作指南
 

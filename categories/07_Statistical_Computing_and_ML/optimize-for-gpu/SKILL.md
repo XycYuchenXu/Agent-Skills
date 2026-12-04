@@ -4,6 +4,7 @@ description: 'MANDATORY / ALWAYS use to GPU-accelerate Python workloads (CuPy, N
 description_zh: 深度学习模型 GPU 推理与训练极速优化：显存量化 (INT8/FP4)、Kernel 融合、FlashAttention 启用及并发调优。 适用场景与触发词：gpu显存优化, 模型量化加速, flashattention, 深度学习训练提速, 显存暴涨排查。
 metadata:
   author: K-Dense, Inc.
+license: CC-BY-NC-SA-4.0
 ---
 # GPU Optimization for Python with NVIDIA
 

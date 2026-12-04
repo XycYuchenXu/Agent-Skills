@@ -2,7 +2,7 @@
 name: powerpoint-decks
 description: 'MANDATORY / ALWAYS use when creating, reading, editing, or auditing PowerPoint (.pptx) files: slide and layout enumeration, text and speaker notes, tables, native charts, images with alt text, slide transitions, and PDF/PNG rendering. Triggers: pptx, PowerPoint, PPT, 幻灯片文件, 演示文稿, 演讲备注, 转PDF.'
 description_zh: PowerPoint 文件 幻灯片 备注 图表 转图
-license: MIT
+license: CC-BY-NC-SA-4.0
 ---
 
 # PowerPoint 演示文稿（.pptx）

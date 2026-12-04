@@ -2,6 +2,7 @@
 name: iv-estimation
 description: 'MANDATORY / ALWAYS use for Instrumental Variables (IV) and 2SLS: first-stage relevance (F-stat/Montiel-Pflueger), exclusion restriction, Hansen J overidentification, LATE, PSM. Triggers: instrumental variables, 2SLS, 工具变量, 弱工具变量, 内生性.'
 description_zh: 工具变量 两阶段最小二乘 弱工具变量检验 汉森检验                                                        工具变量 两阶段最小二乘 内生性 弱工具变量 倾向得分匹配  平均处理效应 处理效应 局部平均处理效应
+license: CC-BY-NC-SA-4.0
 ---
 # Instrumental Variables & Treatment Effects Skill
 

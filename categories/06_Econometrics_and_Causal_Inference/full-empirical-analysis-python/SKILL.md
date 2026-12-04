@@ -76,6 +76,7 @@ triggers:
 - causal discovery PC NOTEARS python
 - causal-learn cdt
 - 因果机器学习 python
+license: CC-BY-NC-SA-4.0
 ---
 # Full Empirical Analysis — Classical Python Workflow
 

@@ -2,6 +2,7 @@
 name: project-organization
 description: 'Decide where files live from commit 1 onward: scaffold new research/code repos, place experiments cleanly, and flatten session/round clutter when a tree drifts. Triggers: directory layout, reorganize repo, 项目组织, 目录结构.'
 description_zh: 决定项目里各内容的位置——从第一次提交起就适用：新建项目或新研究方向时、决定是否需要新文件/目录/模块/顶层目录时、新增第二个实验或第二种语言时、目录已经开始走样时、或布局与项目实际形态不再匹配时。涵盖默认形态、区分"归档习惯"与"有依赖的结构"、让每个东西停在其内容所描述的层级，以及修复已积累会话/轮次/阶段杂物的目录树。不用于合并文件内容，也不用于任务收尾。
+license: CC-BY-NC-SA-4.0
 ---
 # Project Organization
 

@@ -7,6 +7,7 @@ metadata:
   trigger-keywords: theory,proof,consistency,asymptotic normality,bias,variance,coverage,error bound,identifiability,robustness
   applicable-stages: 4,5,6,7,8,9,10
   priority: '1'
+license: CC-BY-NC-SA-4.0
 ---
 # Statistical Theory Analysis
 

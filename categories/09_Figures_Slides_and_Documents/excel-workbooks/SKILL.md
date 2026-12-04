@@ -2,7 +2,7 @@
 name: excel-workbooks
 description: 'MANDATORY / ALWAYS use when creating, reading, editing, or auditing Excel (.xlsx) workbooks: multi-sheet layouts, formulas instead of hardcoded results, recalculation through LibreOffice, charts, conditional formatting, data validation, defined names, freeze panes and print setup. Triggers: xlsx, Excel, 电子表格, 工作簿, 公式计算, 数据表, 财务模型.'
 description_zh: Excel 工作簿 电子表格 公式 图表 重算
-license: MIT
+license: CC-BY-NC-SA-4.0
 ---
 
 # Excel 工作簿（.xlsx）

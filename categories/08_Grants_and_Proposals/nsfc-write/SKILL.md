@@ -3,6 +3,7 @@ name: nsfc-write
 description: 'MANDATORY / ALWAYS use as the master router for writing, planning, or reviewing NSFC proposals (青年项目、面上项目、重点项目), dispatching to fund-* and nsfc-* skills. Triggers: NSFC, 国家自然科学基金, 国自然, 青年基金, 面上项目, 标书撰写.'
 description_zh: 国家自然科学基金   青年基金、面上项目、重点项目、区域联合基金等                            国家自然科学基金 国自然 青年基金 面上项目 基金申请书 撰写基金 基金申报 基金评审 标书撰写
 version: 0.1.0
+license: CC-BY-NC-SA-4.0
 ---
 # NSFC 申请书撰写指南
 

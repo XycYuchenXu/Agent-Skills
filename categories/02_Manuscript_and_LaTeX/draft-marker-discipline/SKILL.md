@@ -2,6 +2,7 @@
 name: draft-marker-discipline
 description: 'Auditable tracking for multi-session manuscripts: distinct in-source TODO/draft markers, triage by resolution type, apparatus-free word counts, safe archival, guarded script edits. Triggers: draft markers, TODO triage, 草稿标记管理.'
 description_zh: 跨会话撰写稿件时的开放问题追踪：源文件内草稿标记各司其职（\TODO 只记事实与出处问题、\note 记编辑意见、\directive 记必须修改处、\superseded 保留被替换文字），按解决路径而非主题分诊，字数统计排除草稿装置，安全归档被取代材料，以及带断言保护的脚本化批量编辑。适用于准备批量处理 TODO、引用稿件篇幅、或跨多次会话和多作者撰写时。触发词：草稿标记, TODO 标记, 开放问题追踪, 跨会话写作, 字数...
+license: CC-BY-NC-SA-4.0
 ---
 # Draft Marker Discipline
 

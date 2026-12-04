@@ -2,6 +2,7 @@
 name: literature-search-arxiv
 description: 'MANDATORY / ALWAYS use when searching arXiv papers/preprints, extracting metadata/abstracts, or downloading full-text PDF/HTML via rate-limited scripts. Triggers: arxiv搜索, arxiv文献, 预印本检索, 下载arxiv论文.'
 description_zh: ArXiv 科学预印本文献检索：搜索最新预印本论文、提取摘要元数据并下载完整 PDF 或 HTML 文本。 适用场景与触发词：arxiv搜索, arxiv文献, 预印本检索, 下载arxiv论文, 论文检索。
+license: CC-BY-NC-SA-4.0
 ---
 # arXiv Search and Retrieval
 

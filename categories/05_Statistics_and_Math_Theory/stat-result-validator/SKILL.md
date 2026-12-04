@@ -7,6 +7,7 @@ metadata:
   trigger-keywords: validation,audit,formulation,theory,comparison,claims,statistical sanity,quality gate
   applicable-stages: 10,11,12,13,14,15,16,17,20
   priority: '1'
+license: CC-BY-NC-SA-4.0
 ---
 # Stat Result Validator
 

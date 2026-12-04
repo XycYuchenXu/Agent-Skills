@@ -2,6 +2,7 @@
 name: manuscript-optimizer
 description: 'Audit and restructure manuscripts whose scientific question, claim hierarchy, evidence chain, section flow, or figures are unclear or out of sync before sentence polishing. Triggers: manuscript restructure, 论文重构, 论证链梳理, 大修优化.'
 description_zh: 稿件结构与论证的审计与重构：科学问题、主张层级、证据链、章节逻辑、图表、术语、行文是否清晰或彼此脱节。用于句级润色之前。适用于论证不稳定、主张与证据不匹配、章节顺序混乱、术语漂移。触发词：稿件优化, 论证结构, 主张层级, 证据链, 章节逻辑, 术语漂移, 结构审计, 论文重构.
+license: CC-BY-NC-SA-4.0
 ---
 # Manuscript Optimizer
 

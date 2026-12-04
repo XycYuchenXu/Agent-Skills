@@ -2,6 +2,7 @@
 name: literature-search-openalex
 description: 'MANDATORY / ALWAYS use when querying OpenAlex scholarly database for papers, authors, institutions, bibliometrics, DOIs, or open-access PDFs. Triggers: openalex, 学术知识图谱, 引用分析, DOI查询.'
 description_zh: OpenAlex 全球学术知识图谱检索：检索 2.5 亿篇论文、作者画像、机构科研影响力与学术概念网络。 适用场景与触发词：openalex, 学术知识图谱, 学术影响力, 学术引用分析, 全球科研库。
+license: CC-BY-NC-SA-4.0
 ---
 # OpenAlex Skill
 

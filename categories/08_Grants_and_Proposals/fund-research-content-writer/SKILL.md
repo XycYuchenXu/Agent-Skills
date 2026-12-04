@@ -2,6 +2,7 @@
 name: fund-research-content-writer
 description: 'MANDATORY / ALWAYS use when writing or refining NSFC Research Objectives, Contents, and Key Scientific Problems (研究目标、研究内容、关键科学问题). Triggers: 研究目标, 研究内容, 关键科学问题, 基金研究内容.'
 description_zh: 研究目标、研究内容、关键科学问题                  研究目标 研究内容 关键科学问题 拟解决的关键问题     基金研究内容 科学问题提炼
+license: CC-BY-NC-SA-4.0
 ---
 # NSFC 研究方案写作助手
 

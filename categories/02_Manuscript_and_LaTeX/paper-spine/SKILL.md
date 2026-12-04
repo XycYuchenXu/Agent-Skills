@@ -2,6 +2,7 @@
 name: paper-spine
 description: 'MANDATORY / ALWAYS use to engineer evidence-bound scientific papers: build a thesis spine ensuring every claim and result is tethered to verifiable files and real experiments. Triggers: paper spine, evidence bound, 论文骨架, 证据锚定.'
 description_zh: 论文骨架 证据锚定 论文立论基石 严密论文架构
+license: CC-BY-NC-SA-4.0
 ---
 # PaperSpine Orchestrator
 

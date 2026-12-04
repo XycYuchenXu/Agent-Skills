@@ -2,6 +2,7 @@
 name: task-closeout
 description: 'Close out tasks that modified persistent state: sync affected docs/plans/links, re-run invalidated checks, remove task debris, report honestly what was verified. Triggers: task closeout, wrap up, 收尾, 交接, 确认改动.'
 description_zh: 任务收尾：任何改动了持久状态的任务，在交付/报告完成/提交前，同步当前文档、计划与链接，重新运行被最后一次改动失效的校验（而非引用旧结果），清理本次任务的临时文件，并如实说明已验证与未验证的部分。纯问答无需文件改动。
+license: CC-BY-NC-SA-4.0
 ---
 # Task Closeout
 

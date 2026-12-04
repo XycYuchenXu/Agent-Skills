@@ -2,6 +2,7 @@
 name: safe-destructive-changes
 description: 'Required before large-scale destructive or hard-to-reverse ops (bulk delete, mass rename, overwrite, migration): baseline, rollback plan, per-item safety proof. Triggers: bulk delete, rollback, 批量删除, 回滚方案, 危险操作.'
 description_zh: 在执行任何规模化、破坏性或难以回退的操作之前（批量删除、移动、改名、覆盖、就地重写、依赖或语言迁移、跨多文件批改）：先取基线、先定回滚方案、每条删除都要能用一句话证明其安全。适用于一次改动触及大量路径、即将覆盖或删除内容、或"反正能回退"正在代替论证的场景。不用于决定事后重新验证的范围。
+license: CC-BY-NC-SA-4.0
 ---
 # Safe Destructive Changes
 

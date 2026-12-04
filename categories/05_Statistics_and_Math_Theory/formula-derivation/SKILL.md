@@ -4,6 +4,7 @@ description: 'MANDATORY / ALWAYS use when deriving, expanding, or checking formu
 description_zh: 推导公式 公式推导 理论推导 梯度推导 求解目标函数           推导公式
 argument-hint: '[problem-goal-current-formulas-or-notes]'
 allowed-tools: Read, Write, Edit, Grep, Glob
+license: CC-BY-NC-SA-4.0
 ---
 # Formula Derivation: Research Theory Line Construction
 

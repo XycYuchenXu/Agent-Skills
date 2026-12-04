@@ -2,6 +2,7 @@
 name: uv
 description: 'MANDATORY / ALWAYS use when a skill requires uv: verify uv Python package manager is installed and on PATH, or guide setup. Triggers: uv, uv工具核查, python极速包管理, 虚拟环境管理.'
 description_zh: 超高速 Python 包与环境管理器 uv 运行环境核查：确保系统全局或环境中存在 uv，并在缺失时引导自动安装。 适用场景与触发词：uv工具核查, python极速包管理, uv安装检测, python虚拟环境管理, 快速依赖解析。
+license: CC-BY-NC-SA-4.0
 ---
 # uv (Python Package Manager)
 

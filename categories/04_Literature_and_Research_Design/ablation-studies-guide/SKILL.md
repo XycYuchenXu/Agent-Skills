@@ -9,6 +9,7 @@ tags:
 - Empirical Rigor
 - Benchmarking
 version: 1.0.0
+license: CC-BY-NC-SA-4.0
 ---
 # Ablation Studies & Empirical Rigor Guide
 

@@ -2,7 +2,7 @@
 name: karpathy-guidelines
 description: 'MANDATORY / ALWAYS use when writing or refactoring code to avoid LLM over-engineering: surgical minimal diffs, verify assumptions, keep abstractions flat and clean. Triggers: karpathy guidelines, 编程规范, 极简代码, 避免过度设计.'
 description_zh: Andrej Karpathy 风格深度学习极简工程准则：追求代码极简通透、拒绝过度抽象与保持从零复现的掌控力。 适用场景与触发词：karpathy编程规范, 极简深度学习架构, 拒绝过度封装, 纯粹干净代码, 极致代码品味。
-license: MIT
+license: CC-BY-NC-SA-4.0
 ---
 # Karpathy Guidelines
 

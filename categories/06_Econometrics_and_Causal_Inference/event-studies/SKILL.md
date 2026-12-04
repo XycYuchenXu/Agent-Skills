@@ -2,6 +2,7 @@
 name: event-studies
 description: 'Design and execute dynamic event studies in R/econometrics: leads and lags, CAR, staggered dynamic treatment plots, HonestDiD/did2s/fixest. Triggers: event study, pre-trends, 事件研究法, 动态效应图, 累计超额收益.'
 description_zh: 事件研究法 累计超额收益 动态效应图
+license: CC-BY-NC-SA-4.0
 ---
 # Event Study Skill
 

@@ -2,6 +2,7 @@
 name: synthetic-control
 description: 'Implement, tune, and run in-space/in-time placebo inference tests for Synthetic Control Methods (SCM, augmented SCM, synthetic DID) in policy evaluation. Triggers: synthetic control, SCM, placebo test, 合成控制法, 安慰剂检验.'
 description_zh: 合成控制法 政策评估 安慰剂检验                                             合成控制 合成控制法 捐助池 安慰剂检验  合成反事实 合成 政策评估
+license: CC-BY-NC-SA-4.0
 ---
 # Synthetic Control Method (SCM) Skill
 

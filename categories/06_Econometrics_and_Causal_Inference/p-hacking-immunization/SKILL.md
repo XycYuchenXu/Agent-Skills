@@ -2,6 +2,7 @@
 name: p-hacking-immunization
 description: 'Protect empirical studies against p-hacking and specification search: pre-analysis design cards, specification curves, Simonsohn/Romano-Wolf corrections, multiverse null calibration. Triggers: p-hacking, specification curve, 多元宇宙分析.'
 description_zh: 显著性钓鱼 值操纵防范 多元宇宙分析 稳健性曲线
+license: CC-BY-NC-SA-4.0
 ---
 # Immunising an analysis
 

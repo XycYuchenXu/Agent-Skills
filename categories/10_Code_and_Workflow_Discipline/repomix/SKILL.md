@@ -2,6 +2,7 @@
 name: repomix
 description: 'Pack an entire repository or directory into a single AI-friendly Markdown/XML file for comprehensive context feeding, code auditing, and refactoring. Triggers on: repomix, pack repo, repo context, codebase dump, 代码库打包, 仓库打包, 全库分析.'
 description_zh: 整库代码与上下文 AI 极速打包器：将整个代码仓库或多级目录打包为 AI 友好的单个 Markdown/XML 结构文件。 适用场景与触发词：repomix, 代码库打包, 仓库上下文导出, 单文件代码dump, 全库投喂ai。
+license: CC-BY-NC-SA-4.0
 ---
 # Repomix Skill
 

@@ -2,6 +2,7 @@
 name: latex-math-notation-standards
 description: 'MANDATORY / ALWAYS use when writing, formatting, or auditing mathematical notation, equations, inline math, matrices, bold vs italic typography in LaTeX or manuscripts. Triggers: math notation, 数学公式排版, 数学符号规范, 矩阵符号.'
 description_zh: 数学公式 公式排版 定理证明 数学符号 矩阵 推演 公式编号 数学表示 数学
+license: CC-BY-NC-SA-4.0
 ---
 # LaTeX Math and Notation Standards
 

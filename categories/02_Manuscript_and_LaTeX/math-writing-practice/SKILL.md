@@ -3,6 +3,7 @@ name: math-writing-practice
 description: 'MANDATORY / ALWAYS use when composing or checking mathematical prose, equations, proofs, and Cref/eqref references in LaTeX manuscripts: display vs inline rules, theorem hygiene. Triggers: math writing, cref, eqref, 数学写作规范, 公式引用, 定理证明环境.'
 description_zh: 数学公式引用 定理环境 公式排版 证明编写 数学写作规范
 allowed-tools: Read Write Edit Grep Glob Bash
+license: CC-BY-NC-SA-4.0
 ---
 # Math Writing Practice
 
