@@ -6,7 +6,7 @@ license: CC-BY-NC-SA-4.0
 ---
 # Difference-in-Differences (DID) Skill
 
-This skill guides complete DID analysis: from assumption validation and model specification to staggered treatment designs and event study regressions. Designed for policy evaluation and natural experiment settings.
+This skill guides complete DID identification and estimation: parallel trends, 2×2 TWFE, and staggered DID estimators (Callaway-Sant'Anna, Sun-Abraham, Bacon decomposition). For dynamic lead/lag event-study plotting and finance CAR, see `event-studies`.
 
 ## Core DID Logic
 

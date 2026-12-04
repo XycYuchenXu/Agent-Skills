@@ -1,5 +1,15 @@
 # 变更记录
 
+## 7.3 — 2026-12
+
+- **第 8 类三层正交架构重构（107 → 108 技能）**：将原置于 `nsfc-write` 内的跨类型通用工序抽离为独立 Layer-1 基础技能 `grant-proposal-craft`（通用工序 + 4 类档案路由），消除非 NSFC 技能对机构档案的反向依赖；Layer-2（`nsfc-write` / `talent-program-application` / `write-grant-proposal` / `nature-proposal-writer`）与 Layer-3（4 个 `fund-*` + `nsfc-figure`）实现严格互斥分层。
+- **跨类对象归位与边界正交化**：
+  - 将 `ablation-studies-guide` 从第 4 类（文献与研究设计）迁至第 5 类（统计与数学理论），与 `statistical-experimental-evaluation` 并列；
+  - 明确第 5 类 `proof-architect` 与 `formula-derivation` / `proof-writer` / `identification-proofs` 的宏观/微观/推导/识别边界；
+  - 明确第 6 类 `causal-inference-mixtape`（策略路由 + DAG/匹配）⊥ `did-analysis`（DID 识别与交错估计量）⊥ `event-studies`（动态事件研究绘图与金融 CAR）边界，移除失效引用；
+  - 清理第 4 类 `literature-review` / `deep-research` 中的已删技能引用，并对齐第 2 类 `latex-math-notation-standards` ⊥ `math-writing-practice` 分工；
+  - 将 `ml-paper-writing`（32 KB）中的重型模板工作流拆入 `references/workflows-and-templates.md`，主文件精简至 17 KB 并消除厂商锁定与重复引用校验。
+
 ## 7.2 — 2026-12
 
 - **新增人才类项目类型档案**：新增 `08_Grants_and_Proposals/talent-program-application`（106 → 107 技能），覆盖海外优青/优青/杰青/长江学者的评分构成、字段口径、代表作五维选择、过去/未来两段结构（成果四拍 + 六层框图）、时间线与 AI 边界。

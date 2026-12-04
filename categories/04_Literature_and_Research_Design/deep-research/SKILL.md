@@ -18,8 +18,8 @@ license: CC-BY-NC-SA-4.0
 Universal deep research tool — a domain-agnostic 13-agent team for rigorous academic research on any topic.
 
 **v2.4** adds writing quality improvements to the report compiler:
-- **Style Profile consumption** (optional) — If a Style Profile is available from academic-paper intake, the report compiler applies it as a soft guide for the Executive Summary and Synthesis sections. Discipline conventions and report objectivity take priority.
-- **Writing Quality Check** — The report compiler runs a writing quality checklist before finalizing: flags AI-typical overused terms, checks sentence/paragraph length variation, removes throat-clearing openers. See `academic-paper/references/writing_quality_check.md`.
+- **Style Profile consumption** (optional) — Apply `academic-writing-standards` as a soft guide for the Executive Summary and Synthesis sections; discipline conventions and report objectivity take priority.
+- **Writing Quality Check** — Run `de-ai-tone` before finalizing to flag AI-typical overused terms, check sentence/paragraph variation, and remove throat-clearing openers.
 
 ## Quick Start
 
@@ -320,7 +320,9 @@ Optional post-research monitoring for new publications in the research area.
 
 ---
 
-## Handoff Protocol: deep-research → academic-paper
+## Handoff Protocol: deep-research → Manuscript Skills
+
+Use `deep-research` for broad multi-phase research inquiry, Socratic dialogue, and evidence synthesis; use `literature-review` for structured systematic/thematic literature reviews. Once synthesis is complete, hand off to `paper-spine` or `manuscript-optimizer` for drafting.
 
 After research is complete, the following materials can be handed off to `manuscript-optimizer`:
 

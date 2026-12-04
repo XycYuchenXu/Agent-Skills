@@ -6,9 +6,7 @@ license: CC-BY-NC-SA-4.0
 ---
 # Event Study Skill
 
-This skill covers everything needed to conduct event studies in R - from the traditional
-two-way fixed effects (TWFE) approach through modern robust estimators that handle
-staggered treatment timing and heterogeneous treatment effects.
+This skill covers dynamic event studies in R and finance: lead/lag coefficient plots, pre-trend diagnostics, and cumulative abnormal returns (CAR). For core DID identification and staggered DID estimators (Callaway-Sant'Anna, Sun-Abraham), see `did-analysis`.
 
 ## When to Use This Skill
 

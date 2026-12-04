@@ -2,7 +2,7 @@
  "generated_by": "scripts/audit_licenses.py",
  "schema_version": 1,
  "counts": {
-  "restricted": 77,
+  "restricted": 78,
   "ok": 30
  },
  "skills": [
@@ -307,16 +307,6 @@
    "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
-   "name": "ablation-studies-guide",
-   "category": "04_Literature_and_Research_Design",
-   "source": "local",
-   "declared_license": "CC-BY-NC-SA-4.0",
-   "spdx": "CC-BY-NC-SA-4.0",
-   "redistribution": "restricted",
-   "requirement": "不可商用（含 SA 时改编须同许可）",
-   "notes": "declared: CC-BY-NC-SA-4.0"
-  },
-  {
    "name": "citation-management",
    "category": "04_Literature_and_Research_Design",
    "source": "kdense",
@@ -435,6 +425,16 @@
    "redistribution": "ok",
    "requirement": "MIT：保留版权与许可全文",
    "notes": "declared: MIT license"
+  },
+  {
+   "name": "ablation-studies-guide",
+   "category": "05_Statistics_and_Math_Theory",
+   "source": "local",
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "formula-derivation",
@@ -748,6 +748,16 @@
   },
   {
    "name": "fund-technical-route-writer",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
+  },
+  {
+   "name": "grant-proposal-craft",
    "category": "08_Grants_and_Proposals",
    "source": "local",
    "declared_license": "CC-BY-NC-SA-4.0",

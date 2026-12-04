@@ -6,21 +6,11 @@ license: CC-BY-NC-SA-4.0
 ---
 # LaTeX Math and Notation Standards
 
-Use this skill when composing, editing, or standardizing mathematical formulas, notation systems, equation environments, and theoretical typography in LaTeX manuscripts. This skill ensures visual cleanliness, consistent mathematical language, disciplined labelling, and minimal vertical distortion of paragraph lines.
+Use this skill for **visual math typography, symbol/matrix notation, and inline vertical-height hygiene** in LaTeX manuscripts. Equation numbering, `\Cref`/`\eqref` cross-referencing, `$...$` inline delimiters, and theorem/proof discourse structure are owned by `math-writing-practice`.
 
 ---
 
-## 1. Equation Labelling and Display Rules
-
-- **Selective Labelling Discipline**:
-  - Label a display equation **ONLY** if:
-    1. It is explicitly referenced elsewhere in the text (e.g., via `\eqref{...}`); or
-    2. It represents a central theoretical contribution, core model definition, or key theorem conclusion that readers or future authors will need to cite.
-  - Do **NOT** over-label routine derivations, intermediate substitutions, or unreferenced display expressions.
-- **Unnumbered Displays**:
-  - Use `\[ ... \]` or `\begin{equation*} ... \end{equation*}` for unreferenced, nonessential display equations.
-  - Never leave dangling unused labels (e.g., `\label{eq:step3}` that is never cited).
-- **Display vs. Inline Selection**:
+## 1. Display vs. Inline Selection and Vertical Hygiene
   - Prefer inline math for short, simple, or low-importance expressions when paragraph legibility is preserved.
   - Keep math displayed (via `\[ ... \]` or `equation`) when converting to inline would harm readability, such as for:
     - Long formulas exceeding half a line width;

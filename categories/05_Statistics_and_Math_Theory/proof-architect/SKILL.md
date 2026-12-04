@@ -8,7 +8,16 @@ license: CC-BY-NC-SA-4.0
 
 **Structured methodology for constructing and verifying mathematical proofs in statistical research**
 
-Use this skill when working on: mathematical proofs, theorem development, derivations, consistency proofs, asymptotic arguments, identification proofs, or verifying proof correctness.
+Use this skill when designing the macro lemma-DAG architecture, proof-type strategy, and verification checklist for mathematical proofs in statistical research.
+
+## Scope and Handoff
+
+| Task | Owner |
+|---|---|
+| Unfixed algebraic/gradient derivations & theory-line construction | `formula-derivation` |
+| Macro lemma-DAG architecture, statistical proof patterns & checklist | `proof-architect` (this skill) |
+| Micro line-by-line theorem/lemma proof execution | `proof-writer` |
+| Causal/econometric point & partial identification bounds | `identification-proofs` |
 
 ---
 

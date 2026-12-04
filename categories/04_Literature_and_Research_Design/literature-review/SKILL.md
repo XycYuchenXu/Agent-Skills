@@ -13,7 +13,7 @@ metadata:
 
 Conduct systematic, comprehensive literature reviews following rigorous academic methodology. Search multiple literature databases, synthesize findings thematically, verify all citations for accuracy, and generate professional output documents in markdown and PDF formats.
 
-This skill uses the **parallel-web skill** (`parallel-cli search`) as the primary web search tool for broad academic literature discovery, supplemented by specialized database access skills (sequence-database-lookups, bioservices, datacommons-client). It provides specialized tools for citation verification, result aggregation, and document generation.
+This skill uses `paper-lookup`, `literature-search-arxiv`, `literature-search-openalex`, and `pyzotero` for academic literature discovery and retrieval, plus specialized tools for citation verification, result aggregation, and document generation. For broad multi-phase research inquiry and Socratic dialogue beyond literature synthesis, use `deep-research`.
 
 ## When to Use This Skill
 

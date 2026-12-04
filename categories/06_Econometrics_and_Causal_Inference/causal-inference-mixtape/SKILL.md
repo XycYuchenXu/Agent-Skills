@@ -18,8 +18,13 @@ Use when the user is:
 - Running robustness checks or falsification tests
 - Working with modern DiD methods for staggered treatment timing
 
-Skip when:
-- The task is structural estimation (use `structural-modeling` skill)
+## Scope & Delegation
+
+`causal-inference-mixtape` owns identification strategy selection, DAGs, and matching/IPW/AIPW estimators. Delegate deep estimator execution to:
+- DID & staggered estimators (CS/SA/Bacon): `did-analysis`
+- Dynamic lead/lag event-study plots & finance CAR: `event-studies`
+- IV/2SLS, RDD, panel FE/GMM, synthetic control: `iv-estimation`, `rdd-analysis`, `panel-data`, `synthetic-control`
+- End-to-end empirical pipelines: `full-empirical-analysis-r` / `full-empirical-analysis-python`
 - The task is pure prediction/ML (no causal question)
 - The user needs simulation design (use `numerical-auditor` agent)
 

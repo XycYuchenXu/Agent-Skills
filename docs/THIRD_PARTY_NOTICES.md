@@ -48,7 +48,7 @@ Copyright (c) 2026 Yuyu Luo (methodology) and contributors。**不可商用**；
 Clayton Young / Superior Byte Works, LLC（@borealBytes）：`diagrams-as-code` `timesfm-forecasting`。
 仅署名、无公开仓库，不臆造链接。
 
-## 3. 本仓库原创 / 整理（74 个）
+## 3. 本仓库原创 / 整理（75 个）
 
 **01_Text_Editing_Primitives**（4）：`academic-writing-standards` `register-conversion` `text-edit-contract` `write-scientific-manuscript`
 
@@ -56,15 +56,15 @@ Clayton Young / Superior Byte Works, LLC（@borealBytes）：`diagrams-as-code` 
 
 **03_Review_and_Rebuttal**（4）：`academic-paper-reviewer` `rebuttal-guidance` `rebuttal-response` `submission-audit`
 
-**04_Literature_and_Research_Design**（6）：`ablation-studies-guide` `citation-verifier` `claim-source-verification` `deep-research` `literature-search-arxiv` `literature-search-openalex`
+**04_Literature_and_Research_Design**（5）：`citation-verifier` `claim-source-verification` `deep-research` `literature-search-arxiv` `literature-search-openalex`
 
-**05_Statistics_and_Math_Theory**（6）：`formula-derivation` `identification-proofs` `proof-architect` `proof-writer` `statistical-experimental-evaluation` `statistical-methodology-study`
+**05_Statistics_and_Math_Theory**（7）：`ablation-studies-guide` `formula-derivation` `identification-proofs` `proof-architect` `proof-writer` `statistical-experimental-evaluation` `statistical-methodology-study`
 
 **06_Econometrics_and_Causal_Inference**（11）：`aer-replication` `causal-inference-mixtape` `did-analysis` `event-studies` `full-empirical-analysis-python` `full-empirical-analysis-r` `iv-estimation` `p-hacking-immunization` `panel-data` `rdd-analysis` `synthetic-control`
 
 **07_Statistical_Computing_and_ML**（3）：`optimize-for-gpu` `parallel-computing` `torch-geometric`
 
-**08_Grants_and_Proposals**（9）：`fund-background-writer` `fund-literature-review-writer` `fund-research-content-writer` `fund-technical-route-writer` `nature-proposal-writer` `nsfc-figure` `nsfc-write` `talent-program-application` `write-grant-proposal`
+**08_Grants_and_Proposals**（10）：`fund-background-writer` `fund-literature-review-writer` `fund-research-content-writer` `fund-technical-route-writer` `grant-proposal-craft` `nature-proposal-writer` `nsfc-figure` `nsfc-write` `talent-program-application` `write-grant-proposal`
 
 **09_Figures_Slides_and_Documents**（8）：`ai-visual-assets` `excel-workbooks` `figure-pipeline` `figure-planning` `latex-posters` `pdf-documents` `powerpoint-decks` `word-documents`
 

@@ -1,6 +1,6 @@
 # Universal Agent Skills Index (全量通用技能索引表)
 
-> **本电脑统一技能库全景索引** | 涵盖 **107** 个高精度专业 Agent 技能，划分为 **10 个核心领域**。
+> **本电脑统一技能库全景索引** | 涵盖 **108** 个高精度专业 Agent 技能，划分为 **10 个核心领域**。
 > 所有技能均已完成去重、结构拆解、跨领域重组，并原生支持 **DeepSeek**, **Kimi**, **通义千问 Qwen**, **Qoder**, **豆包**, **Claude Code**, **OpenAI Codex**, **Gemini / Antigravity**, **Cursor** 等所有终端与编辑器 Agent。
 
 ## 目录速查
@@ -8,11 +8,11 @@
 - [01_Text_Editing_Primitives (14)](#01-text-editing-primitives)
 - [02_Manuscript_and_LaTeX (10)](#02-manuscript-and-latex)
 - [03_Review_and_Rebuttal (6)](#03-review-and-rebuttal)
-- [04_Literature_and_Research_Design (13)](#04-literature-and-research-design)
-- [05_Statistics_and_Math_Theory (8)](#05-statistics-and-math-theory)
+- [04_Literature_and_Research_Design (12)](#04-literature-and-research-design)
+- [05_Statistics_and_Math_Theory (9)](#05-statistics-and-math-theory)
 - [06_Econometrics_and_Causal_Inference (11)](#06-econometrics-and-causal-inference)
 - [07_Statistical_Computing_and_ML (9)](#07-statistical-computing-and-ml)
-- [08_Grants_and_Proposals (9)](#08-grants-and-proposals)
+- [08_Grants_and_Proposals (10)](#08-grants-and-proposals)
 - [09_Figures_Slides_and_Documents (13)](#09-figures-slides-and-documents)
 - [10_Code_and_Workflow_Discipline (14)](#10-code-and-workflow-discipline)
 
@@ -63,11 +63,10 @@
 | **`rebuttal-response`** | 分析、起草、修改或审计科学同行评审回复信与逐条答辩：审稿意见、回复信、rebuttal、修改说明、引用的稿件改动，以及回复必须与稿件一致的情形。附带分诊与立场、回复模式、最终审计参考。触发词：审稿意见回复, 逐条答辩, rebuttal, 回复审稿人, 修改说明, 返修信, 审稿... |
 | **`submission-audit`** | 投稿或返修前的终检：主张支撑、图表面板覆盖、图注同步、方法引用、术语稳定性与面向期刊的风险点。附带图表引用检查脚本。触发词：投稿前检查, 终检, 返修检查, 图表覆盖, 图注同步, 术语稳定, 投稿风险.... |
 
-### <a id="04-literature-and-research-design"></a>04_Literature_and_Research_Design (共 13 项)
+### <a id="04-literature-and-research-design"></a>04_Literature_and_Research_Design (共 12 项)
 
 | 技能名称 | 功能与触发范围描述 |
 |---|---|
-| **`ablation-studies-guide`** | 消融实验 消融分析 实验对比设计 变体分析 控制变量实验 超参数敏感性... |
 | **`citation-management`** | 参考文献 引文格式 补全文献 整理文献 格式 文献引用... |
 | **`citation-verifier`** | 检查稿件引用与参考文献的卫生状况：DOI 或 PMID 完整性、占位参考文献、BibTeX 一致性，投稿或返修前使用。附带 BibTeX 工具链参考与两个审计脚本（audit_bib.py、scan_citations.py）。触发词：引用检查, 参考文献核验, BibTeX 一... |
 | **`claim-source-verification`** | 核对稿件中的主张与其所引来源是否相符，在文献检索结果进入草稿前先行验证，并检查代理或合作者提议但缺乏依据的参考文献。附带对抗性验证协议与拒稿分类参考。适用于防止引用幻觉与来源误引。触发词：主张核验, 来源核对, 引用真实性, 文献核验, 防止幻觉引用, 证据对应, 引文支撑.... |
@@ -81,10 +80,11 @@
 | **`pyzotero`** | 文献库 导入 条目 文献同步... |
 | **`scientific-critical-thinking`** | 批判性思维 科学质疑 论证严谨性 实验设计把关 识别偏倚... |
 
-### <a id="05-statistics-and-math-theory"></a>05_Statistics_and_Math_Theory (共 8 项)
+### <a id="05-statistics-and-math-theory"></a>05_Statistics_and_Math_Theory (共 9 项)
 
 | 技能名称 | 功能与触发范围描述 |
 |---|---|
+| **`ablation-studies-guide`** | 消融实验 消融分析 实验对比设计 变体分析 控制变量实验 超参数敏感性... |
 | **`formula-derivation`** | 推导公式 公式推导 理论推导 梯度推导 求解目标函数 推导公式... |
 | **`identification-proofs`** | 识别证明 因果识别证明 点识别与边界推导... |
 | **`proof-architect`** | 证明结构规划 引理分解 定理证明架构... |
@@ -124,7 +124,7 @@
 | **`timesfm-forecasting`** | Google TimesFM 零样本时间序列预测大模型：无需训练微调，直接对销售、传感器、能耗等单变量时序进行高精度外推。 适用场景与触发词：timesfm, 零样本时序预测, 时序大模型, 趋势外推, 销量传感器预测。... |
 | **`torch-geometric`** | PyTorch Geometric (PyG) 工业级图神经网络库：构建节点分类、边预测、图分类及大规模分子拓扑网络深度模型。 适用场景与触发词：torch-geometric, pyg, 图神经网络, gnn模型开发, 图卷积网络, 拓扑图深度学习。... |
 
-### <a id="08-grants-and-proposals"></a>08_Grants_and_Proposals (共 9 项)
+### <a id="08-grants-and-proposals"></a>08_Grants_and_Proposals (共 10 项)
 
 | 技能名称 | 功能与触发范围描述 |
 |---|---|
@@ -132,6 +132,7 @@
 | **`fund-literature-review-writer`** | 国内外研究现状及发展动态分析、文献评述、部分 国内外研究现状 文献综述 文献评述 发展动态分析 基金现状综述 前沿发展动态... |
 | **`fund-research-content-writer`** | 研究目标、研究内容、关键科学问题 研究目标 研究内容 关键科学问题 拟解决的关键问题 基金研究内容 科学问题提炼... |
 | **`fund-technical-route-writer`** | 研究方法、技术路线、创新特色、可行性分析 技术路线 研究方案 研究方法 创新特色 可行性分析 基金技术路线 方案设计... |
+| **`grant-proposal-craft`** | 基金与人才类项目申报书通用工序与类型路由：评分表反推、三层读者、主张溯源门禁、摘要最小完备结构、会评答辩门禁。... |
 | **`nature-proposal-writer`** | 开题报告 开题报告 课题开题 研究计划书 课题立项报告 基金立项依据 研究计划、开题报告、科研项目申请书... |
 | **`nsfc-figure`** | 路线图 技术路线图 概念图 假说机制图 基金配图 标书画图 申报书图表... |
 | **`nsfc-write`** | 国家自然科学基金（青年/面上/重点/区域联合）与跨类型申报书通用工序：评分表反推、三层读者、主张溯源、摘要结构、会评答辩。... |

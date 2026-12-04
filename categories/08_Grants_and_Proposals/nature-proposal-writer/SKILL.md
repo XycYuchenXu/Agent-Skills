@@ -23,7 +23,7 @@ metadata:
 受 autonovel（状态机+打分）、professor（动态专家）、brainstorming（入口追问）、anti-AI-writing（语言清理）启发的科研写作状态机。**不是通用"帮我写论文"prompt。**
 
 `researchwrite` 是为兼容既有安装保留的触发名称，仓库目录名仍为
-`nature-proposal-writer`。不要在没有迁移方案时修改 frontmatter 名称。需要初始化模板、
+`nature-proposal-writer`。不要在没有迁移方案时修改 frontmatter 名称。跨类型申报书通用工序（评分表反推、三层读者、摘要结构、答辩门禁）见 `grant-proposal-craft`。需要初始化模板、
 按条件加载参考资料或执行导出脚本时，先读取 `manifest.yaml`，只加载与当前条件匹配的路径。
 
 ## 核心原则

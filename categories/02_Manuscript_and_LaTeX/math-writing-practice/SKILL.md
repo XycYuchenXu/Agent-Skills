@@ -7,7 +7,7 @@ license: CC-BY-NC-SA-4.0
 ---
 # Math Writing Practice
 
-Standards for mathematical content in LaTeX manuscripts: how to write equations, reference labelled objects, format inline math, and structure theorem statements.
+Standards for mathematical prose in LaTeX manuscripts: `\Cref`/`\eqref` cross-referencing, selective equation numbering/labelling, `$...$` inline delimiters, and theorem/proof discourse structure. For visual symbol/matrix typography and inline vertical-height hygiene, see `latex-math-notation-standards`.
 
 ## Reference Rules
 

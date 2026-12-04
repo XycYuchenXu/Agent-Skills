@@ -27,7 +27,7 @@ license: CC-BY-NC-SA-4.0
 | NSFC 研究方法、技术路线、创新特色 | `fund-technical-route-writer` |
 | NSFC 图表、技术路线图、概念图 | `nsfc-figure` |
 | NSFC 年度政策、限项、AI 使用规范、申请代码 | `nsfc-write` |
-| 评分表反推、三层读者、主张溯源、摘要结构、会评答辩（跨类型通用工序） | `nsfc-write` 的"通用工序"一节 |
+| 评分表反推、三层读者、主张溯源、摘要结构、会评答辩（跨类型通用工序） | `grant-proposal-craft` |
 | 人才类（海外优青/优青/杰青）的分值、字段、材料清单 | `talent-program-application` |
 
 融合原则：
