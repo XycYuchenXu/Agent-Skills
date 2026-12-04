@@ -37,7 +37,7 @@ https://api.unpaywall.org/v2/10.1038/nature12373?email=you@example.com
 GET /v2/search?query={text}&email=you@example.com
 ```
 
-**Warning:** The search endpoint has been returning HTTP 500 errors as of March 2026. It may be deprecated or intermittently broken. Use DOI lookups instead -- find papers via PubMed/OpenAlex/Semantic Scholar first, then check OA status per-DOI.
+**Warning:** The `/v2/search` endpoint is unreliable and frequently returns HTTP 500 errors (verify live if needed). Prefer per-DOI lookups (`/v2/{doi}`): find papers via PubMed/OpenAlex/Semantic Scholar first, then check OA status per-DOI.
 
 | Parameter | Description |
 |-----------|-------------|

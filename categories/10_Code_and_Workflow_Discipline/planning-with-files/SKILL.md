@@ -244,9 +244,9 @@ export PLAN_ID=2026-01-10-backend-refactor
 Each session reads from its own isolated plan directory. Hooks resolve the correct plan automatically.
 - `scripts/session-catchup.py` — Recover context from previous session (v2.2.0). For OpenCode (v2.38.0+), reads the new SQLite store at `${XDG_DATA_HOME:-~/.local/share}/opencode/opencode.db` instead of the legacy JSON tree.
 
-## Claude Code Turn-Loop Integration (v2.38.0+)
+## Turn-Loop Integration
 
-Claude Code shipped three new turn-loop primitives in May 2026: `/loop` (v2.1.72), `/goal` (v2.1.139), and the `PreCompact` hook event. v2.38.0 wires the planning workflow into all three.
+When supported by the host client (e.g., Claude Code), this skill wires the planning workflow into three turn-loop primitives: `/loop` (periodic tick), `/goal` (goal-driven termination), and the `PreCompact` hook event.
 
 ### PreCompact hook (auto)
 

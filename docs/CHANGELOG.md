@@ -1,5 +1,12 @@
 # 变更记录
 
+## 7.5 — 2026-12
+
+- **全库去时效化与长效重构（Evergreen De-Dating）**：
+  - **第 8 类（基金与申报）**：将 `nsfc-write/references/policy-2026.md` 重构为长效版 `policy-and-compliance.md`，删除单年申请量/财政预算/试点新变化等时效快照，保留并改写结构规范、代表作原则、AI 使用规范、类型定位与合规底线；同步去时效化 `nsfc-write`、`grant-proposal-craft`、`talent-program-application`（相对里程碑）、`nsfc-figure`、`fund-background-writer`、`fund-literature-review-writer` 与 `write-grant-proposal`。
+  - **第 2 类（`ml-paper-writing`）**：移除过时年份锁定的会议 LaTeX 模板快照（`aaai2026`、`acl`、`colm2025`、`iclr2026`、`icml2026`、`neurips2025`），将 `templates/README.md`、`SKILL.md`、`checklists.md`、`reviewer-guidelines.md`、`workflows-and-templates.md` 与 `sources.md` 改写为长效官方门户与 CFP 核查指引，并清理失效的 `systems-paper-writing` 引用。
+  - **第 4/5/6/10 类与元技能**：`citation-management/scripts/validate_citations.py` 改用动态 `datetime.date.today().year + 1`；清理 `proof-architect/.backups/` 残留；去时效化 `idea-evaluator`、`literature-review`、`paper-lookup`、`pyzotero`、`citation-verifier`、`aer-replication` 与 `planning-with-files`；并将“去时效化与长效价值判定”原则正式写入 `meta/skill-library-architecture`。
+
 ## 7.4 — 2026-12
 
 - **新增独立元技能 `meta/skill-library-architecture`（108 领域技能 + 1 独立元技能 = 109）**：将本仓库沉淀的技能库架构设计、按作用对象垂直正交切分、六种原子化重构算子（功能并集守恒）、客户端提示词注入预算、严格 YAML、跨端软链挂载与许可/CI 治理规范整理为独立于全部 10 个领域分类的元技能，专用于处理技能相关文档。

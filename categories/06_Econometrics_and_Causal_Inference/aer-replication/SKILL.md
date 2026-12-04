@@ -19,7 +19,9 @@ This skill produces an AEA-compliant deposit on the first try.
 - An AEA Data Editor report flagged the deposit
 - Preparing a deposit for openICPSR
 
-## Current AEA Data and Code Availability Policy (February 2026)
+## AEA Data and Code Availability Policy
+
+> Always verify the latest policy revision and form titles at <https://www.aeaweb.org/journals/data/data-code-policy> before depositing.
 
 Three pillars:
 

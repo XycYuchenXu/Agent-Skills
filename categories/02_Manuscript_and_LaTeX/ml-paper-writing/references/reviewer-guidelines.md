@@ -2,7 +2,6 @@
 
 This reference documents how reviewers evaluate papers at major ML/AI conferences, helping authors anticipate and address reviewer concerns.
 
-**For systems conference reviewer guidelines (OSDI, NSDI, ASPLOS, SOSP)**, see the [systems-paper-writing](../../systems-paper-writing/) skill.
 
 ## Contents
 
@@ -102,13 +101,11 @@ Reviewers are explicitly instructed to:
 - Penalizing authors for honest limitation acknowledgment
 - Rejecting for missing citations to reviewer's own work
 
-### Timeline (NeurIPS 2025)
+### Typical Review Cycle (NeurIPS / Major ML Venues)
 
-- Bidding: May 17-21
-- Reviewing period: May 29 - July 2
-- Author rebuttals: July 24-30
-- Discussion period: July 31 - August 13
-- Final notifications: September 18
+> Exact dates are published in each edition's official Call for Papers.
+
+- Bidding → Reviewing period → Author rebuttals → Reviewer–AC discussion → Final notifications
 
 ## ICML Reviewer Guidelines
 

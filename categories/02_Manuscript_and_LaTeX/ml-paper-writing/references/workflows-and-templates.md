@@ -109,7 +109,7 @@ Template Setup Checklist:
 
 ```bash
 # Create your paper directory with the complete template
-cp -r templates/neurips2025/ ~/papers/my-new-paper/
+cp -r <official-neurips-template>/ ~/papers/my-new-paper/
 cd ~/papers/my-new-paper/
 
 # Verify structure is complete
@@ -232,16 +232,14 @@ Only remove template artifacts when paper is nearly complete:
 
 #### ML/AI Conferences
 
-| Conference | Main File | Key Style File | Notes |
-|------------|-----------|----------------|-------|
-| NeurIPS 2025 | `main.tex` | `neurips.sty` | Has Makefile |
-| ICML 2026 | `example_paper.tex` | `icml2026.sty` | Includes algorithm packages |
-| ICLR 2026 | `iclr2026_conference.tex` | `iclr2026_conference.sty` | Has math_commands.tex |
+| Conference | Main File | Key Style File Pattern | Notes |
+|---|---|---|---|
+| NeurIPS | `main.tex` | `neurips_<YYYY>.sty` | Has Makefile |
+| ICML | `example_paper.tex` | `icml<YYYY>.sty` | Includes algorithm packages |
+| ICLR | `iclr<YYYY>_conference.tex` | `iclr<YYYY>_conference.sty` | Has `math_commands.tex` |
 | ACL | `acl_latex.tex` | `acl.sty` | Strict formatting |
-| AAAI 2026 | `aaai2026-unified-template.tex` | `aaai2026.sty` | Very strict compliance |
-| COLM 2025 | `colm2025_conference.tex` | `colm2025_conference.sty` | Similar to ICLR |
-
-**Systems Conference Templates** (OSDI, NSDI, ASPLOS, SOSP): See the [systems-paper-writing](../systems-paper-writing/) skill.
+| AAAI | `aaai<YYYY>-unified-template.tex` | `aaai<YYYY>.sty` | Very strict compliance |
+| COLM | `colm<YYYY>_conference.tex` | `colm<YYYY>_conference.sty` | Similar to ICLR |
 
 ---
 
@@ -273,15 +271,13 @@ Format Conversion Checklist:
 | ICLR → AAAI | 9 → 7 pages | Significant cuts needed, strict style adherence |
 | Any → COLM | varies → 9 | Reframe for language model focus |
 
-**ML → Systems Conversion**: When converting to OSDI, NSDI, ASPLOS, or SOSP, see the [systems-paper-writing](../systems-paper-writing/) skill for format conversion guidance, templates, and structural differences.
-
 **Step 2: Content Migration (NOT Template Merge)**
 
 **Never copy LaTeX preambles between templates.** Instead:
 
 ```bash
-# 1. Start fresh with target template
-cp -r templates/icml2026/ new_submission/
+# 1. Start fresh with target edition's official template
+cp -r <official-target-template>/ new_submission/
 
 # 2. Copy ONLY content sections from old paper
 # - Abstract text
@@ -319,7 +315,6 @@ When expanding (e.g., ICML 8 → ICLR 9):
 | **AAAI** | Strict adherence to style file (no modifications) |
 | **NeurIPS** | Paper checklist (appendix), lay summary if accepted |
 
-**Systems Venues** (OSDI, NSDI, ASPLOS, SOSP): See the [systems-paper-writing](../systems-paper-writing/) skill for venue-specific requirements, checklists, and reviewer guidelines.
 
 **Step 5: Update References**
 

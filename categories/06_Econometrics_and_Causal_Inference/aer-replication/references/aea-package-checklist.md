@@ -2,7 +2,7 @@
 
 *Bundled with the `aer-replication` skill so the checklist works without the repository checkout. SKILL.md routes; this file carries the depth.*
 
-Policy anchor: the AEA Data and Code Availability Policy (February 2026 revision), https://www.aeaweb.org/journals/data/data-code-policy, and the Data and Code Availability Form, https://www.aeaweb.org/journals/forms/data-code-availability. The deposit target is the AEA Data and Code Repository at ICPSR, https://www.icpsr.umich.edu/sites/aea/home.
+Policy anchor: the AEA Data and Code Availability Policy (verify latest revision at https://www.aeaweb.org/journals/data/data-code-policy), and the Data and Code Availability Form, https://www.aeaweb.org/journals/forms/data-code-availability. The deposit target is the AEA Data and Code Repository at ICPSR, https://www.icpsr.umich.edu/sites/aea/home.
 
 ## 1. README required sections
 

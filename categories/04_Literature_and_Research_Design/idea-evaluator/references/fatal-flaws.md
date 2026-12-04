@@ -41,8 +41,7 @@ strong; a theory contribution submitted to VLDB meets the same fate.
 
 ### F3: Baseline is not the real baseline
 
-The chosen baseline is weak or outdated. Beating a 2023 baseline in
-2026 convinces no one; reviewers demand the current year's SOTA.
+The chosen baseline is weak or outdated. Beating a multi-year-old baseline convinces no one; reviewers demand comparison against the current SOTA.
 
 ### F4: No compelling motivation
 
@@ -107,7 +106,7 @@ Reviewers flag this as overclaiming.
 - Ask: what is the strongest public result on the target benchmark
   as of the most recent three months?
 - Red flag: the student's baseline is more than 12 months old or
-  does not cite a 2026 result.
+  omits current-year SOTA results.
 
 ### F4 detection
 

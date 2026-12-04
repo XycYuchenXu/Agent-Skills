@@ -1,6 +1,6 @@
 ---
 name: skill-library-architecture
-description: 'Standalone meta-skill for skill-library documents (SKILL.md, references/, taxonomy, indexes, symlinks): design, semantic atomic split/merge, vertical orthogonality, prompt budget, YAML/CI governance. Triggers: 技能库重构, 技能拆分合并, 分类正交, 技能文档.'
+description: 'Standalone meta-skill for skill-library documents (SKILL.md, references/, taxonomy, symlinks): semantic atomic split/merge, vertical orthogonality, evergreen de-dating, prompt budget, YAML/CI governance. Triggers: 技能库重构, 技能拆分合并, 分类正交, 技能文档.'
 description_zh: 独立于全部领域分类的技能库元技能，专用于处理技能相关文档（SKILL.md、references/、分类体系、索引、许可矩阵与跨端软链）：作用对象正交切分、原子化拆分重组（功能并集守恒）、客户端注入预算与仓库 CI 治理。
 license: CC-BY-NC-SA-4.0
 ---
@@ -46,8 +46,12 @@ license: CC-BY-NC-SA-4.0
 5. **抽离反向依赖**：将寄生在特定机构/会场技能内的通用方法论抽离为独立 Layer-1 基础技能，由平行 Layer-2 档案共同引用。
 6. **领域栈剪枝**：结合用户实际研究与工程栈，移除零重叠或不使用的领域技能，避免客户端目录过载。
 
-### 4. 功能并集守恒与引用完整性
+### 4. 功能并集守恒、长效性与引用完整性
 - **并集守恒**：合并、拆分或删除前，逐项核对原技能的每条硬规则、模板、脚本与触发词是否在新载体中完整保留；不得因"简化"而丢失边界条件与限定词。
+- **去时效化与长效价值判定**：避免在技能中硬编码特定年份的政策条款、单年统计数据、资助金额/年龄门槛、具体日历日期、固定年份模板快照或“某年新规”式文案。遇到含年份或年度限制的内容，按**长效价值检验**决策：
+  - 去掉年份限制后仍具通用/长效价值 → 改写为通用原则 + 相对时间窗口（`近 N 年`、`提交前 T-k 月`、`current_year + 1`）+ 动态核查提示（“以当年度官方指南/CFP 为准”）；
+  - 仅属单年快照或过时年份产物 → 直接删除（如单年申请量统计、单年试点公告、过时年份会议 `.sty` 模板包）；
+  - 豁免项：学术文献引用年份、标准专有名词（如 `PRISMA 2020`）、版权年份、基准测试样例与软件 API 破坏性变更版本号。
 - **共享协议先救后删**：删除任何技能前，先检索全库对它的引用；若被其他保留技能依赖（如共享协议或参考表），先迁入保留技能的 `references/` 并更新所有指针。
 - **零幽灵/失效引用**：定期扫描所有 `SKILL.md`，清理指向已删除/已改名技能或不存在章节编号的引用，消除跨技能规则矛盾。
 
@@ -73,7 +77,7 @@ license: CC-BY-NC-SA-4.0
 
 ## 六步审计与重构工作流
 
-1. **盘点与只读审计**：结合 `git log` / `git diff` 增量改动与全库扫描，统计各分类技能数、单条 `description` 长度、提示词总字符、巨型文件（>12–20 KB）、薄碎片（<2.5 KB）、语义级能力重叠/作用对象漂移及跨技能失效引用。
+1. **盘点与只读审计**：结合 `git log` / `git diff` 增量改动与全库扫描，统计各分类技能数、单条 `description` 长度、提示词总字符、巨型文件（>12–20 KB）、薄碎片（<2.5 KB）、语义级能力重叠/作用对象漂移、时效性/年份硬编码及跨技能失效引用。
 2. **正交设计与预算规划**：确定拆分/合并/移类/剪枝方案，核验功能并集守恒与目标客户端预算余量。
 3. **挽救共享依赖并执行原子修改**：先迁移共享 `references/` 与脚本，再执行目录移动、拆分合并、描述压缩与指针更新。
 4. **重建池、软链与治理产物**：运行 `rebuild_all_skills_and_index.py`、`link_all_agents.py --purge-dangling` 与 `audit_licenses.py`（更新 `licenses.json` 与 `docs/license-matrix.md`）。

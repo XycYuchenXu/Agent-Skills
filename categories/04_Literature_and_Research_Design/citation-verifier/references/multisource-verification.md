@@ -93,7 +93,7 @@ Markdown summary:
 
 Also supported: a corrected `.bib` (BibTeX patch), and a Zotero update instruction list.
 
-## Zotero write paths (measured 2026)
+## Zotero write paths
 
 - **Zotero 7 local HTTP API (localhost:23119) is read-only** — writes return 501; zotero-mcp-style
   wrappers fail mostly here. Detect with a direct `curl --max-time` probe.

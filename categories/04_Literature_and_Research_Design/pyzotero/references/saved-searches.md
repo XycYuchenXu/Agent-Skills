@@ -11,7 +11,7 @@ for search in searches:
     print(search['data']['name'], search['data']['key'])
 ```
 
-**Note**: Saved search *results* cannot be retrieved via the API (as of 2025). Only metadata is returned.
+**Note**: The Zotero API returns saved-search *metadata* only (not resolved search results; check current Zotero API docs if this behavior changes).
 
 ## Creating Saved Searches
 

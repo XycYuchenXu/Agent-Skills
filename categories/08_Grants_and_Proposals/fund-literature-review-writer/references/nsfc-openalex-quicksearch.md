@@ -30,7 +30,7 @@
 uv run scripts/search_literature.py "machine learning potential" --limit 20 --sort cited_by_count
 
 # 搜索近3年的文献
-uv run scripts/search_literature.py "deep learning molecular dynamics" --year-from 2023
+uv run scripts/search_literature.py "deep learning molecular dynamics" --year-from <YYYY>  # 替换为当前年份减 3
 
 # 按发表日期排序（找最新文献）
 uv run scripts/search_literature.py "neural network force field" --sort publication_date

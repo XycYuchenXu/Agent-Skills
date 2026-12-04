@@ -9,6 +9,7 @@ import re
 import requests
 import argparse
 import json
+import datetime
 from typing import Dict, List, Tuple, Optional
 from collections import defaultdict
 
@@ -152,7 +153,7 @@ class CitationValidator:
                     'severity': 'high',
                     'message': f'Entry {key}: Invalid year format "{year}" (should be 4 digits)'
                 })
-            elif int(year) < 1600 or int(year) > 2030:
+            elif int(year) < 1600 or int(year) > datetime.date.today().year + 1:
                 warnings.append({
                     'type': 'suspicious_year',
                     'field': 'year',

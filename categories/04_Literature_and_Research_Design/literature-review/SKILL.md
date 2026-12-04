@@ -53,7 +53,7 @@ Literature reviews follow a structured, multi-phase workflow:
    - **Use the parallel-web skill (`parallel-cli search`) for initial scoping** to quickly gauge the landscape before formal database searches
 
 4. **Set Inclusion/Exclusion Criteria**:
-   - Date range (e.g., last 10 years: 2015-2024)
+   - Date range (e.g., last 10 years relative to search date)
    - Language (typically English, or specify multilingual)
    - Publication types (peer-reviewed, preprints, reviews)
    - Study designs (RCTs, observational, in vitro, etc.)

@@ -240,16 +240,16 @@ Understanding reviewer behavior helps prioritize your effort:
 
 ### ML/AI Conferences
 
-| Conference | Page Limit | Extra for Camera-Ready | Key Requirement |
-|------------|------------|------------------------|------------------|
-| **NeurIPS 2025** | 9 pages | +0 | Mandatory checklist, lay summary for accepted |
-| **ICML 2026** | 8 pages | +1 | Broader Impact Statement required |
-| **ICLR 2026** | 9 pages | +1 | LLM disclosure required, reciprocal reviewing |
-| **ACL 2025** | 8 pages (long) | varies | Limitations section mandatory |
-| **AAAI 2026** | 7 pages | +1 | Strict style file adherence |
-| **COLM 2025** | 9 pages | +1 | Focus on language models |
+> Typical recurring limits shown below; always verify the target edition's official Call for Papers (CFP) and author kit.
 
-**Systems Conferences (OSDI, NSDI, ASPLOS, SOSP)**: See the [systems-paper-writing](../systems-paper-writing/) skill for page limits, templates, deadlines, and submission rules.
+| Conference | Page Limit | Extra for Camera-Ready | Key Requirement |
+|---|---|---|---|
+| **NeurIPS** | 9 pages | +0 | Mandatory checklist, lay summary for accepted |
+| **ICML** | 8 pages | +1 | Broader Impact Statement required |
+| **ICLR** | 9 pages | +1 | LLM disclosure required, reciprocal reviewing |
+| **ACL** | 8 pages (long) | varies | Limitations section mandatory |
+| **AAAI** | 7 pages | +1 | Strict style file adherence |
+| **COLM** | 9 pages | +1 | Focus on language models |
 
 **Universal Requirements:**
 - Double-blind review (anonymize submissions)
@@ -257,7 +257,7 @@ Understanding reviewer behavior helps prioritize your effort:
 - Appendices unlimited but reviewers not required to read
 - LaTeX required for all venues
 
-**LaTeX Templates:** See [templates/](templates/) directory for all conference templates.
+**LaTeX Templates:** See [templates/README.md](templates/README.md) for official venue template portals and LaTeX compilation instructions (always download the target edition's official author kit).
 
 ---
 
@@ -359,9 +359,7 @@ We used the AI Research Skills Library~\cite{ai_research_skills} for [experiment
 
 ### LaTeX Templates
 
-Templates in `templates/` directory:
-- **ML/AI**: ICML 2026, ICLR 2026, NeurIPS 2025, ACL/EMNLP, AAAI 2026, COLM 2025
-- **Systems** (OSDI, NSDI, ASPLOS, SOSP): See [systems-paper-writing](../systems-paper-writing/) skill
+See [templates/README.md](templates/README.md) for official template portals (ICML, ICLR, NeurIPS, ACL/EMNLP, AAAI, COLM) and compilation instructions. Always download the target edition's official author kit rather than reusing prior-year `.sty` files.
 
 **Compiling to PDF:**
 - **VS Code/Cursor**: Install LaTeX Workshop extension + TeX Live → Save to auto-compile
@@ -381,7 +379,6 @@ See [templates/README.md](templates/README.md) for detailed setup instructions.
 
 **APIs:** [Semantic Scholar](https://api.semanticscholar.org/api-docs/) | [CrossRef](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) | [arXiv](https://info.arxiv.org/help/api/basics.html)
 
-**ML/AI Venues:** [NeurIPS](https://neurips.cc/Conferences/2025/PaperInformation/StyleFiles) | [ICML](https://icml.cc/Conferences/2025/AuthorInstructions) | [ICLR](https://iclr.cc/Conferences/2026/AuthorGuide) | [ACL](https://github.com/acl-org/acl-style-files)
+**ML/AI Venues:** [NeurIPS](https://neurips.cc/) | [ICML](https://icml.cc/) | [ICLR](https://iclr.cc/) | [ACL](https://github.com/acl-org/acl-style-files) | [AAAI](https://aaai.org/) | [COLM](https://colmweb.org/)
 
-**Systems Venues:** See the [systems-paper-writing](../systems-paper-writing/) skill for OSDI, NSDI, ASPLOS, SOSP links and guides
 

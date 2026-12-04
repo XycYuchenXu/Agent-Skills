@@ -232,7 +232,7 @@ python scripts/validate_citations.py references.bib --check-authors
 
 **Valid years**:
 ```bibtex
-year = {2024}    % Current/recent
+year = {2024}    % Valid 4-digit publication year
 year = {1953}    % Watson & Crick DNA structure (historical)
 year = {1665}    % Hooke's Micrographia (very old)
 ```
@@ -241,7 +241,7 @@ year = {1665}    % Hooke's Micrographia (very old)
 ```bibtex
 year = {24}      % Two digits (ambiguous)
 year = {202}     % Typo
-year = {2025}    % Future (unless accepted/in press)
+year = {2099}    % Implausible future year (beyond current year + 1)
 year = {0}       % Obviously wrong
 ```
 

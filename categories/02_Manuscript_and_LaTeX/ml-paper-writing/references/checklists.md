@@ -2,7 +2,6 @@
 
 This reference documents the mandatory checklist requirements for major ML/AI conferences. All major venues now require paper checklists—missing them results in desk rejection.
 
-**For systems conference checklists (OSDI, NSDI, ASPLOS, SOSP)**, see the [systems-paper-writing](../../systems-paper-writing/) skill.
 
 ## Contents
 
@@ -195,7 +194,9 @@ ICML requires a Broader Impact Statement at the end of the paper, before referen
 
 ## ICLR Requirements
 
-### LLM Disclosure Policy (New for 2026)
+### LLM Disclosure Policy
+
+> Verify the target edition's exact disclosure wording in the official Author Guide.
 
 ICLR has a specific LLM disclosure requirement:
 
@@ -321,27 +322,17 @@ If applicable:
 
 ## Quick Reference: Page Limits
 
+> Typical recurring limits shown below; always verify against the target edition's official CFP.
+
 | Conference | Main Content | References | Appendix |
-|------------|-------------|------------|----------|
-| NeurIPS 2025 | 9 pages | Unlimited | Unlimited (checklist separate) |
-| ICML 2026 | 8 pages (+1 camera) | Unlimited | Unlimited |
-| ICLR 2026 | 9 pages (+1 camera) | Unlimited | Unlimited |
-| ACL 2025 | 8 pages (long) | Unlimited | Unlimited |
-| AAAI 2026 | 7 pages (+1 camera) | Unlimited | Unlimited |
-| COLM 2025 | 9 pages (+1 camera) | Unlimited | Unlimited |
+|---|---|---|---|
+| NeurIPS | 9 pages | Unlimited | Unlimited (checklist separate) |
+| ICML | 8 pages (+1 camera) | Unlimited | Unlimited |
+| ICLR | 9 pages (+1 camera) | Unlimited | Unlimited |
+| ACL | 8 pages (long) | Unlimited | Unlimited |
+| AAAI | 7 pages (+1 camera) | Unlimited | Unlimited |
+| COLM | 9 pages (+1 camera) | Unlimited | Unlimited |
 
-## Template Locations
+## Template Portals
 
-All ML/AI conference templates are in the `templates/` directory:
-
-```
-templates/
-├── icml2026/       # ICML 2026 official
-├── iclr2026/       # ICLR 2026 official
-├── neurips2025/    # NeurIPS 2025
-├── acl/            # ACL style files
-├── aaai2026/       # AAAI 2026
-└── colm2025/       # COLM 2025
-```
-
-**Systems conference templates** (OSDI, NSDI, ASPLOS, SOSP) are in the [systems-paper-writing](../../systems-paper-writing/templates/) skill.
+Download the target edition's official author kit rather than reusing prior-year `.sty` files. See [templates/README.md](../templates/README.md) for official ML/AI conference portals and LaTeX compilation instructions.

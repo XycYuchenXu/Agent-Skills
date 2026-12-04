@@ -37,51 +37,45 @@ This document lists all authoritative sources used to build this skill, organize
 
 ## Official Conference Guidelines
 
+> Always fetch the target edition's current author/reviewer guides from the official portals below.
+
 ### NeurIPS
 
 | Document | URL | Purpose |
-|----------|-----|---------|
-| Paper Checklist Guidelines | [NeurIPS](https://neurips.cc/public/guides/PaperChecklist) | 16-item mandatory checklist |
-| Reviewer Guidelines 2025 | [NeurIPS](https://neurips.cc/Conferences/2025/ReviewerGuidelines) | Evaluation criteria, scoring |
-| Style Files | [NeurIPS](https://neurips.cc/Conferences/2025/PaperInformation/StyleFiles) | LaTeX templates |
+|---|---|---|
+| Paper Checklist Guidelines | [NeurIPS](https://neurips.cc/public/guides/PaperChecklist) | Mandatory checklist |
+| NeurIPS Portal | [NeurIPS](https://neurips.cc/) | Current-year author/reviewer guides & style files |
 
 ### ICML
 
 | Document | URL | Purpose |
-|----------|-----|---------|
-| Paper Guidelines | [ICML](https://icml.cc/Conferences/2024/PaperGuidelines) | Submission requirements |
-| Reviewer Instructions 2025 | [ICML](https://icml.cc/Conferences/2025/ReviewerInstructions) | Review form, evaluation |
-| Style & Author Instructions | [ICML](https://icml.cc/Conferences/2022/StyleAuthorInstructions) | Formatting specifications |
+|---|---|---|
+| ICML Portal | [ICML](https://icml.cc/) | Current-year submission requirements, style files & reviewer instructions |
 
 ### ICLR
 
 | Document | URL | Purpose |
-|----------|-----|---------|
-| Author Guide 2026 | [ICLR](https://iclr.cc/Conferences/2026/AuthorGuide) | Submission requirements, LLM disclosure |
-| Reviewer Guide 2025 | [ICLR](https://iclr.cc/Conferences/2025/ReviewerGuide) | Review process, evaluation |
+|---|---|---|
+| ICLR Portal | [ICLR](https://iclr.cc/) | Current-year author guide, LLM disclosure & review process |
 
 ### ACL/EMNLP
 
 | Document | URL | Purpose |
-|----------|-----|---------|
+|---|---|---|
 | ACL Style Files | [GitHub](https://github.com/acl-org/acl-style-files) | LaTeX templates |
 | ACL Rolling Review | [ARR](https://aclrollingreview.org/) | Submission process |
 
 ### AAAI
 
 | Document | URL | Purpose |
-|----------|-----|---------|
-| Author Kit 2026 | [AAAI](https://aaai.org/authorkit26/) | Templates and guidelines |
+|---|---|---|
+| AAAI Portal | [AAAI](https://aaai.org/) | Current-year Author Kit, templates and guidelines |
 
 ### COLM
 
 | Document | URL | Purpose |
-|----------|-----|--------|
+|---|---|---|
 | Template | [GitHub](https://github.com/COLM-org/Template) | LaTeX templates |
-
-### Systems Conferences (OSDI, NSDI, ASPLOS, SOSP)
-
-Systems conference sources have moved to the [systems-paper-writing](../../systems-paper-writing/) skill. See [systems-conferences.md](../../systems-paper-writing/references/systems-conferences.md) for CFP links and templates.
 
 ---
 
@@ -154,8 +148,7 @@ Systems conference sources have moved to the [systems-paper-writing](../../syste
 → Start with: Zachary Lipton, Jacob Steinhardt
 
 ### For Conference-Specific Requirements
-→ ML/AI: Start with official venue guidelines (NeurIPS, ICML, ICLR, ACL)
-→ Systems (OSDI, NSDI, ASPLOS, SOSP): See systems-paper-writing skill
+→ ML/AI: Start with official venue guidelines (NeurIPS, ICML, ICLR, ACL, AAAI, COLM)
 
 ### For Citation Management
 → Start with: Semantic Scholar API, CrossRef, citation-workflow.md

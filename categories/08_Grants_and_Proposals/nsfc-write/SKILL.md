@@ -1,7 +1,7 @@
 ---
 name: nsfc-write
-description: 'MANDATORY / ALWAYS use as the NSFC project-proposal profile (青年C/面上/重点): 2026 official outline, policy/限项 (references/policy-2026.md), and dispatch to fund-* / nsfc-figure. Universal craft lives in grant-proposal-craft. Triggers: NSFC, 国自然, 标书撰写.'
-description_zh: 国家自然科学基金（青年/面上/重点/区域联合）与跨类型申报书通用工序：评分表反推、三层读者、主张溯源、摘要结构、会评答辩。
+description: 'MANDATORY / ALWAYS use as the NSFC project-proposal profile (青年/面上/重点): official outline, compliance/限项 (policy-and-compliance.md), and fund-*/nsfc-figure dispatch; universal craft in grant-proposal-craft. Triggers: NSFC, 国自然, 标书撰写.'
+description_zh: 国家自然科学基金项目类档案（青年/面上/重点/区域联合）：官方提纲结构约束、合规与限项核查、写作范式及专项章节路由。
 version: 0.1.0
 license: CC-BY-NC-SA-4.0
 ---
@@ -18,7 +18,7 @@ license: CC-BY-NC-SA-4.0
 | 研究目标、研究内容、关键科学问题 | `fund-research-content-writer` |
 | 研究方法、技术路线、创新和特色 | `fund-technical-route-writer` |
 | 图表、概念图、技术路线图、研究内容关系图 | `nsfc-figure` |
-| 限项、AI 使用规范、申请代码、项目类型定位、年度政策 | [references/policy-2026.md](references/policy-2026.md) |
+| 限项、AI 使用规范、申请代码、项目类型定位、合规核查 | [references/policy-and-compliance.md](references/policy-and-compliance.md) |
 | 完整模板解析、指南映射、大纲冻结、产学研/企业揭榜/专项申报、考核指标、预期成果、进度安排、验收方法 | `write-grant-proposal` |
 | **人才类项目**（海外优青/海优、优青、杰青、长江学者）：简历、代表作、400 字摘要、正文"过去 3 + 未来 3"、答辩与视频 | `talent-program-application` |
 
@@ -41,9 +41,9 @@ license: CC-BY-NC-SA-4.0
 
 请务必下载当年的最新申请书模板，并直接在模板文件中填空，不要试图复制粘贴到新文档中重建结构。
 
-## 官方提纲参考（2026版）
+## 官方提纲结构参考
 
-以下为标准正文提纲，请严格对应撰写：
+以下为典型正文提纲结构参考（具体以当年度官方系统下载模板为准，严禁修改固定标题）：
 
 ### （一）立项依据
 **（为什么要开展此项研究，研究的科学技术价值如何）**
@@ -72,7 +72,7 @@ license: CC-BY-NC-SA-4.0
 - 一份好的申请书是**基础性、创新性、可行性、完备性**的统一
 
 ### 精炼是关键
-- 正文不超过30页（建议20页以内更佳）
+- 严守当年度官方篇幅/页数上限，力求精炼（无更紧限制时建议控制在 20 页左右以内）
 - 立项依据3-4页就应该讲清楚核心问题
 - 用最简洁的语言传递准确的信息
 
@@ -126,7 +126,7 @@ license: CC-BY-NC-SA-4.0
 ### 基本信息表
 - **第一申请代码**（如F0508）：决定送审的处和会评专家，极其关键
 - **关键词**：匹配函评专家，要精心选择
-- **申请费用**：略高于去年平均资助强度（避免因小失大）
+- **申请费用**：参考近期同类同代码平均资助强度与当年度指南口径合理编制预算，避免明显偏低或虚高
 
 ### 摘要（400字）
 全文的高度概括，评审人一般会仔细阅读，且有可能摘录片段作为评语。
@@ -175,7 +175,7 @@ license: CC-BY-NC-SA-4.0
 - 可设小标题，**高亮关键语句**
 - 插入2-3幅图表，图文并茂
 - 从只看"题目+摘要+立项依据"就可以完整理解整个申请书的角度撰写
-- 参考文献约30条，CNS等权威期刊，近5年为主，有当年文献
+- 参考文献约30条，CNS等权威期刊，近5年为主，纳入近期前沿文献
 - 国际（主）+ 国内（辅）+ 自己（可高亮显示）
 
 **常用关键词**：
@@ -332,7 +332,7 @@ license: CC-BY-NC-SA-4.0
 
 ### 定位：人才类项目
 - 重点评价申请人本人的**创新潜力**
-- 期限3年，经费约30万元
+- 资助期限与经费口径以当年度官方指南为准，研究体量须与有限资助周期匹配
 - 以终为始，自我定位要清楚
 
 ### 个人简历极其关键
@@ -404,12 +404,13 @@ license: CC-BY-NC-SA-4.0
 - 注意撰写规范（字体、字号、颜色、行距、画质、错别字、标点）
 - 图表要清晰专业，不要从PDF截图
 
-### AI使用规范（2026）
+### AI使用规范
 - ✅ 可用AI辅助跟踪研究动态、收集整理参考文献
 - ✅ 必须人工核实AI生成信息的真实性和准确性
 - ✅ 必须全面如实声明使用情况并标识
 - ❌ 不得使用AI直接生成申请书
 - ❌ 不得使用未经核实的生成内容
+- 具体声明格式与禁用边界以当年度官方通知为准
 
 ---
 
@@ -455,3 +456,4 @@ license: CC-BY-NC-SA-4.0
 详细的写作指南和评审标准可参考 `references/` 目录下的文件：
 - `references/writing-guide.md` — 写作技巧与常见问题详解
 - `references/review-criteria.md` — 评审标准与评审视角详解
+- `references/policy-and-compliance.md` — 项目类型定位、合规核查与科研诚信底线

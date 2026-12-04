@@ -13,7 +13,7 @@ license: CC-BY-NC-SA-4.0
 
 | 申报类型 | 路由目标 |
 |---|---|
-| NSFC 项目类（青年C/面上/重点/区域联合，2026官方提纲与限项） | `nsfc-write` |
+| NSFC 项目类（青年/面上/重点/区域联合：官方提纲结构与合规核查） | `nsfc-write` |
 | 人才类（海外优青/海优、优青、杰青、长江学者：成果+潜力口径） | `talent-program-application` |
 | 非 NSFC 重大专项 / 省市基金 / 重点研发 / 产学研 / 揭榜挂帅 | `write-grant-proposal` |
 | 学位论文开题报告 / 证据优先提案状态机 | `nature-proposal-writer` |
