@@ -1,6 +1,6 @@
 ---
 name: claim-source-verification
-description: 'Adversarial claim-to-source verification before references enter a draft: verify every cited paper actually supports the exact claim attributed to it. Triggers: verify claims against sources, 核对引文真实性, 引文核查.'
+description: 'Adversarial claim-to-source verification before references enter a draft, plus Grant-Dossier Mode for strong-claim locators in proposals. Triggers: verify claims, 核对引文真实性, 强主张溯源, 申报书坐标核验.'
 description_zh: 核对稿件中的主张与其所引来源是否相符，在文献检索结果进入草稿前先行验证，并检查代理或合作者提议但缺乏依据的参考文献。附带对抗性验证协议与拒稿分类参考。适用于防止引用幻觉与来源误引。触发词：主张核验, 来源核对, 引用真实性, 文献核验, 防止幻觉引用, 证据对应, 引文支撑.
 license: CC-BY-NC-SA-4.0
 ---
@@ -214,6 +214,29 @@ would otherwise return.
 
 **Counts.** Proposed, rejected, and rejected by class. Those numbers are the only
 honest summary of how much the verification pass actually did.
+
+## Grant-Dossier Mode: Strong Claims Need A Locator
+
+Proposal writing (基金/人才项目申报书) has a distinct failure mode: the claim is the
+author's own result, so there is no citation to check — instead the claim needs a
+**locator** inside the author's own materials.
+
+Strong-claim markers: 首次 / 率先 / 最高 / 最优 / 最大 / 唯一 / 被引 N 次 / 国际领先 /
+填补空白 / 突破瓶颈. For each occurrence, require a locator of one of these forms:
+
+| Claim type | Locator required |
+|---|---|
+| First / earliest | the comparison object (who did not) + page or figure |
+| Best / highest | the baseline's value and source + our measured value |
+| Cited N times | database name + search date |
+| Third-party evaluation | the original sentence + who said it + where |
+| Applied by X | adoption letter or contract |
+
+**Rule:** no locator → *strengthen, weaken, or delete*. Never replace a strong claim
+with a vague one to keep the sentence. "Found a DOI" is the floor, "can point to the
+page" is the bar.
+
+Reporting line for this mode: `claim | locator (or none) | action (weaken/delete/keep)`.
 
 ## Standing Rules
 

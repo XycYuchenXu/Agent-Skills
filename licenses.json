@@ -2,7 +2,7 @@
  "generated_by": "scripts/audit_licenses.py",
  "schema_version": 1,
  "counts": {
-  "restricted": 76,
+  "restricted": 77,
   "ok": 30
  },
  "skills": [
@@ -778,6 +778,16 @@
   },
   {
    "name": "nsfc-write",
+   "category": "08_Grants_and_Proposals",
+   "source": "local",
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
+  },
+  {
+   "name": "talent-program-application",
    "category": "08_Grants_and_Proposals",
    "source": "local",
    "declared_license": "CC-BY-NC-SA-4.0",

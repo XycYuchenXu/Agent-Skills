@@ -5,7 +5,7 @@
 | 状态 | 数量 | 含义 |
 |:--|--:|:--|
 | `ok` | 30 | 可随仓库公开分发（保留署名） |
-| `restricted` | 76 | 含不可商用或 SA 条款：可公开但须显著标注 |
+| `restricted` | 77 | 含不可商用或 SA 条款：可公开但须显著标注 |
 | `needs-review` | 0 | 许可不明：公开前需人工确认 |
 | `blocked` | 0 | 无再分发授权：公开前必须移除或取得许可 |
 
@@ -64,6 +64,7 @@
 | `nature-proposal-writer` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `nsfc-figure` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `nsfc-write` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
+| `talent-program-application` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `write-grant-proposal` | 08_Grants_and_Proposals | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `ai-visual-assets` | 09_Figures_Slides_and_Documents | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `excel-workbooks` | 09_Figures_Slides_and_Documents | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |

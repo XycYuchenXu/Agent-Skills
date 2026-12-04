@@ -1,6 +1,6 @@
 ---
 name: statistical-methodology-study
-description: 'Formulate statistical research problems (DGP, estimand, assumptions), design estimators/algorithms, analyze asymptotic theory (consistency, normality, minimax), and validate methodology outputs. Triggers: dgp formulation, estimator design, asymptotic theory, stat validator, 统计问题形式化, 统计方法设计, 渐近正态性, 统计结果验证.'
+description: 'Formulate statistical research problems (DGP, estimand, assumptions), design estimators/algorithms, analyze asymptotic theory (consistency, normality, minimax), and validate methodology outputs. Triggers: dgp formulation, 统计问题形式化, 统计方法设计.'
 description_zh: 统计方法论全流程研究：问题形式化（DGP/目标参数）、估计量与算法设计、渐近理论分析（一致性/渐近正态/极小极大）及结果链条校验。
 license: CC-BY-NC-SA-4.0
 ---

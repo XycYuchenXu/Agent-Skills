@@ -1,5 +1,11 @@
 # 变更记录
 
+## 7.2 — 2026-12
+
+- **新增人才类项目类型档案**：新增 `08_Grants_and_Proposals/talent-program-application`（106 → 107 技能），覆盖海外优青/优青/杰青/长江学者的评分构成、字段口径、代表作五维选择、过去/未来两段结构（成果四拍 + 六层框图）、时间线与 AI 边界。
+- **跨类型申报书通用工序与答辩补全**：`nsfc-write` 补充五道通用工序（评分表反推、三层读者、主张溯源、摘要最小完备结构、会评答辩四者一致门禁）；`write-grant-proposal` 补充评分表与主张溯源自检；`claim-source-verification` 新增 Grant-Dossier Mode（强主张坐标核验）；`talk-decks` 新增 §13 评审答辩（8~10 分钟结构、三层听众、视频答辩清单）。
+- **单一归属去重与预算压缩**：消除 `nsfc-write` 与 `talk-decks` §13 / `claim-source-verification` 间的规则重复与页数公式冲突；修复 `talent-program-application` 中的幽灵引用（`通用工序 7.8` → `通用工序 2`、内联定义成果四拍与六层框图）及 `nsfc-write` 错字；将超长 `description`（`statistical-methodology-study`、`talent-program-application`、`nsfc-write`、`talk-decks`）全部压缩至 ≤247 字符（总目录提示词 32,364 字符），并补全 WorkBuddy / Kimi Code 软链。
+
 ## 7.1 — 2026-12
 
 - **原子化合并与去重（113 → 106 技能）**：

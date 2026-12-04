@@ -1,6 +1,6 @@
 # Universal Agent Skills Index (全量通用技能索引表)
 
-> **本电脑统一技能库全景索引** | 涵盖 **106** 个高精度专业 Agent 技能，划分为 **10 个核心领域**。
+> **本电脑统一技能库全景索引** | 涵盖 **107** 个高精度专业 Agent 技能，划分为 **10 个核心领域**。
 > 所有技能均已完成去重、结构拆解、跨领域重组，并原生支持 **DeepSeek**, **Kimi**, **通义千问 Qwen**, **Qoder**, **豆包**, **Claude Code**, **OpenAI Codex**, **Gemini / Antigravity**, **Cursor** 等所有终端与编辑器 Agent。
 
 ## 目录速查
@@ -12,7 +12,7 @@
 - [05_Statistics_and_Math_Theory (8)](#05-statistics-and-math-theory)
 - [06_Econometrics_and_Causal_Inference (11)](#06-econometrics-and-causal-inference)
 - [07_Statistical_Computing_and_ML (9)](#07-statistical-computing-and-ml)
-- [08_Grants_and_Proposals (8)](#08-grants-and-proposals)
+- [08_Grants_and_Proposals (9)](#08-grants-and-proposals)
 - [09_Figures_Slides_and_Documents (13)](#09-figures-slides-and-documents)
 - [10_Code_and_Workflow_Discipline (14)](#10-code-and-workflow-discipline)
 
@@ -124,7 +124,7 @@
 | **`timesfm-forecasting`** | Google TimesFM 零样本时间序列预测大模型：无需训练微调，直接对销售、传感器、能耗等单变量时序进行高精度外推。 适用场景与触发词：timesfm, 零样本时序预测, 时序大模型, 趋势外推, 销量传感器预测。... |
 | **`torch-geometric`** | PyTorch Geometric (PyG) 工业级图神经网络库：构建节点分类、边预测、图分类及大规模分子拓扑网络深度模型。 适用场景与触发词：torch-geometric, pyg, 图神经网络, gnn模型开发, 图卷积网络, 拓扑图深度学习。... |
 
-### <a id="08-grants-and-proposals"></a>08_Grants_and_Proposals (共 8 项)
+### <a id="08-grants-and-proposals"></a>08_Grants_and_Proposals (共 9 项)
 
 | 技能名称 | 功能与触发范围描述 |
 |---|---|
@@ -134,7 +134,8 @@
 | **`fund-technical-route-writer`** | 研究方法、技术路线、创新特色、可行性分析 技术路线 研究方案 研究方法 创新特色 可行性分析 基金技术路线 方案设计... |
 | **`nature-proposal-writer`** | 开题报告 开题报告 课题开题 研究计划书 课题立项报告 基金立项依据 研究计划、开题报告、科研项目申请书... |
 | **`nsfc-figure`** | 路线图 技术路线图 概念图 假说机制图 基金配图 标书画图 申报书图表... |
-| **`nsfc-write`** | 国家自然科学基金 青年基金、面上项目、重点项目、区域联合基金等 国家自然科学基金 国自然 青年基金 面上项目 基金申请书 撰写基金 基金申报 基金评审 标书撰写... |
+| **`nsfc-write`** | 国家自然科学基金（青年/面上/重点/区域联合）与跨类型申报书通用工序：评分表反推、三层读者、主张溯源、摘要结构、会评答辩。... |
+| **`talent-program-application`** | 人才项目类型档案（海外优青、优青、杰青、长江学者）：评分构成、字段口径、代表作选择、附件清单与答辩要点。... |
 | **`write-grant-proposal`** | 产学研联合基金 揭榜挂帅 基金申报 科技重大专项 产学研合作申报 揭榜挂帅 省市基金 重点研发计划 申请书撰写... |
 
 ### <a id="09-figures-slides-and-documents"></a>09_Figures_Slides_and_Documents (共 13 项)

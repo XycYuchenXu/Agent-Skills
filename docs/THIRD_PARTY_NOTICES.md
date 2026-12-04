@@ -48,7 +48,7 @@ Copyright (c) 2026 Yuyu Luo (methodology) and contributors。**不可商用**；
 Clayton Young / Superior Byte Works, LLC（@borealBytes）：`diagrams-as-code` `timesfm-forecasting`。
 仅署名、无公开仓库，不臆造链接。
 
-## 3. 本仓库原创 / 整理（73 个）
+## 3. 本仓库原创 / 整理（74 个）
 
 **01_Text_Editing_Primitives**（4）：`academic-writing-standards` `register-conversion` `text-edit-contract` `write-scientific-manuscript`
 
@@ -64,7 +64,7 @@ Clayton Young / Superior Byte Works, LLC（@borealBytes）：`diagrams-as-code` 
 
 **07_Statistical_Computing_and_ML**（3）：`optimize-for-gpu` `parallel-computing` `torch-geometric`
 
-**08_Grants_and_Proposals**（8）：`fund-background-writer` `fund-literature-review-writer` `fund-research-content-writer` `fund-technical-route-writer` `nature-proposal-writer` `nsfc-figure` `nsfc-write` `write-grant-proposal`
+**08_Grants_and_Proposals**（9）：`fund-background-writer` `fund-literature-review-writer` `fund-research-content-writer` `fund-technical-route-writer` `nature-proposal-writer` `nsfc-figure` `nsfc-write` `talent-program-application` `write-grant-proposal`
 
 **09_Figures_Slides_and_Documents**（8）：`ai-visual-assets` `excel-workbooks` `figure-pipeline` `figure-planning` `latex-posters` `pdf-documents` `powerpoint-decks` `word-documents`
 
