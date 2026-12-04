@@ -8,6 +8,9 @@ def name(path):
     m=re.search(r'^name:\s*["\']?([^\n"\']+)', path.read_text(), re.M)
     return m[1].strip() if m else None
 def normalize():
+    # The generated pool does not exist on a fresh checkout.
+    if not POOL.exists():
+        return set()
     native={name(p) for p in (POOL/'.system').glob('*/SKILL.md')}
     for p in list(POOL.iterdir()):
         md=p/'SKILL.md'
