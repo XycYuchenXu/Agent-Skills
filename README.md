@@ -3,13 +3,13 @@
 
 # 🧠 Universal Agent Skills
 
-**108 个技能 · 10 个对象分类 · 一处维护，全机客户端共享的精简技能中枢**
+**109 个技能 · 10 个对象分类 + 1 项独立元技能 (`meta/`) · 一处维护，全机客户端共享的精简技能中枢**
 
-[![Skills](https://img.shields.io/badge/skills-108-4f8cff?style=flat-square)](#categories)
-[![Categories](https://img.shields.io/badge/categories-10-7c5cff?style=flat-square)](#categories)
-[![Verified](https://img.shields.io/badge/frontmatter-108%2F108%20passing-2ecc71?style=flat-square)](#verify)
+[![Skills](https://img.shields.io/badge/skills-109-4f8cff?style=flat-square)](#categories)
+[![Categories](https://img.shields.io/badge/categories-10%2Bmeta-7c5cff?style=flat-square)](#categories)
+[![Verified](https://img.shields.io/badge/frontmatter-109%2F109%20passing-2ecc71?style=flat-square)](#verify)
 [![Mounts](https://img.shields.io/badge/mount_points-30-ff9f43?style=flat-square)](#mounts)
-[![Metadata](https://img.shields.io/badge/metadata-~27%20KB-e67e22?style=flat-square)](#why)
+[![Metadata](https://img.shields.io/badge/metadata-~27.3%20KB-e67e22?style=flat-square)](#why)
 [![Python](https://img.shields.io/badge/python-3.9%E2%80%943.13-3776ab?style=flat-square&logo=python&logoColor=white)](#quickstart)
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-open--source%20prep-d97706?style=flat-square)](docs/OPEN-SOURCE-READINESS.md)
@@ -30,22 +30,22 @@
 > **整仓许可是 CC BY-NC-SA 4.0**（不可商用；改编须同许可；须署名）。
 > 部分第三方技能保留各自的 MIT / Apache-2.0 / CC BY 4.0 许可，单独使用这些组件时按其自身条款；明细见 [docs/license-matrix.md](docs/license-matrix.md)。
 
-## <a id="why"></a>🎯 为什么是 108 个
+## <a id="why"></a>🎯 为什么是 109 个
 
-108 个技能按对象分层，覆盖从文本编辑原语到交付件的完整科研链路：
+109 个技能由 **10 个按作用对象分层的领域分类（108 项）** 与 **1 项独立元技能 `meta/skill-library-architecture`** 构成，覆盖从文本编辑原语到交付件的完整科研链路：
 文本 → 稿件与 LaTeX → 审稿与回复 → 文献与研究设计 → 统计与数学理论 → 计量因果推断 →
-统计计算与机器学习 → 基金申报 → 交付件与视觉产物 → 代码与工作流纪律。
+统计计算与机器学习 → 基金申报 → 交付件与视觉产物 → 代码与工作流纪律，外加专用于治理技能库自身文档的独立元技能。
 
-技能目录只读 frontmatter，`name` + `description` 合计约 26.7 KB，全量加载不会被客户端截断。
+技能目录只读 frontmatter，`name` + `description` 合计约 27.3 KB，全量加载不会被客户端截断。
 
 <details>
 <summary><b>更细的预算口径</b>（点击展开）</summary>
 
 | 口径 | 实测 |
 |---|---|
-| `name` + `description` 文本 | ≈ 27.0 KB（客户端目录开销的主体） |
-| 完整 frontmatter（含 `license` / `tags` / `allowed-tools` / `description_zh`） | ≈ 70.6 KB |
-| 技能正文（108 个 `SKILL.md`） | ≈ 1.19 MB，全部按需加载、不进目录 |
+| `name` + `description` 文本 | ≈ 27.3 KB（客户端目录开销的主体） |
+| 完整 frontmatter（含 `license` / `tags` / `allowed-tools` / `description_zh`） | ≈ 71.3 KB |
+| 技能正文（109 个 `SKILL.md`） | ≈ 1.12 MB，全部按需加载、不进目录 |
 
 正文不占目录预算：客户端只读 frontmatter 建目录，正文在技能被调用时才读取。
 </details>
@@ -57,7 +57,7 @@ git clone https://github.com/XycYuchenXu/Agent-Skills.git "Agent Skills"
 cd "Agent Skills"
 
 python3 scripts/rebuild_all_skills_and_index.py   # 1) 生成软链池 + 索引
-python3 scripts/verify_skills.py                  # 2) 校验（应 107/107 通过）
+python3 scripts/verify_skills.py                  # 2) 校验（应 109/109 通过）
 python3 scripts/link_all_agents.py                # 3) 挂到本机各 Agent（幂等）
 ```
 
@@ -83,8 +83,9 @@ bash scripts/link_to_agents.sh     # 4) DSH / Qoder / Kimi / 豆包 / 编辑器 
 
 ```mermaid
 flowchart LR
-    subgraph SRC["唯一手写源"]
+    subgraph SRC["双层手写源"]
         C["categories/<br/>10 类 × 108 技能"]
+        M["meta/<br/>1 项独立元技能"]
         S["scripts/<br/>rebuild · verify · link · audit"]
     end
     subgraph GEN["生成物"]
@@ -92,13 +93,14 @@ flowchart LR
         I["docs/SKILLS_INDEX.md"]
     end
     C --> S
+    M --> S
     S -->|rebuild| A
     S -->|rebuild| I
     A -->|"dir × 28"| D1["Claude Code · Codex · DSH<br/>Qoder · Kimi · Cursor · ZCode …"]
     A -->|"entries × 2"| D2["WorkBuddy · Kimi Code<br/>（自带状态文件的客户端）"]
 ```
 
-`categories/` 是唯一手写内容；`all_skills/` 是生成物，客户端只需把自己的 skills 目录指向它。
+`categories/`（领域技能）与 `meta/`（独立元技能）是手写源；`all_skills/` 是生成物，客户端只需把自己的 skills 目录指向它。
 
 ## <a id="mounts"></a>🔌 挂载覆盖
 
@@ -194,6 +196,12 @@ python3 scripts/link_all_agents.py --purge-dangling # entries 模式顺带清理
 | 09 | [`Figures_Slides_and_Documents`](categories/09_Figures_Slides_and_Documents) | 交付件与视觉产物（Word / Excel / PPT / PDF、文档转换、海报、幻灯片、数据图、图表、生成式插图） | 13 |
 | 10 | [`Code_and_Workflow_Discipline`](categories/10_Code_and_Workflow_Discipline) | 代码审查、任务规划、运行前检查、增量验证、安全与收尾纪律 | 14 |
 
+**独立元技能（`meta/`，不计入以上 10 个领域分类）：**
+
+| 目录 | 技能 | 作用对象 | 技能数 |
+|:--:|:--|:--|--:|
+| `meta` | [`skill-library-architecture`](meta/skill-library-architecture) | 技能库自身文档（`SKILL.md`、`references/`、分类、索引、许可与跨端软链） | 1 |
+
 <details>
 <summary><b>为什么这样切（而不是按任务打包）</b></summary>
 
@@ -205,10 +213,12 @@ python3 scripts/link_all_agents.py --purge-dangling # entries 模式顺带清理
 
 ```text
 Agent Skills/
-├── categories/                # 唯一事实来源：10 个分类 × 107 个技能
+├── categories/                # 领域技能手写源：10 个分类 × 108 个技能
 │   ├── 01_Text_Editing_Primitives/
 │   ├── …
 │   └── 10_Code_and_Workflow_Discipline/
+├── meta/                      # 独立元技能（不计入领域分类）：1 个技能
+│   └── skill-library-architecture/
 ├── all_skills/                # 生成物：扁平软链池（.gitignore）
 ├── scripts/
 │   ├── rebuild_all_skills_and_index.py   # 池 + 索引
@@ -248,7 +258,7 @@ categories/07_Statistical_Computing_and_ML/statsmodels/
 
 ```bash
 python3 scripts/rebuild_all_skills_and_index.py   # 增删技能后重建软链与索引
-python3 scripts/verify_skills.py                  # 必须 107/107 通过
+python3 scripts/verify_skills.py                  # 必须 109/109 通过
 python3 scripts/audit_provenance.py               # 抽查来源分组
 python3 scripts/audit_licenses.py                 # 逐技能许可分类（--json / --markdown / --check）
 python3 scripts/check_docs.py                     # 锚点、相对链接、表格、计数
@@ -273,20 +283,21 @@ python3 scripts/prepublish_scan.py                # 个人信息 / 专有许可 
 ## <a id="provenance"></a>📚 来源与许可
 
 > 完整逐技能归属（作者、许可原文、历史上游）见 **[docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md)**。
-> 107 个技能中 **33 个**可核实到公开上游或署名作者，**74 个**为本仓库原创 / 整理。
+> 109 个技能中 **33 个**可核实到公开上游或署名作者，**76 个**为本仓库原创 / 整理。
 
 | # | 分类 | 上游来源（技能数） |
 |:--:|:--|:--|
 | 01 | `Text_Editing_Primitives` | [skill-deslop](https://github.com/stephenturner/skill-deslop) 8 · [anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) 1 · [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) 1 · 本地 4 |
 | 02 | `Manuscript_and_LaTeX` | [HKUSTDial](https://github.com/HKUSTDial/Supervisor-Skills) 1 · 本地 9 |
 | 03 | `Review_and_Rebuttal` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 1 · [HKUSTDial](https://github.com/HKUSTDial/Supervisor-Skills) 1 · 本地 4 |
-| 04 | `Literature_and_Research_Design` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 5 · [nature-skills](https://github.com/ftdq/nature-skills) 1 · [HKUSTDial](https://github.com/HKUSTDial/Supervisor-Skills) 1 · 本地 7 |
-| 05 | `Statistics_and_Math_Theory` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 2 · 本地 10 |
+| 04 | `Literature_and_Research_Design` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 5 · [nature-skills](https://github.com/ftdq/nature-skills) 1 · [HKUSTDial](https://github.com/HKUSTDial/Supervisor-Skills) 1 · 本地 5 |
+| 05 | `Statistics_and_Math_Theory` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 2 · 本地 7 |
 | 06 | `Econometrics_and_Causal_Inference` | 本地原创 11 |
 | 07 | `Statistical_Computing_and_ML` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 5 · 署名作者 1 · 本地 3 |
-| 08 | `Grants_and_Proposals` | 本地原创 9 |
+| 08 | `Grants_and_Proposals` | 本地原创 10 |
 | 09 | `Figures_Slides_and_Documents` | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) 3 · [nature-skills](https://github.com/ftdq/nature-skills) 1 · 署名作者 1 · 本地 8 |
 | 10 | `Code_and_Workflow_Discipline` | 本地原创 14 |
+| meta | `meta`（独立元技能） | 本地原创 1 |
 
 | 上游 | 许可 | 技能数 | 说明 |
 |:--|:--|--:|:--|
@@ -297,7 +308,7 @@ python3 scripts/prepublish_scan.py                # 个人信息 / 专有许可 
 | [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) | MIT | 1 | 去 AI 味证据层 |
 | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | **CC BY-NC-SA 4.0** | 3 | 引言架构、想法评估、投稿前自审（不可商用） |
 | [anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) | MIT | 1 | 去防御性写作 |
-| 本仓库原创 / 整理 | **CC BY-NC-SA 4.0** | 80 | 方法与流程类技能 |
+| 本仓库原创 / 整理 | **CC BY-NC-SA 4.0** | 76 | 方法与流程类技能（含 `meta/`） |
 
 随时核对当前分组：
 
@@ -327,7 +338,7 @@ python3 scripts/audit_provenance.py --local   # 只看无上游声明的技能
 | 项 | 状态 |
 |---|---|
 | 整仓许可 | **CC BY-NC-SA 4.0**（不可商用；改编须同许可；须署名） |
-| 原创技能 | 80 个，按 CC BY-NC-SA 4.0 |
+| 原创技能 | 76 个，按 CC BY-NC-SA 4.0 |
 | 第三方技能 | 33 个：MIT / Apache-2.0 / CC BY 4.0 / CC BY-NC-SA 4.0，逐个保留原许可 |
 | 专有许可 | **0** |
 | 个人信息 | **0**（他人路径已替换为公开 DOI） |
@@ -369,7 +380,7 @@ python3 scripts/check_docs.py                # 文档一致性
 
 **引用**：在论文、报告或产品中引用本仓库时，请连同实际用到的上游一并引用。
 
-> Universal Agent Skills (2026). *通用 Agent 技能库：107 个面向学术研究与统计计算的技能*.
+> Universal Agent Skills (2026). *通用 Agent 技能库：109 个面向学术研究与统计计算的技能*.
 > 仓库根目录即本目录（相对路径引用）。
 
 
@@ -378,7 +389,7 @@ python3 scripts/check_docs.py                # 文档一致性
 
 <div align="center">
 
-**107 skills · 10 categories · 30 mount points · verified 107/107**
+**109 skills (108 in 10 categories + 1 standalone meta) · 30 mount points · verified 109/109**
 
 本仓库的分类体系、去重与维护脚本由维护者编写；技能内容的知识产权归各上游作者所有。
 

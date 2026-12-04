@@ -4,14 +4,14 @@ title: "Universal Agent Skills: a curated skill library for academic research an
 type: software
 authors:
   - name: "Agent Skills contributors"
-version: "6.0.0"
+version: "7.4.0"
 license: CC-BY-NC-SA-4.0
 abstract: >-
-  112 agent skills organised into 10 object-based categories, covering academic writing and LaTeX,
+  109 agent skills (108 across 10 object-based categories plus 1 standalone meta-skill), covering academic writing and LaTeX,
   peer review and rebuttal, literature and research design, statistics and mathematical theory,
   econometrics and causal inference, statistical computing and ML, grant proposals,
-  figures and documents, and code/workflow discipline. Aggregates MIT/Apache-2.0/BSD/CC-BY-4.0
-  upstream skills plus original material; a few components carry non-commercial or proprietary
+  figures and documents, code/workflow discipline, and skill-library architecture. Aggregates MIT/Apache-2.0/BSD/CC-BY-4.0
+  upstream skills plus original material; a few components carry non-commercial
   terms, recorded in THIRD_PARTY_NOTICES.md and docs/license-matrix.md.
 keywords:
   - agent skills

@@ -4,7 +4,7 @@
 安全性约定
 ----------
 本脚本**只读取** SKILL.md，从不写入或修改任何技能文件；
-它唯一的写操作是重建 all_skills/ 下的软链（指向 categories/ 中的真实目录）
+它唯一的写操作是重建 all_skills/ 下的软链（指向 categories/ 与 meta/ 中的真实目录）
 以及覆盖生成 SKILLS_INDEX.md。因此运行它不会改变任何技能的功能。
 """
 import os, sys, shutil
@@ -19,6 +19,7 @@ except ImportError:
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATEGORIES_DIR = os.path.join(BASE_DIR, 'categories')
+META_DIR = os.path.join(BASE_DIR, 'meta')
 ALL_SKILLS_DIR = os.path.join(BASE_DIR, 'all_skills')
 
 
@@ -99,7 +100,7 @@ def read_skill_description(skill_md):
 # 整体 rmtree 会永久销毁这些非本脚本管理的目录，且在 Codex 正并发重写
 # 它们时抛 OSError 中断，留下一个被清空的技能池（曾真实发生）。
 #
-# 因此改为：只清理指向 categories/ 的失效软链，其余内容一律保留。
+# 因此改为：只清理指向 categories/ 或 meta/ 的失效软链，其余内容一律保留。
 print("Rebuilding all_skills symlink farm...")
 os.makedirs(ALL_SKILLS_DIR, exist_ok=True)
 
@@ -158,20 +159,46 @@ for cat in sorted(os.listdir(CATEGORIES_DIR)):
         cat_skills[cat].append((s, desc))
         total_skills += 1
 
-print(f"Total skills indexed: {total_skills} across {len(cat_skills)} categories "
-      f"(newly created symlinks: {created_links}).")
+meta_skills = []
+if os.path.isdir(META_DIR):
+    for s in sorted(os.listdir(META_DIR)):
+        if s.startswith('.') or not os.path.isfile(os.path.join(META_DIR, s, 'SKILL.md')):
+            continue
+        if s in NATIVE_NAMES:
+            continue
+        src = os.path.join('..', 'meta', s)
+        dst = os.path.join(ALL_SKILLS_DIR, s)
+        if not os.path.exists(dst) and not os.path.islink(dst):
+            os.symlink(src, dst)
+            created_links += 1
+        desc = read_skill_description(os.path.join(META_DIR, s, 'SKILL.md'))
+        meta_skills.append((s, desc))
+        total_skills += 1
+
+domain_count = total_skills - len(meta_skills)
+if meta_skills:
+    print(f"Total skills indexed: {total_skills} ({domain_count} across {len(cat_skills)} categories "
+          f"+ {len(meta_skills)} standalone meta; newly created symlinks: {created_links}).")
+else:
+    print(f"Total skills indexed: {total_skills} across {len(cat_skills)} categories "
+          f"(newly created symlinks: {created_links}).")
 
 # 2. Rebuild SKILLS_INDEX.md
 print("Generating SKILLS_INDEX.md...")
 index_path = os.path.join(BASE_DIR, 'docs', 'SKILLS_INDEX.md')
 with open(index_path, 'w', encoding='utf-8') as f:
     f.write(f"# Universal Agent Skills Index (全量通用技能索引表)\n\n")
-    f.write(f"> **本电脑统一技能库全景索引** | 涵盖 **{total_skills}** 个高精度专业 Agent 技能，划分为 **{len(cat_skills)} 个核心领域**。\n")
+    if meta_skills:
+        f.write(f"> **本电脑统一技能库全景索引** | 涵盖 **{total_skills}** 个高精度专业 Agent 技能（**{len(cat_skills)} 个核心领域** × {domain_count} 项 + **{len(meta_skills)} 项独立元技能** `meta/`）。\n")
+    else:
+        f.write(f"> **本电脑统一技能库全景索引** | 涵盖 **{total_skills}** 个高精度专业 Agent 技能，划分为 **{len(cat_skills)} 个核心领域**。\n")
     f.write(f"> 所有技能均已完成去重、结构拆解、跨领域重组，并原生支持 **DeepSeek**, **Kimi**, **通义千问 Qwen**, **Qoder**, **豆包**, **Claude Code**, **OpenAI Codex**, **Gemini / Antigravity**, **Cursor** 等所有终端与编辑器 Agent。\n\n")
     f.write("## 目录速查\n\n")
     
     for cat in sorted(cat_skills.keys()):
         f.write(f"- [{cat} ({len(cat_skills[cat])})](#{cat.lower().replace('_', '-')})\n")
+    if meta_skills:
+        f.write(f"- [meta — 独立元技能 ({len(meta_skills)})](#meta)\n")
     f.write("\n---\n\n")
     
     for cat in sorted(cat_skills.keys()):
@@ -180,6 +207,16 @@ with open(index_path, 'w', encoding='utf-8') as f:
         f.write("| 技能名称 | 功能与触发范围描述 |\n")
         f.write("|---|---|\n")
         for s, desc in skills:
+            clean_desc = desc.replace('|', '\\|')[:140]
+            f.write(f"| **`{s}`** | {clean_desc}... |\n")
+        f.write("\n")
+
+    if meta_skills:
+        f.write(f"### <a id=\"meta\"></a>meta — 独立元技能 (共 {len(meta_skills)} 项)\n\n")
+        f.write("> 独立于全部领域分类之外，专用于治理技能库自身文档（`SKILL.md`、`references/`、分类、索引与软链）。\n\n")
+        f.write("| 技能名称 | 功能与触发范围描述 |\n")
+        f.write("|---|---|\n")
+        for s, desc in meta_skills:
             clean_desc = desc.replace('|', '\\|')[:140]
             f.write(f"| **`{s}`** | {clean_desc}... |\n")
         f.write("\n")

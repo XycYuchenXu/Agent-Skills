@@ -23,6 +23,7 @@ import sys
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALL_SKILLS = os.path.join(BASE_DIR, "all_skills")
 CATEGORIES = os.path.join(BASE_DIR, "categories")
+META_DIR = os.path.join(BASE_DIR, "meta")
 
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -93,8 +94,9 @@ def heuristic_duplicate_keys(text):
 # ---------------------------------------------------------------- 主校验逻辑
 
 def collect_skill_dirs():
-    """从 categories/ 收集真实技能目录（以 SKILL.md 存在为准）。"""
+    """从 categories/ 与 meta/ 收集真实技能目录（以 SKILL.md 存在为准）。"""
     found = {}
+    collisions = []
     if os.path.isdir(CATEGORIES):
         for cat in sorted(os.listdir(CATEGORIES)):
             cat_dir = os.path.join(CATEGORIES, cat)
@@ -104,7 +106,17 @@ def collect_skill_dirs():
                 skill_dir = os.path.join(cat_dir, name)
                 if os.path.isfile(os.path.join(skill_dir, "SKILL.md")):
                     found[name] = skill_dir
-    return found
+    if os.path.isdir(META_DIR):
+        for name in sorted(os.listdir(META_DIR)):
+            if name.startswith("."):
+                continue
+            skill_dir = os.path.join(META_DIR, name)
+            if os.path.isfile(os.path.join(skill_dir, "SKILL.md")):
+                if name in found:
+                    collisions.append((name, found[name], skill_dir))
+                else:
+                    found[name] = skill_dir
+    return found, collisions
 
 
 def main():
@@ -112,14 +124,16 @@ def main():
     errors = []
     warnings = []
 
-    real_skills = collect_skill_dirs()
+    real_skills, collisions = collect_skill_dirs()
+    for name, first_dir, second_dir in collisions:
+        errors.append(f"{name}: 在 categories/ 和 meta/ 中重名 ({first_dir} vs {second_dir})")
 
     # ---- 1. all_skills/ 下每个条目：软链有效 + 能解析
     entries = []
     if os.path.isdir(ALL_SKILLS):
         entries = [s for s in sorted(os.listdir(ALL_SKILLS)) if not s.startswith(".")]
 
-    print(f"正在校验 {len(entries)} 个挂载技能 + {len(real_skills)} 个分类技能...")
+    print(f"正在校验 {len(entries)} 个挂载技能 + {len(real_skills)} 个源技能 (categories/ + meta/)...")
     print(f"YAML 解析器: {'PyYAML (严格模式)' if yaml else '内置启发式 (建议安装 PyYAML)'}")
 
     for s in entries:
@@ -191,10 +205,10 @@ def main():
                 errors.append(f'Duplicate skill name {skill_name}: {discovered[skill_name]} and {md}')
             discovered[skill_name] = md
 
-    # ---- 2. categories/ 中的技能是否都已挂载
+    # ---- 2. categories/ + meta/ 中的技能是否都已挂载
     for name in real_skills:
         if name not in entries and name not in discovered:
-            errors.append(f"{name}: 存在于 categories/ 但未挂载到 all_skills/")
+            errors.append(f"{name}: 存在于 categories/ 或 meta/ 但未挂载到 all_skills/")
 
     # ---- 3. 空目录或既无软链也无 SKILL.md 的残留
     for s in entries:

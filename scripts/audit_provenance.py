@@ -20,6 +20,7 @@ import collections
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATS = os.path.join(BASE, "categories")
+META = os.path.join(BASE, "meta")
 
 SUITES = {
     "gstack": ({"autoplan", "benchmark", "benchmark-models", "canary", "careful", "codex",
@@ -105,6 +106,19 @@ def main():
             if only_local and suite != "local":
                 continue
             groups[suite].append({"skill": sk, "category": cat, "url": url,
+                                  "license": lic, "author": author})
+    if os.path.isdir(META):
+        for sk in sorted(os.listdir(META)):
+            if sk.startswith("."):
+                continue
+            f = os.path.join(META, sk, "SKILL.md")
+            if not os.path.exists(f):
+                continue
+            fm = frontmatter(open(f, encoding="utf-8", errors="ignore").read())
+            suite, url, lic, author = classify(sk, fm)
+            if only_local and suite != "local":
+                continue
+            groups[suite].append({"skill": sk, "category": "meta", "url": url,
                                   "license": lic, "author": author})
     if as_json:
         print(json.dumps(groups, ensure_ascii=False, indent=1))

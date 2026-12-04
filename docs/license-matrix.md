@@ -5,7 +5,7 @@
 | 状态 | 数量 | 含义 |
 |:--|--:|:--|
 | `ok` | 30 | 可随仓库公开分发（保留署名） |
-| `restricted` | 78 | 含不可商用或 SA 条款：可公开但须显著标注 |
+| `restricted` | 79 | 含不可商用或 SA 条款：可公开但须显著标注 |
 | `needs-review` | 0 | 许可不明：公开前需人工确认 |
 | `blocked` | 0 | 无再分发授权：公开前必须移除或取得许可 |
 
@@ -89,6 +89,7 @@
 | `uv` | 10_Code_and_Workflow_Discipline | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `verification-scope` | 10_Code_and_Workflow_Discipline | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `verification-trust` | 10_Code_and_Workflow_Discipline | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
+| `skill-library-architecture` | meta | local | CC-BY-NC-SA-4.0 | `restricted` | 不可商用（含 SA 时改编须同许可） |
 | `claim-calibration` | 01_Text_Editing_Primitives | deslop | MIT | `ok` | MIT：保留版权与许可全文 |
 | `de-ai-tone` | 01_Text_Editing_Primitives | lieflat | MIT | `ok` | MIT：保留版权与许可全文 |
 | `heading-and-list-hygiene` | 01_Text_Editing_Primitives | deslop | MIT | `ok` | MIT：保留版权与许可全文 |

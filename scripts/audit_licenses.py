@@ -17,6 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(HERE)
 CATS = os.path.join(BASE, "categories")
+META = os.path.join(BASE, "meta")
 sys.path.insert(0, HERE)
 
 try:
@@ -118,6 +119,16 @@ def collect():
             with open(md, encoding="utf-8", errors="ignore") as f:
                 fm = frontmatter(f.read())
             rows.append(classify_skill(name, cat, fm))
+    if os.path.isdir(META):
+        for name in sorted(os.listdir(META)):
+            if name.startswith("."):
+                continue
+            md = os.path.join(META, name, "SKILL.md")
+            if not os.path.isfile(md):
+                continue
+            with open(md, encoding="utf-8", errors="ignore") as f:
+                fm = frontmatter(f.read())
+            rows.append(classify_skill(name, "meta", fm))
     return rows
 
 

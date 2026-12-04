@@ -2,7 +2,7 @@
  "generated_by": "scripts/audit_licenses.py",
  "schema_version": 1,
  "counts": {
-  "restricted": 78,
+  "restricted": 79,
   "ok": 30
  },
  "skills": [
@@ -1079,6 +1079,16 @@
   {
    "name": "verification-trust",
    "category": "10_Code_and_Workflow_Discipline",
+   "source": "local",
+   "declared_license": "CC-BY-NC-SA-4.0",
+   "spdx": "CC-BY-NC-SA-4.0",
+   "redistribution": "restricted",
+   "requirement": "不可商用（含 SA 时改编须同许可）",
+   "notes": "declared: CC-BY-NC-SA-4.0"
+  },
+  {
+   "name": "skill-library-architecture",
+   "category": "meta",
    "source": "local",
    "declared_license": "CC-BY-NC-SA-4.0",
    "spdx": "CC-BY-NC-SA-4.0",

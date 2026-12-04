@@ -1,5 +1,11 @@
 # 变更记录
 
+## 7.4 — 2026-12
+
+- **新增独立元技能 `meta/skill-library-architecture`（108 领域技能 + 1 独立元技能 = 109）**：将本仓库沉淀的技能库架构设计、按作用对象垂直正交切分、六种原子化重构算子（功能并集守恒）、客户端提示词注入预算、严格 YAML、跨端软链挂载与许可/CI 治理规范整理为独立于全部 10 个领域分类的元技能，专用于处理技能相关文档。
+- **扩展仓库脚本支持顶层 `meta/`**：`rebuild_all_skills_and_index.py`、`verify_skills.py`、`audit_licenses.py` 与 `audit_provenance.py` 均新增对 `meta/<skill>/SKILL.md` 的发现、重名拦截、许可归类与索引生成支持。
+- **同步仓库文档与清单**：更新 `README.md`、`docs/THIRD_PARTY_NOTICES.md`、`docs/SKILLS_INDEX.md`、`licenses.json`、`docs/license-matrix.md`、`.github/CONTRIBUTING.md` 与 `CITATION.cff`。
+
 ## 7.3 — 2026-12
 
 - **第 8 类三层正交架构重构（107 → 108 技能）**：将原置于 `nsfc-write` 内的跨类型通用工序抽离为独立 Layer-1 基础技能 `grant-proposal-craft`（通用工序 + 4 类档案路由），消除非 NSFC 技能对机构档案的反向依赖；Layer-2（`nsfc-write` / `talent-program-application` / `write-grant-proposal` / `nature-proposal-writer`）与 Layer-3（4 个 `fund-*` + `nsfc-figure`）实现严格互斥分层。
