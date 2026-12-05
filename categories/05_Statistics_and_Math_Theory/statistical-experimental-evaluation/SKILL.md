@@ -13,7 +13,7 @@ license: CC-BY-NC-SA-4.0
 
 ## Overview
 
-Use this skill after formulation, method proposal, and theory (see `statistical-methodology-study`). For single-factor ablation table design and compute-matched baselines, also see `ablation-studies-guide`. Experiments
+Use this skill after formulation, method proposal, and theory (see `statistical-methodology-study`). For ablations, vary one factor at a time (cumulative add-in or leave-one-out) and keep parameter/compute budgets matched across compared baselines. Experiments
 should test specific claims and theoretical predictions.
 
 ## Experiment Plan

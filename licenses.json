@@ -2,7 +2,7 @@
  "generated_by": "scripts/audit_licenses.py",
  "schema_version": 1,
  "counts": {
-  "restricted": 79,
+  "restricted": 78,
   "ok": 30
  },
  "skills": [
@@ -425,16 +425,6 @@
    "redistribution": "ok",
    "requirement": "MIT：保留版权与许可全文",
    "notes": "declared: MIT license"
-  },
-  {
-   "name": "ablation-studies-guide",
-   "category": "05_Statistics_and_Math_Theory",
-   "source": "local",
-   "declared_license": "CC-BY-NC-SA-4.0",
-   "spdx": "CC-BY-NC-SA-4.0",
-   "redistribution": "restricted",
-   "requirement": "不可商用（含 SA 时改编须同许可）",
-   "notes": "declared: CC-BY-NC-SA-4.0"
   },
   {
    "name": "formula-derivation",

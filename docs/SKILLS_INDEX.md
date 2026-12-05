@@ -1,6 +1,6 @@
 # Universal Agent Skills Index (全量通用技能索引表)
 
-> **本电脑统一技能库全景索引** | 涵盖 **109** 个高精度专业 Agent 技能（**10 个核心领域** × 108 项 + **1 项独立元技能** `meta/`）。
+> **本电脑统一技能库全景索引** | 涵盖 **108** 个高精度专业 Agent 技能（**10 个核心领域** × 107 项 + **1 项独立元技能** `meta/`）。
 > 所有技能均已完成去重、结构拆解、跨领域重组，并原生支持 **DeepSeek**, **Kimi**, **通义千问 Qwen**, **Qoder**, **豆包**, **Claude Code**, **OpenAI Codex**, **Gemini / Antigravity**, **Cursor** 等所有终端与编辑器 Agent。
 
 ## 目录速查
@@ -9,7 +9,7 @@
 - [02_Manuscript_and_LaTeX (10)](#02-manuscript-and-latex)
 - [03_Review_and_Rebuttal (6)](#03-review-and-rebuttal)
 - [04_Literature_and_Research_Design (12)](#04-literature-and-research-design)
-- [05_Statistics_and_Math_Theory (9)](#05-statistics-and-math-theory)
+- [05_Statistics_and_Math_Theory (8)](#05-statistics-and-math-theory)
 - [06_Econometrics_and_Causal_Inference (11)](#06-econometrics-and-causal-inference)
 - [07_Statistical_Computing_and_ML (9)](#07-statistical-computing-and-ml)
 - [08_Grants_and_Proposals (10)](#08-grants-and-proposals)
@@ -81,11 +81,10 @@
 | **`pyzotero`** | 文献库 导入 条目 文献同步... |
 | **`scientific-critical-thinking`** | 批判性思维 科学质疑 论证严谨性 实验设计把关 识别偏倚... |
 
-### <a id="05-statistics-and-math-theory"></a>05_Statistics_and_Math_Theory (共 9 项)
+### <a id="05-statistics-and-math-theory"></a>05_Statistics_and_Math_Theory (共 8 项)
 
 | 技能名称 | 功能与触发范围描述 |
 |---|---|
-| **`ablation-studies-guide`** | 消融实验 消融分析 实验对比设计 变体分析 控制变量实验 超参数敏感性... |
 | **`formula-derivation`** | 推导公式 公式推导 理论推导 梯度推导 求解目标函数 推导公式... |
 | **`identification-proofs`** | 识别证明 因果识别证明 点识别与边界推导... |
 | **`proof-architect`** | 证明结构规划 引理分解 定理证明架构... |
@@ -133,11 +132,11 @@
 | **`fund-literature-review-writer`** | 国内外研究现状及发展动态分析、文献评述、部分 国内外研究现状 文献综述 文献评述 发展动态分析 基金现状综述 前沿发展动态... |
 | **`fund-research-content-writer`** | 研究目标、研究内容、关键科学问题 研究目标 研究内容 关键科学问题 拟解决的关键问题 基金研究内容 科学问题提炼... |
 | **`fund-technical-route-writer`** | 研究方法、技术路线、创新特色、可行性分析 技术路线 研究方案 研究方法 创新特色 可行性分析 基金技术路线 方案设计... |
-| **`grant-proposal-craft`** | 基金与人才类项目申报书通用工序与类型路由：评分表反推、三层读者、主张溯源门禁、摘要最小完备结构、会评答辩门禁。... |
+| **`grant-proposal-craft`** | 基金与人才类项目申报书通用工序与类型路由：申报前判断与赛道布局、评分表反推、三层读者与阅读成本、主张溯源与不自评、摘要结构、成果叙事、未来工作与会评答辩门禁。... |
 | **`nature-proposal-writer`** | 开题报告 开题报告 课题开题 研究计划书 课题立项报告 基金立项依据 研究计划、开题报告、科研项目申请书... |
 | **`nsfc-figure`** | 路线图 技术路线图 概念图 假说机制图 基金配图 标书画图 申报书图表... |
 | **`nsfc-write`** | 国家自然科学基金项目类档案（青年/面上/重点/区域联合）：官方提纲结构约束、合规与限项核查、写作范式及专项章节路由。... |
-| **`talent-program-application`** | 人才项目类型档案（海外优青、优青、杰青、长江学者）：评分构成、字段口径、代表作选择、附件清单与答辩要点。... |
+| **`talent-program-application`** | 人才项目类型档案（海外优青、优青/青B、杰青/青A、长江学者、万人/青拔）：评分构成、字段口径、代表作选择、附件清单与答辩要点。... |
 | **`write-grant-proposal`** | 产学研联合基金 揭榜挂帅 基金申报 科技重大专项 产学研合作申报 揭榜挂帅 省市基金 重点研发计划 申请书撰写... |
 
 ### <a id="09-figures-slides-and-documents"></a>09_Figures_Slides_and_Documents (共 13 项)

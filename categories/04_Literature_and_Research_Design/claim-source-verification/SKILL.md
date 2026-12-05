@@ -232,6 +232,10 @@ Strong-claim markers: 首次 / 率先 / 最高 / 最优 / 最大 / 唯一 / 被�
 | Third-party evaluation | the original sentence + who said it + where |
 | Applied by X | adoption letter or contract |
 
+**Evaluation citations.** A third-party evaluation is itself a claim: require the original sentence,
+who said it, where, and that any translation matches the original. Never self-assign "first/leading"
+when a third party could say it instead.
+
 **Rule:** no locator → *strengthen, weaken, or delete*. Never replace a strong claim
 with a vague one to keep the sentence. "Found a DOI" is the floor, "can point to the
 page" is the bar.
