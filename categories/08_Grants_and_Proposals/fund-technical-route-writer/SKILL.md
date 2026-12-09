@@ -1,7 +1,7 @@
 ---
 name: fund-technical-route-writer
 description: 'MANDATORY / ALWAYS use when designing or refining NSFC Methodology, Technical Route, Feasibility, and Innovations (研究方案、技术路线、创新特色、可行性分析). Triggers: 技术路线, 研究方案, 创新特色, 可行性分析.'
-description_zh: 研究方法、技术路线、创新特色、可行性分析                      技术路线 研究方案 研究方法 创新特色 可行性分析     基金技术路线 方案设计
+description_zh: 基金研究方法、技术路线、创新特色与可行性分析设计。
 license: CC-BY-NC-SA-4.0
 ---
 # NSFC「研究方法—技术路线—创新和特色」写作技能
@@ -57,7 +57,7 @@ license: CC-BY-NC-SA-4.0
 ### Step 2：分析研究逻辑
 
 分析研究目标→研究内容→关键科学问题的逻辑链，识别：
-- 研究内容之间的逻辑关系（递进/并列/支撑）
+- 研究内容之间的逻辑关系（递进/并列/正向支撑与反向完善/理论指导↔实践反馈）
 - 项目类型（数据驱动/优化决策/方法研究/实证研究/机制研究）
 - 需要哪些类型的方法
 

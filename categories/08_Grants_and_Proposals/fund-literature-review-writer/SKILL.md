@@ -1,7 +1,7 @@
 ---
 name: fund-literature-review-writer
 description: 'MANDATORY / ALWAYS use when writing or updating NSFC Domestic & International Research Status, Literature Review (1.2), and OpenAlex grant citation discovery. Triggers: 国内外研究现状, 基金文献, 国自然文献检索, 标书参考文献.'
-description_zh: 国内外研究现状及发展动态分析、文献评述、部分                     国内外研究现状 文献综述 文献评述 发展动态分析    基金现状综述 前沿发展动态
+description_zh: 国内外研究现状、文献综述、文献评述与发展动态分析撰写。
 license: CC-BY-NC-SA-4.0
 ---
 # NSFC 文献综述与文献评述写作技能
@@ -139,7 +139,8 @@ python search/scripts/format_bibtex.py --input runs/final.json --output runs/nsf
 - 按 `output_skeletons.md` 生成文献评述
 - 评述方式（嵌入式/独立式，根据项目类型选择）
 - 批判性判断（方法性/数据适用性/模型解释能力/研究边界）
-- 引出本项目研究方向
+- 若存在近 3~5 年已立项同类项目，**忌仅罗列项目清单**，须重点点明本课题相较已立项课题的新进展与新突破
+- 评述收尾不能停留在泛泛批判，须具实落回本课题的**研究视角（是什么）、论证逻辑（为什么这么做）与切入路径（怎么破）**
 
 ### Step 9: 校验与用户研究构想一致性
 - 按 `validation_menu.md` 逐项验证

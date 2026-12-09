@@ -1,7 +1,7 @@
 ---
 name: write-grant-proposal
 description: 'MANDATORY / ALWAYS use when writing or reviewing major non-NSFC science grants, provincial/key R&D programs (重点研发计划), or industry-university challenge grants (揭榜挂帅). Triggers: 重点研发计划, 省市基金, 揭榜挂帅, grant proposal.'
-description_zh: 产学研联合基金    揭榜挂帅                     基金申报 科技重大专项 产学研合作申报 揭榜挂帅 省市基金 重点研发计划 申请书撰写
+description_zh: 非 NSFC 重大专项、省市基金、重点研发与揭榜挂帅申报书撰写总控。
 license: CC-BY-NC-SA-4.0
 ---
 # 写本子技能
@@ -603,4 +603,4 @@ license: CC-BY-NC-SA-4.0
 - [ ] 是否没有在研究内容和技术路线收束句中提前承诺量化指标？
 - [ ] 是否格式统一，包括标题层级、编号样式、表格列名、标点和单位写法？
 - [ ] 是否读起来像同一个项目的一份完整申请书，而不是多个段落拼接？
-- [ ] 脱敏：是否没有具体项目名称、专有场景、机构信息、机器路径、标准号、私有文本或溯源表述？
+- [ ] 脱敏：是否没有具体项目名称、专有场景、机构信息、机器路径、标准号、私有文本或溯源表述（适用匿名评审时，须排查「本校」「我院」「导师」「某省」等隐性归属词）？

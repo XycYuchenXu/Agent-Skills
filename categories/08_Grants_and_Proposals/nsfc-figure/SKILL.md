@@ -1,7 +1,7 @@
 ---
 name: nsfc-figure
 description: 'MANDATORY / ALWAYS use when designing or generating diagram code (Mermaid, Graphviz, Python/Matplotlib) for NSFC technical route flowcharts and concept diagrams. Triggers: 技术路线图, 概念图, 标书画图, NSFC figure.'
-description_zh: 路线图 技术路线图 概念图 假说机制图 基金配图     标书画图 申报书图表
+description_zh: NSFC 概念图、技术路线图、研究内容关系图与甘特图设计及代码生成。
 version: 0.1.0
 license: CC-BY-NC-SA-4.0
 ---
@@ -62,6 +62,28 @@ graph TD
     B --> C["模型预测"]
     C --> D["实验验证"]
     D -->|迭代优化| A
+```
+
+**双向支撑—完善型**（显性标出正向支撑、反向完善与理论↔实践闭环）：
+```mermaid
+graph TD
+    C1["模块一：核心机理<br/>（关键词 1 / 2）"] -->|"正向支撑"| C2["模块二：机制拓展<br/>（关键词 3 / 4）"]
+    C2 -.->|"反向完善"| C1
+    T["理论指导"] <-->|"闭环反馈"| P["实践 / 实验验证"]
+```
+
+**三栏式研究框架图**（左栏逻辑层次｜中栏内容拆解与递进｜右栏理论基础与研究方法）：
+```mermaid
+flowchart LR
+    subgraph L1["1. 逻辑层次"]
+        S1["阶段一：基础识别"] --> S2["阶段二：机制解析"] --> S3["阶段三：集成验证"]
+    end
+    subgraph L2["2. 内容拆解与递进"]
+        N1["内容一：子问题 A → B"] --> N2["内容二：子问题 C → D"] --> N3["内容三：多维耦合验证"]
+    end
+    subgraph L3["3. 理论基础与方法"]
+        M1["理论 A / 方法 1"] --- M2["理论 B / 方法 2"] --- M3["综合实验 / 实证检验"]
+    end
 ```
 
 ### 3. 技术路线图
