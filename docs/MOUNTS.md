@@ -53,7 +53,12 @@
 - **Gemini.app**：无默认技能目录，只认用户在设置里选的文件夹与内置插件。
 - **客户端内部目录**：`~/.codex/vendor_imports/skills`、`~/.vscode/extensions/**/skills` 等，属客户端自管。
 
-## 5. 维护
+## 5. 全局规则文件（共享协议层）
+
+技能之外还有一层可共享物：全局规则文件。挂载点、证据与注意事项见
+**[docs/GLOBAL-RULES.md](GLOBAL-RULES.md)**（脚本：`scripts/link_global_rules.py`，源：`~/.agents/AGENTS.md`）。
+
+## 6. 维护
 
 客户端升级可能改变扫描根。复核方法：在其 bundle/二进制里搜 `SKILL.md`/`skills` 的**路径拼接**，
 只接受「代码里真的 join 出这个目录」的证据；确认后改 `scripts/link_all_agents.py` 并更新本文件。
