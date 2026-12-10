@@ -38,8 +38,11 @@ DIR_TARGETS = [
     ('DSH Desktop', '~/Library/Application Support/dsh-desktop/harness/skills', 'core'),
     ('DSH TokenWorks Desktop', '~/Library/Application Support/tokenworks-electron/dsh/skills', 'core'),
     ('DSH CLI Default', '~/.dsh/skills', 'core'),
-    ('DeepSeek Harness Root', '~/Documents/deepseek-harness/skills', 'core'),
-    ('DeepSeek Harness Workspace', '~/Documents/deepseek-harness/default-workspace/skills', 'core'),
+    #   DSH 的扫描根只有 ~/.dsh/skills、~/.agents/skills、<projectRoot>/.dsh/skills、
+    #   <projectRoot>/.agents/skills 与内置目录（见 dsh-skill-filesystem/lib/index.js 的
+    #   roots()）。~/Documents/deepseek-harness{,/default-workspace}/skills 从来不在其中，
+    #   2026-12-10 核实后删除，不要重新加回；DSH 的数据目录已迁至
+    #   ~/Documents/Agent Default Workspaces/deepseek-harness。
 
     # 3. Qoder & QoderWork
     ('Qoder Home', '~/.qoder/skills', 'core'),
