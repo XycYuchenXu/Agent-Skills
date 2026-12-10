@@ -116,7 +116,7 @@ Quick greps to run over `code/` before the smoke test; each hit is a defect:
 
 ## 8. Directory layout
 
-Match the skeleton in `examples/replication-package-skeleton/`:
+Match the skeleton layout in `examples/replication-package-skeleton/`（目录未随本库分发；按下方清单自建）：
 
 | Path | Contents | Required? |
 |---|---|---|

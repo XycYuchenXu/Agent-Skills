@@ -146,7 +146,7 @@ If any `stopifnot` fires, **stop** and fix it in `dplyr` first. R estimators sil
 
 ### Step 1 — Data import & cleaning
 
-Deeper patterns: [references/01-data-cleaning.md](references/01-data-cleaning.md) — every format (`haven`/`readxl`/`data.table::fread`/`arrow::read_parquet`/`DBI`), `janitor::clean_names`, `naniar` missingness viz, MCAR/MAR/MNAR triage with `mice`, validation with `validate`/`assertr`, panel structure checks.
+Deeper patterns: [01-data-cleaning.md](01-data-cleaning.md) — every format (`haven`/`readxl`/`data.table::fread`/`arrow::read_parquet`/`DBI`), `janitor::clean_names`, `naniar` missingness viz, MCAR/MAR/MNAR triage with `mice`, validation with `validate`/`assertr`, panel structure checks.
 
 ```r
 library(tidyverse)
@@ -212,7 +212,7 @@ df %>% count(worker_id) %>% summary() # per-unit
 
 ### Step 2 — Variable construction & transformation
 
-Deeper patterns: [references/02-data-transformation.md](references/02-data-transformation.md) — log/IHS/Box–Cox via `MASS::boxcox`, group winsorization with `dplyr`, `scale()` and `bestNormalize`, factor handling, lag/lead with `dplyr::lag`, panel timing.
+Deeper patterns: [02-data-transformation.md](02-data-transformation.md) — log/IHS/Box–Cox via `MASS::boxcox`, group winsorization with `dplyr`, `scale()` and `bestNormalize`, factor handling, lag/lead with `dplyr::lag`, panel timing.
 
 ```r
 library(DescTools)        # Winsorize()
@@ -345,7 +345,7 @@ Commit `artifacts/strategy.md` in the repo **before** running Step 5 / Step 6. T
 
 ### Step 3 — Descriptive statistics & Table 1
 
-Deeper patterns: [references/03-descriptive-stats.md](references/03-descriptive-stats.md) — `gtsummary::tbl_summary` (the modern Table 1 standard), `modelsummary::datasummary_balance` with SMDs, `tableone::CreateTableOne`, correlation matrices with significance via `corrplot` / `psych::corr.test`, distribution plots via `ggplot2`.
+Deeper patterns: [03-descriptive-stats.md](03-descriptive-stats.md) — `gtsummary::tbl_summary` (the modern Table 1 standard), `modelsummary::datasummary_balance` with SMDs, `tableone::CreateTableOne`, correlation matrices with significance via `corrplot` / `psych::corr.test`, distribution plots via `ggplot2`.
 
 ```r
 library(gtsummary)
@@ -558,7 +558,7 @@ ggsave("figures/fig2e_sdid.pdf", width = 7, height = 4)
 
 ### Step 4 — Diagnostic statistical tests
 
-Deeper patterns: [references/04-statistical-tests.md](references/04-statistical-tests.md) — every classical test. `lmtest`/`sandwich`/`car`/`tseries`/`urca`/`plm`.
+Deeper patterns: [04-statistical-tests.md](04-statistical-tests.md) — every classical test. `lmtest`/`sandwich`/`car`/`tseries`/`urca`/`plm`.
 
 ```r
 library(lmtest)
@@ -624,7 +624,7 @@ resettest(ols, power = 2:3, type = "fitted")
 
 ### Step 5 — Baseline empirical modeling (Section 4: Main Results)
 
-Deeper patterns: [references/05-modeling.md](references/05-modeling.md) — every estimator. `fixest` is the workhorse.
+Deeper patterns: [05-modeling.md](05-modeling.md) — every estimator. `fixest` is the workhorse.
 
 This is the densest section of an applied paper. A modern AER §4 typically contains **2–3 multi-regression tables and one coefficient plot**:
 
@@ -928,7 +928,7 @@ pois <- fepois(citations ~ training + age | firm_id + year,
 
 ### Step 6 — Robustness battery
 
-Deeper patterns: [references/06-robustness.md](references/06-robustness.md) — `modelsummary` for M1–M6; `clubSandwich`/`fwildclusterboot`; `bacondecomp`/`HonestDiD`/`robomit`; `ri2` randomization inference.
+Deeper patterns: [06-robustness.md](06-robustness.md) — `modelsummary` for M1–M6; `clubSandwich`/`fwildclusterboot`; `bacondecomp`/`HonestDiD`/`robomit`; `ri2` randomization inference.
 
 ```r
 library(modelsummary)
@@ -1119,7 +1119,7 @@ evalue(RR(1.45), lo = 1.10, hi = 1.91)
 
 ### Step 7 — Further analysis
 
-Deeper patterns: [references/07-further-analysis.md](references/07-further-analysis.md) — `marginaleffects` is the post-estimation workhorse; `mediation::mediate` for Imai mediation; `lavaan` for SEM; `grf::causal_forest` for CATE.
+Deeper patterns: [07-further-analysis.md](07-further-analysis.md) — `marginaleffects` is the post-estimation workhorse; `mediation::mediate` for Imai mediation; `lavaan` for SEM; `grf::causal_forest` for CATE.
 
 ```r
 library(marginaleffects)
@@ -1194,7 +1194,7 @@ plot_predictions(dr, condition = "training_hours")
 
 > **This step is mandatory** — every analysis run produces all 5 required tables (T1–T5) and all 4 required figures (F1–F4) defined in the *Default Output Spec* at the top of this skill. Do not skip Step 8 because "the regression already ran". A coefficient without a table and a figure is not how applied economics communicates a result.
 
-Deeper patterns: [references/08-tables-plots.md](references/08-tables-plots.md) — `modelsummary` is the modern default (LaTeX/Word/HTML/Excel from one call); `kableExtra` for further LaTeX styling; `gt` for HTML/Word; `ggplot2` + `iplot` + `ggpubr` + `cowplot` + `binsreg` for figures.
+Deeper patterns: [08-tables-plots.md](08-tables-plots.md) — `modelsummary` is the modern default (LaTeX/Word/HTML/Excel from one call); `kableExtra` for further LaTeX styling; `gt` for HTML/Word; `ggplot2` + `iplot` + `ggpubr` + `cowplot` + `binsreg` for figures.
 
 ```r
 library(modelsummary)

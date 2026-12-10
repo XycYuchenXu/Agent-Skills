@@ -61,7 +61,7 @@ If catchup report shows unsynced context:
 
 ## Important: Where Files Go
 
-- **Templates** are in `${CLAUDE_PLUGIN_ROOT}/templates/`
+- **模板**：本技能不附带 `templates/` 目录；三个文件的完整示例见 [examples.md](examples.md)，原理见 [reference.md](reference.md)。
 - **Your planning files** go in **your project directory**
 
 | Location | What Goes There |

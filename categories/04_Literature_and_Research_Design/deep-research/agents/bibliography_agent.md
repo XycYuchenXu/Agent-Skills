@@ -96,7 +96,7 @@ Studies included in review: ___
 
 ## Reading `literature_corpus[]` from Material Passport (v3.6.5+)
 
-**Backpointer**: see [`academic-pipeline/references/literature_corpus_consumers.md`](../../academic-pipeline/references/literature_corpus_consumers.md) for the full consumer protocol, BAD/GOOD examples, and shared template.
+**Backpointer**: see `academic-pipeline/references/literature_corpus_consumers.md`（上游 academic-pipeline 产品文档，未随本库分发） for the full consumer protocol, BAD/GOOD examples, and shared template.
 
 When the input Material Passport carries a non-empty `literature_corpus[]`, this agent enters the **corpus-first, search-fills-gap** flow. The flow has five steps and four Iron Rules; the PRE-SCREENED block makes corpus utilisation reproducible.
 

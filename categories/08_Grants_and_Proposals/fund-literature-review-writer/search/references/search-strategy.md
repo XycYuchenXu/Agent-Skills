@@ -33,7 +33,7 @@
 
 ### 2.1 OpenAlex
 
-**脚本路径**：`scripts/citation_finder.py`（`search_openalex` 函数）
+**脚本路径**：`../scripts/citation_finder.py`（`search_openalex` 函数）
 
 **搜索方式**：通过 OpenAlex Works API 搜索，参数和返回字段详见 [api-reference.md](api-reference.md)
 
@@ -54,7 +54,7 @@
 
 ### 2.2 Crossref
 
-**脚本路径**：`scripts/citation_finder.py`（`search_crossref` 函数）
+**脚本路径**：`../scripts/citation_finder.py`（`search_crossref` 函数）
 
 **搜索方式**：通过 Crossref Works API 搜索，参数和返回字段详见 [api-reference.md](api-reference.md)
 
@@ -143,7 +143,7 @@
 
 ### 2.5 Exa Search
 
-**脚本路径**：`scripts/exa_search.py`
+**脚本路径**：`../scripts/exa_search.py`
 
 **搜索方式**：通过 `exa-py` SDK（`pip install exa-py`），直接输出 citation-finder 统一数据结构
 
@@ -152,9 +152,9 @@
 **CLI 命令**：
 
 ```bash
-python scripts/exa_search.py search "{核心术语}" --max 10 --category "research paper"
-python scripts/exa_search.py search "{核心术语}" --include-domains "arxiv.org,doi.org,openalex.org"
-python scripts/exa_search.py search "{核心术语}" --content text --max-chars 8000 --start-date 2020-01-01
+python ../scripts/exa_search.py search "{核心术语}" --max 10 --category "research paper"
+python ../scripts/exa_search.py search "{核心术语}" --include-domains "arxiv.org,doi.org,openalex.org"
+python ../scripts/exa_search.py search "{核心术语}" --content text --max-chars 8000 --start-date 2020-01-01
 ```
 
 **关键参数**：
@@ -177,7 +177,7 @@ python scripts/exa_search.py search "{核心术语}" --content text --max-chars 
 1. 必搜，始终执行
 
 2. 搜索：
-   python scripts/exa_search.py search "{核心术语}" --category "research paper" --max 10
+   python ../scripts/exa_search.py search "{核心术语}" --category "research paper" --max 10
 
 3. 结果处理：
    - 脚本直接输出统一数据结构 JSON 数组，source_layer: "web"
@@ -188,7 +188,7 @@ python scripts/exa_search.py search "{核心术语}" --content text --max-chars 
 
 ### 2.6 Google Scholar
 
-**脚本路径**：`scripts/search_google_scholar.py`
+**脚本路径**：`../scripts/search_google_scholar.py`
 
 **搜索方式**：通过 [`scholarly`](https://github.com/scholarly-python-package/scholarly) 库（`pip install scholarly`）— HTTP 请求模拟浏览器访问 Google Scholar
 
@@ -199,10 +199,10 @@ python scripts/exa_search.py search "{核心术语}" --content text --max-chars 
 **CLI 命令**：
 
 ```bash
-python scripts/search_google_scholar.py "{核心术语}" --limit 20 \
+python ../scripts/search_google_scholar.py "{核心术语}" --limit 20 \
   --year-start 2020 --sort-by relevance
 
-python scripts/search_google_scholar.py "{核心术语}" --limit 20 \
+python ../scripts/search_google_scholar.py "{核心术语}" --limit 20 \
   --sort-by citations --year-start 2018 --year-end 2024 --use-proxy
 ```
 

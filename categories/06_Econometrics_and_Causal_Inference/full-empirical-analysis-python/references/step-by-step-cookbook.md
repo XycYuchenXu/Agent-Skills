@@ -147,7 +147,7 @@ If any assertion fires, **stop** and fix it in pandas. Estimators silently drop 
 
 ### Step 1 — Data cleaning
 
-Deeper patterns: [references/01-data-cleaning.md](references/01-data-cleaning.md) — missing-value strategies (MCAR/MAR/MNAR), outlier detection (IQR / z-score / Mahalanobis), dtype coercion, merging gotchas, panel-structure validation, deduplication.
+Deeper patterns: [01-data-cleaning.md](01-data-cleaning.md) — missing-value strategies (MCAR/MAR/MNAR), outlier detection (IQR / z-score / Mahalanobis), dtype coercion, merging gotchas, panel-structure validation, deduplication.
 
 ```python
 import pandas as pd
@@ -197,7 +197,7 @@ print(f"Balanced: {is_balanced}")
 
 ### Step 2 — Variable construction & transformation
 
-Deeper patterns: [references/02-data-transformation.md](references/02-data-transformation.md) — log/ihs/Box–Cox, winsorizing vs. trimming, within-group standardization, one-hot vs. ordinal vs. target encoding, interaction terms, lag/lead operators, first differences, deflation with CPI.
+Deeper patterns: [02-data-transformation.md](02-data-transformation.md) — log/ihs/Box–Cox, winsorizing vs. trimming, within-group standardization, one-hot vs. ordinal vs. target encoding, interaction terms, lag/lead operators, first differences, deflation with CPI.
 
 ```python
 # 2a. Log / IHS transform (skewed positive variables)
@@ -308,7 +308,7 @@ Commit `artifacts/strategy.md` in the repo **before** running Step 5 / Step 6. T
 
 ### Step 3 — Descriptive statistics & Table 1
 
-Deeper patterns: [references/03-descriptive-stats.md](references/03-descriptive-stats.md) — stratified Table 1 with SMDs, weighted descriptives, distributional comparison (ECDF, QQ), correlation heatmaps + clustering, panel balance checks, time-series seasonality plots.
+Deeper patterns: [03-descriptive-stats.md](03-descriptive-stats.md) — stratified Table 1 with SMDs, weighted descriptives, distributional comparison (ECDF, QQ), correlation heatmaps + clustering, panel balance checks, time-series seasonality plots.
 
 ```python
 import seaborn as sns
@@ -484,7 +484,7 @@ plt.savefig("figures/fig2e_synth_trajectory.pdf", dpi=300)
 
 ### Step 4 — Diagnostic statistical tests
 
-Deeper patterns: [references/04-statistical-tests.md](references/04-statistical-tests.md) — every classical test with its null/alternative/decision rule (Shapiro–Wilk, Kolmogorov–Smirnov, Jarque–Bera, Breusch–Pagan, White, Goldfeld–Quandt, Durbin–Watson, Breusch–Godfrey, Ljung–Box, ADF, KPSS, Phillips–Perron, VIF, condition number, Hausman, Wu–Hausman, Sargan–Hansen).
+Deeper patterns: [04-statistical-tests.md](04-statistical-tests.md) — every classical test with its null/alternative/decision rule (Shapiro–Wilk, Kolmogorov–Smirnov, Jarque–Bera, Breusch–Pagan, White, Goldfeld–Quandt, Durbin–Watson, Breusch–Godfrey, Ljung–Box, ADF, KPSS, Phillips–Perron, VIF, condition number, Hausman, Wu–Hausman, Sargan–Hansen).
 
 Run diagnostics **before** taking estimates at face value. The 5 classes below cover 90% of applied work.
 
@@ -551,7 +551,7 @@ print(f"ADF p={adf_p:.3f}   KPSS p={kpss_p:.3f}")
 
 ### Step 5 — Baseline empirical modeling (Section 4: Main Results)
 
-Deeper patterns: [references/05-modeling.md](references/05-modeling.md) — every classical estimator with API: OLS, WLS, GLS, logit/probit, panel FE / RE / PO, clustered SEs, 2SLS / LIML / GMM, DID (2×2, TWFE, event study, CS, SA, BJS, SDiD), RD (sharp, fuzzy, kink, multi-cutoff), Synthetic Control, PSM / IPW / EB, DML / causal forest / DR-Learner.
+Deeper patterns: [05-modeling.md](05-modeling.md) — every classical estimator with API: OLS, WLS, GLS, logit/probit, panel FE / RE / PO, clustered SEs, 2SLS / LIML / GMM, DID (2×2, TWFE, event study, CS, SA, BJS, SDiD), RD (sharp, fuzzy, kink, multi-cutoff), Synthetic Control, PSM / IPW / EB, DML / causal forest / DR-Learner.
 
 This is the densest section of an applied paper. A modern AER §4 typically contains **2–3 multi-regression tables and one coefficient plot**:
 
@@ -580,7 +580,7 @@ Binary outcome                                         →  Logit / Probit (stat
 Count outcome                                          →  Poisson / NegBin (pyfixest / statsmodels)
 ```
 
-Canonical calls (details in [references/05-modeling.md](references/05-modeling.md)). The eight regression-table patterns A–H below are the AER table cookbook — `pf.etable(*models, ...)` is the workhorse, equivalent to Stata's `outreg2`/`esttab` and R's `modelsummary`.
+Canonical calls (details in [05-modeling.md](05-modeling.md)). The eight regression-table patterns A–H below are the AER table cookbook — `pf.etable(*models, ...)` is the workhorse, equivalent to Stata's `outreg2`/`esttab` and R's `modelsummary`.
 
 #### 5.A Pattern A — Progressive controls (the canonical Table 2)
 Stable β̂ across columns ⇒ less concern that selection on observables is driving the estimate (Oster 2019 selection-stability logic; quantified in Step 6.f).
@@ -753,7 +753,7 @@ print(logit.get_margeff().summary())   # marginal effects — the interpretable 
 
 ### Step 6 — Robustness battery
 
-Deeper patterns: [references/06-robustness.md](references/06-robustness.md) — alternative specifications (add/drop controls), subsample splits, alternative clustering levels, alternative outcome definitions, placebo tests (fake treatment / fake timing / permutation), specification curve, Oster δ\*, randomization inference, leave-one-out, winsorization sensitivity.
+Deeper patterns: [06-robustness.md](06-robustness.md) — alternative specifications (add/drop controls), subsample splits, alternative clustering levels, alternative outcome definitions, placebo tests (fake treatment / fake timing / permutation), specification curve, Oster δ\*, randomization inference, leave-one-out, winsorization sensitivity.
 
 Every headline result in the paper needs a robustness appendix. The canonical 6:
 
@@ -884,7 +884,7 @@ print("E-value (point, CI):", evalue(1.45, 1.10))
 
 ### Step 7 — Further analysis (mechanism / heterogeneity / mediation / moderation)
 
-Deeper patterns: [references/07-further-analysis.md](references/07-further-analysis.md) — subgroup + Wald interaction test, triple-difference (DDD) for effect heterogeneity, Baron–Kenny / Imai mediation, causal mediation with sensitivity, moderated mediation, outcome ladder (short → intermediate → final), dose-response curves, CATE via causal forest.
+Deeper patterns: [07-further-analysis.md](07-further-analysis.md) — subgroup + Wald interaction test, triple-difference (DDD) for effect heterogeneity, Baron–Kenny / Imai mediation, causal mediation with sensitivity, moderated mediation, outcome ladder (short → intermediate → final), dose-response curves, CATE via causal forest.
 
 ```python
 # 7a. Heterogeneity via full interaction (cleanest: lets you test the interaction coefficient)
@@ -937,7 +937,7 @@ cf.feature_importances_    # which X drives heterogeneity
 
 > **This step is mandatory** — every analysis run produces all 5 required tables (T1–T5) and all 4 required figures (F1–F4) defined in the *Default Output Spec* at the top of this skill. Do not skip Step 8 because "the regression already ran". A coefficient without a table and a figure is not how applied economics communicates a result.
 
-Deeper patterns: [references/08-tables-plots.md](references/08-tables-plots.md) — `stargazer` and `pf.etable()` for regression tables; coefficient plots with CIs; event-study plots (pre/post coefficients with reference line); binscatter; forest plots for subgroup analysis; RD plots; LaTeX / Word / Excel export.
+Deeper patterns: [08-tables-plots.md](08-tables-plots.md) — `stargazer` and `pf.etable()` for regression tables; coefficient plots with CIs; event-study plots (pre/post coefficients with reference line); binscatter; forest plots for subgroup analysis; RD plots; LaTeX / Word / Excel export.
 
 ```python
 # ============================================================

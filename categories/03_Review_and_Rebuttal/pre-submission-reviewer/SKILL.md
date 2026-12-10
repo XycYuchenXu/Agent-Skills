@@ -12,7 +12,7 @@ Three imported skills cover ground this five-dimension review does not, and each
 
 - **`submission-audit`** — the resubmission delta pass. Its cross-component checks (claim support, figure-panel coverage, legend sync, methods references, terminology stability, venue-facing risks) are merged into Step 6 below; `submission-audit` now keeps only what is different about a resubmission.
 - **`claim-source-verification`** — checks that each claim is actually supported by the source cited for it, and that no reference entered the draft without adversarial review. Catches hallucinated or mismatched citations.
-- **`citation-verifier`** — bibliography hygiene: DOI/PMID completeness, placeholder references, BibTeX consistency. Mechanical, scriptable (`scripts/audit_bib.py`, `scripts/scan_citations.py`).
+- **`citation-verifier`** — bibliography hygiene: DOI/PMID completeness, placeholder references, BibTeX consistency. Mechanical, scriptable — 脚本在 `citation-verifier` 技能内（`scripts/audit_bib.py`、`scripts/scan_citations.py`），不在本技能目录。
 
 Also relevant when the draft is a revision or a response: **`rebuttal-response`** for reviewer-comment replies, and **`stance-and-posture-repair`** to strip audit/defensive/developer voice that often creeps in while answering reviewers.
 

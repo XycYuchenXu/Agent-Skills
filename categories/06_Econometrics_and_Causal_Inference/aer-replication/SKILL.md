@@ -223,7 +223,7 @@ before the repo resources below:
 
 When working from the AER-skills repository or plugin bundle, load only the relevant resource:
 
-- Deposit skeleton: `examples/replication-package-skeleton/`
+- Deposit skeleton: `examples/replication-package-skeleton/`（骨架目录未随本库分发，按 references/aea-package-checklist.md 的清单自建）
 - Data source register template: `examples/replication-package-skeleton/data/codebook/source-register.md`
 - Exhibit register template: `examples/replication-package-skeleton/docs/exhibit-register.md`
 - Language template: `templates/stata/`, `templates/r/`, or `templates/python/`

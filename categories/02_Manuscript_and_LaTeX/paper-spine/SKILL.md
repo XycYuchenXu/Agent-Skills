@@ -6,6 +6,8 @@ license: CC-BY-NC-SA-4.0
 ---
 # PaperSpine Orchestrator
 
+``脚本可用性``：本文档中出现的 `scripts/*.py`（`paperspine5_web.py`、`manuscript_export.py`、`latex_guard.py` 等）属于上游 PaperSpine CLI，**未随本库分发**；文中命令只示工作流形态。执行时请改用本库对应技能（`latex-source-editing`、`latex-table-formatting`、`figure-pipeline` 等）或自备等价脚本。
+
 Before paper production or resume, read [paper-spine-production-protocol.md](references/paper-spine-production-protocol.md). It is the operational 17-step handoff for the methods below.
 
 The current host Agent performs research, citation checking, interpretation,
