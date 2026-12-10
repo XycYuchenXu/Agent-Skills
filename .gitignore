@@ -10,6 +10,9 @@ backups/
 
 # 示例脚本的运行产物（归档副本在 docs/showcase/）
 categories/**/examples/*/output/
+# 但 AEA 复现包骨架里的 output/ 是模板的一部分，必须入库
+!categories/06_Econometrics_and_Causal_Inference/aer-replication/examples/replication-package-skeleton/output/
+!categories/06_Econometrics_and_Causal_Inference/aer-replication/examples/replication-package-skeleton/output/**
 *.bak
 *.bak.*
 *.orig
