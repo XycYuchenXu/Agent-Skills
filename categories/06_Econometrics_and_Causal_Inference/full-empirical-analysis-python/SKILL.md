@@ -463,7 +463,7 @@ Why both, and why in these shapes:
 
 - **Full paper → Word `.docx` / LaTeX, end to end** → `skills/69-Paper-WorkFlow/`. It
   orchestrates Stage 5–9 (draft → polish → de-AIGC → review → submission) and its
-  `scripts/assemble_manuscript_docx.py`（未随本库分发；用 python-docx 自建等价脚本）assembles `09_submission/main.docx` — body,
+  `scripts/assemble_manuscript_docx.py`（未随本库分发；上游实现见 <https://github.com/brycewang-stanford/Paper-WorkFlow>，或用 python-docx 自建等价脚本）assembles `09_submission/main.docx` — body,
   every exhibit above, figures and reference list in one file — from exactly these two
   artifacts. Pick the body format at its Stage 0: **Markdown when the deliverable is
   Word** (Markdown → `.docx` is high fidelity; LaTeX → `.docx` is lossy), LaTeX when
