@@ -58,7 +58,22 @@
 技能之外还有一层可共享物：全局规则文件。挂载点、证据与注意事项见
 **[docs/GLOBAL-RULES.md](GLOBAL-RULES.md)**（脚本：`scripts/link_global_rules.py`，源：`~/.agents/AGENTS.md`）。
 
-## 6. 维护
+## 6. 池的单一来源（2026-12-10 修复）
+
+2026-12-05 有人在仓库外把 `all_skills/` 的 108 条软链全部改指向 `~/.cc-switch/skills/`（**真实目录**，内容为仓库副本）。
+后果：6 个挂载点仍然"看起来正常"，但最终解析到副本而不是 `categories/`，仓库里的修改到不了客户端，
+后续 9 个技能（基金/标书族）在副本里已漂移成旧版。
+
+2026-12-10 处理：
+
+1. 把 `~/.cc-switch/skills` 整目录移入废纸篓（可恢复），断掉副本；
+2. 重跑 `scripts/rebuild_all_skills_and_index.py`，池内软链恢复为相对链 `../categories/<cat>/<name>` 与 `../meta/<name>`；
+3. 该脚本新增**自愈**逻辑：池内软链若指向仓库之外，自动改回规范目标；只动软链，真实目录（如 Codex 自建的 `.system/`）不碰。
+
+校验方式：`readlink all_skills/<name>` 应以 `../categories/` 或 `../meta/` 开头；
+客户端侧 `os.path.realpath(~/.agents/skills/<name>/SKILL.md)` 应落在仓库的 `categories/` 内。
+
+## 7. 维护
 
 客户端升级可能改变扫描根。复核方法：在其 bundle/二进制里搜 `SKILL.md`/`skills` 的**路径拼接**，
 只接受「代码里真的 join 出这个目录」的证据；确认后改 `scripts/link_all_agents.py` 并更新本文件。

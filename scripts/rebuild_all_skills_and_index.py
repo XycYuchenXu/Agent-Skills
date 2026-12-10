@@ -114,6 +114,44 @@ for entry in os.listdir(ALL_SKILLS_DIR):
 if removed:
     print(f"  清理: 失效软链 {removed} 个")
 
+# 2) 自愈：把指向仓库之外的软链改回 categories/meta。
+#    2026-12-05 曾有人在仓库外用一份副本（~/.cc-switch/skills）替换了池内全部软链，
+#    结果所有客户端读的都是那份副本，仓库里的修改到不了客户端，且副本逐步漂移。
+#    这里只动软链；真实目录（如 Codex 自建的 .system）一律不碰。
+def _canonical_targets():
+    mapping = {}
+    for cat in sorted(os.listdir(CATEGORIES_DIR)):
+        cp = os.path.join(CATEGORIES_DIR, cat)
+        if not os.path.isdir(cp):
+            continue
+        for s in sorted(os.listdir(cp)):
+            if s.startswith('.') or not os.path.isdir(os.path.join(cp, s)):
+                continue
+            mapping[s] = os.path.join('..', 'categories', cat, s)
+    if os.path.isdir(META_DIR):
+        for s in sorted(os.listdir(META_DIR)):
+            if s.startswith('.') or not os.path.isdir(os.path.join(META_DIR, s)):
+                continue
+            mapping[s] = os.path.join('..', 'meta', s)
+    return mapping
+
+
+repaired = 0
+_canon = _canonical_targets()
+for entry in sorted(os.listdir(ALL_SKILLS_DIR)):
+    path = os.path.join(ALL_SKILLS_DIR, entry)
+    if not os.path.islink(path):
+        continue
+    want = _canon.get(entry)
+    if want is None:
+        continue
+    if os.readlink(path).rstrip('/') != want.rstrip('/'):
+        os.unlink(path)
+        os.symlink(want, path)
+        repaired += 1
+if repaired:
+    print(f"  自愈: 外指软链 {repaired} 个已改回 categories/meta")
+
 # 名字族自检：macOS 在"同名保留"时会生成 "name 2" 这类副本。
 # 悬空的副本已在上面按断链清掉；仍然可解析却与目标不同名的条目属于真重复，
 # 重建逻辑永远不会认领它们，客户端也会按非法技能名静默丢弃 ——
