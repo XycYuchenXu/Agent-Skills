@@ -12,7 +12,7 @@
 [![Metadata](https://img.shields.io/badge/metadata-~27.0%20KB-e67e22?style=flat-square)](#why)
 [![Python](https://img.shields.io/badge/python-3.9%E2%80%943.13-3776ab?style=flat-square&logo=python&logoColor=white)](#quickstart)
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](LICENSE)
-[![Status](https://img.shields.io/badge/status-open--source%20prep-d97706?style=flat-square)](docs/OPEN-SOURCE-READINESS.md)
+[![Status](https://img.shields.io/badge/status-published-2ea44f?style=flat-square)](#readiness)
 
 [为什么](#why) · [快速开始](#quickstart) · [架构](#arch) · [挂载](#mounts) · [分类](#categories) · [来源](#provenance) · [开源状态](#readiness) · [致谢](#ack)
 
@@ -230,7 +230,8 @@ Agent Skills/
 │   ├── THIRD_PARTY_NOTICES.md # 上游仓库、许可、逐技能归属
 │   ├── CHANGELOG.md
 │   ├── license-matrix.md      # 生成物：许可矩阵
-│   └── OPEN-SOURCE-READINESS.md
+│   ├── MOUNTS.md / GLOBAL-RULES.md   # 挂载与全局规则核查
+│   └── CHANGELOG.md
 ├── .github/
 │   ├── CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md
 │   ├── ISSUE_TEMPLATE/
@@ -321,11 +322,10 @@ python3 scripts/audit.py --provenance           # 全部按来源分组
   该组件仍按其自身许可可用；整仓的 NC 限制不外溢到这些组件。
 
 > [!CAUTION]
-> **不可商用成分**（当前仍在本库中，均 MIT-NC）：`register-conversion` 的语体表
-> （源自 [humanize-chinese](https://github.com/voidborne-d/humanize-chinese)）与
-> `de-ai-tone/references/detection-scoring-zh.md`（源自
-> [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)）。
-> 打进商业产品或服务前必须先取得授权或替换。
+> **整仓禁止商业使用**（CC BY-NC-SA 4.0）。库内唯一额外带 Non-Commercial 的第三方文本是
+> `de-ai-tone/references/LICENSE-humanize-chinese.txt`（MIT Non-Commercial，源自
+> [humanize-chinese](https://github.com/voidborne-d/humanize-chinese)），其限制与该文件同行。
+> 需要商用某段 MIT / Apache-2.0 内容时，请单独取用该上游原件，本仓库不作授权代理。
 
 
 ## <a id="readiness"></a>🔓 开源状态
@@ -339,14 +339,15 @@ python3 scripts/audit.py --provenance           # 全部按来源分组
 | 个人信息 | **0**（他人路径已替换为公开 DOI） |
 | 工程就绪 | 许可清单、扫描器、CI、治理文件、引用信息均已就位 |
 
-逐技能状态见 [docs/license-matrix.md](docs/license-matrix.md)（由 [licenses.json](licenses.json) 生成），
-阻塞项与解除步骤见 **[docs/OPEN-SOURCE-READINESS.md](docs/OPEN-SOURCE-READINESS.md)**。
+**已公开发布**：<https://github.com/XycYuchenXu/Agent-Skills>（默认分支 `main`，公开历史从单一起点开始，
+提交者使用 GitHub noreply 邮箱）。逐技能状态见 [docs/license-matrix.md](docs/license-matrix.md)
+（由 [licenses.json](licenses.json) 生成），第三方归属见 [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md)。
 
-```bash
-python3 scripts/audit.py            # 许可分类摘要
-python3 scripts/prepublish_scan.py           # 开源前扫描（BLOCK / WARN / INFO）
-python3 scripts/check_docs.py                # 文档一致性
-```
+发布后维护（完整工具链见 [scripts/README.md](scripts/README.md)）：
+
+- 增删技能：`rebuild` → `audit --json` → `audit --markdown` → `check_docs` → 提交；
+- 新增第三方内容：技能目录放 `LICENSE` / `NOTICE`，并在 `docs/THIRD_PARTY_NOTICES.md` 记一行，原许可不得被整仓许可替换；
+- 每季度跑一次 `python3 scripts/prepublish_scan.py`（个人信息、密钥、许可漂移）。
 
 ## <a id="contributing"></a>🤝 贡献
 
@@ -366,7 +367,7 @@ python3 scripts/check_docs.py                # 文档一致性
 |:--|:--|
 | 文本编辑基元（8 项） | [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) |
 | 去 AI 味的语料与证据层 | [larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) |
-| 语体划分思路参考（无原文再分发） | [voidborne-d/humanize-chinese](https://github.com/voidborne-d/humanize-chinese) |
+| 语体划分思路与中文对照材料（许可原文随 `de-ai-tone` 保留） | [voidborne-d/humanize-chinese](https://github.com/voidborne-d/humanize-chinese) |
 | 引言架构 · 想法评估 · 投稿前自审（3 项，CC BY-NC-SA 4.0） | [HKUSTDial/Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) |
 | 去防御性 / 审计式写作 | [Kiterlin/anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) |
 | 学术写作 · 文献 · 统计计算（16 项） | [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) |

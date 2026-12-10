@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: 开源前状态与已知阻塞
-    url: https://github.com/XycYuchenXu/Agent-Skills/blob/main/docs/OPEN-SOURCE-READINESS.md
+    url: https://github.com/XycYuchenXu/Agent-Skills/blob/main/README.md#readiness
     about: 提交前先看这里；个人信息是当前唯一阻塞项
   - name: 安全问题
     url: https://github.com/XycYuchenXu/Agent-Skills/security/policy

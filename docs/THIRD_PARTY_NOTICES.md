@@ -43,6 +43,11 @@ Copyright (c) 2026 Yuyu Luo (methodology) and contributors。**不可商用**；
 
 `intro-drafter` `idea-evaluator` `pre-submission-reviewer`
 
+### 1.7 [voidborne-d/humanize-chinese](https://github.com/voidborne-d/humanize-chinese) — **MIT (Non-Commercial)** — 随 1 个技能作为参考材料
+
+Copyright (c) 2026 voidborne-d (sway)。仅许可原文（`references/LICENSE-humanize-chinese.txt`）与据此整理的语体划分随
+`de-ai-tone` 保留；上游 README 正文未随仓库分发。许可限制与文件同行，`de-ai-tone/NOTICE.md` 有逐条说明。
+
 ## 2. 仅署名、无公开仓库（1 位作者 / 2 个技能）
 
 Clayton Young / Superior Byte Works, LLC（@borealBytes）：`diagrams-as-code` `timesfm-forecasting`。

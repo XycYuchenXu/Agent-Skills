@@ -1,6 +1,9 @@
-# 许可文本位置
+# 许可范围与文本位置
 
-本仓库**整体**以 **CC BY-NC-SA 4.0** 发布，全文见根目录 [`../LICENSE`](../LICENSE)。
+本仓库**整体**以 **CC BY-NC-SA 4.0** 发布，全文见根目录 [`../LICENSE`](../LICENSE)；
+该全文适用于整个仓库：分类体系、脚本、文档与原创技能。
+
+Copyright (c) 2026 XycYuchenXu and contributors。
 
 部分技能来自第三方，仍保留各自的原始许可（MIT / Apache-2.0 / CC BY 4.0 / CC BY-NC-SA 4.0 等）；
 逐技能的来源与条款见 [`../docs/THIRD_PARTY_NOTICES.md`](../docs/THIRD_PARTY_NOTICES.md)，
@@ -19,3 +22,4 @@
 - 整仓 CC BY-NC-SA 4.0 **禁止商业使用**；改编作品须以相同许可发布并保留署名。
 - 第三方 MIT / Apache-2.0 组件单独使用时，仍可按其自身许可使用，不受整仓 NC 限制影响。
 - 新增内容默认按 CC BY-NC-SA 4.0 提交；第三方内容保留原许可并登记。
+- 目录内另有 [`MIT.txt`](./MIT.txt)（MIT 全文副本）；第三方许可原文以上表与 [`../docs/THIRD_PARTY_NOTICES.md`](../docs/THIRD_PARTY_NOTICES.md) 为准。

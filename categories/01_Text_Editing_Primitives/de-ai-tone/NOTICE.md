@@ -41,9 +41,10 @@ without clearing it with the original author.
 The register table derived from the same source now lives in
 `register-conversion/SKILL.md`; the same restriction applies to it.
 
-The upstream licence and README are preserved next to this file as
-`references/LICENSE-humanize-chinese.txt` and `references/README-humanize-chinese.md`;
-the Non-Commercial restriction travels with them.
+The upstream licence is preserved next to this file as
+`references/LICENSE-humanize-chinese.txt`; the Non-Commercial restriction travels with it.
+(The upstream README was dropped from this repository to avoid shipping upstream prose;
+see the upstream repository for the original text.)
 
 ## 4. What the rebuild changed
 
