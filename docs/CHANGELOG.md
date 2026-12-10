@@ -1,5 +1,17 @@
 # 变更记录
 
+## 7.10 — 2026-12-10
+
+- **补齐“引用了却拿不到”的能力**（此前只有声明，现已真正可执行）：
+  - `paper-spine`：并入上游 MIT 项目 [PaperSpine](https://github.com/WUBING2023/PaperSpine) 的 52 个 CLI 脚本（`src/scripts/`，1.3 MB），
+    附 `NOTICE.md` 与 `LICENSE-PaperSpine.txt`；132 条命令现在可在技能目录直接运行。
+  - `planning-with-files`：新增 `templates/{task_plan,findings,progress,loop}.md`，SKILL.md 中原本断掉的模板链接恢复有效。
+  - `aer-replication`：新增 `examples/replication-package-skeleton/`（14 个文件：README、LICENSE、`run_all.do`、`code/00-03`、source-register、exhibit-register 等）。
+  - `full-empirical-analysis-python`：新增 `scripts/assemble_manuscript_docx.py`（仅依赖 python-docx，把 Markdown 正文＋CSV 表＋图片拼成提交用 docx），已实测可用。
+- **修复更早的断链**：`full-empirical-analysis-python/-r` 的 cookbook 内链接层级错误、`talk-decks` 的上游脚本路径、
+  `fund-literature-review-writer` 的 `search/scripts` 相对层级、`pre-submission-reviewer` 误称自有脚本、`deep-research` 指向已移除套件的链接。
+- **去重**：删除复制进 5 个无关技能的 `generate_schematic*.py`（保留在唯一引用它的 `ai-visual-assets`）。
+
 ## 7.9 — 2026-12-10
 
 - **工具层合并与瘦身**：`audit_licenses.py` 与 `audit_provenance.py` 合并为单一入口 `audit.py`

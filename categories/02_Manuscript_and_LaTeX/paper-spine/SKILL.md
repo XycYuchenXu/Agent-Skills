@@ -6,7 +6,7 @@ license: CC-BY-NC-SA-4.0
 ---
 # PaperSpine Orchestrator
 
-**脚本可用性**：本文档中出现的 `scripts/*.py`（`paperspine5_web.py`、`manuscript_export.py`、`latex_guard.py` 等）属于上游 PaperSpine CLI，**未随本库分发**；文中命令只示工作流形态。执行时请改用本库对应技能（`latex-source-editing`、`latex-table-formatting`、`figure-pipeline` 等）或自备等价脚本。上游 PaperSpine 本体是公开 MIT 项目（<https://github.com/WUBING2023/PaperSpine>），脚本位于其 `src/scripts/`；按上游文档安装后，本文命令即可原样执行。
+**脚本已随技能分发**：本文档引用的 `scripts/*.py`（`progress_check.py`、`latex_guard.py`、`publication_cycle.py` 等 52 个文件）来自上游 MIT 项目 [PaperSpine](https://github.com/WUBING2023/PaperSpine) 的 `src/scripts/`，逐字保留，见 [NOTICE.md](NOTICE.md)。在技能根目录直接执行文中命令即可；少数入口（`paperspine5_web.py host/api`）需上游产品运行时。
 
 Before paper production or resume, read [paper-spine-production-protocol.md](references/paper-spine-production-protocol.md). It is the operational 17-step handoff for the methods below.
 

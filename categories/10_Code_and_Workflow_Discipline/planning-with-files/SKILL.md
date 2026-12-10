@@ -61,7 +61,7 @@ If catchup report shows unsynced context:
 
 ## Important: Where Files Go
 
-- **模板**：本技能不附带 `templates/` 目录；三个文件的完整示例见 [examples.md](examples.md)，原理见 [reference.md](reference.md)。
+- **模板**：`templates/task_plan.md`、`templates/findings.md`、`templates/progress.md`；原理见 [reference.md](reference.md)，完整走查见 [examples.md](examples.md)。
 - **Your planning files** go in **your project directory**
 
 | Location | What Goes There |
@@ -286,11 +286,11 @@ For a "babysit until done" workflow, combine `/plan-loop` (cadence) with `/plan-
 Claude Code's bare `/loop` reads `.claude/loop.md` (project) or `~/.claude/loop.md` (user). v2.38 ships a planning-aware template at `templates/loop.md`. Install once:
 
 ```bash
-# user-wide
-cp ${CLAUDE_PLUGIN_ROOT}/templates/loop.md ~/.claude/loop.md
+# user-wide（把 <skill> 换成本技能目录，例如 ~/.agents/skills/planning-with-files）
+cp <skill>/templates/loop.md ~/.claude/loop.md
 
 # project-specific
-cp ${CLAUDE_PLUGIN_ROOT}/templates/loop.md .claude/loop.md
+cp <skill>/templates/loop.md .claude/loop.md
 ```
 
 After install, bare `/loop <interval>` runs the planning-aware tick.
