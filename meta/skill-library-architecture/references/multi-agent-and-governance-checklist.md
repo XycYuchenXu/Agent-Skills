@@ -20,7 +20,7 @@
 - **双层手写源**：`categories/<NN>_<Category>/<skill>/`（领域技能）与 `meta/<skill>/`（独立于全部领域分类的元技能）；**生成物**：`all_skills/`。
 - **保护 `.system/`**：重建 `all_skills/` 时只能逐条清理指向 `categories/` 与 `meta/` 的失效软链，绝不可 `shutil.rmtree(all_skills)`。
 - **两类挂载模式**：
-  - `dir`：整个 `skills` 目录软链到 `~/Documents/Agent Skills/all_skills`（适用于 Claude Code、Codex、Gemini/Antigravity、DSH、Qoder、Kimi、Doubao、Cursor 等）；
+  - `dir`：整个 `skills` 目录软链到 `~/Documents/Agent Skills/all_skills`（当前只有 6 个有代码证据的挂载点：共享根 `~/.agents/skills`、Claude、Qoder、QoderWork、Antigravity，外加 WorkBuddy 的逐条目模式；清单与证据见 `docs/MOUNTS.md`）；
   - `entries`：在客户端 `skills/` 内逐技能建软链，保留客户端自身状态文件或 `.system/`（适用于 WorkBuddy、Kimi Code）。
 - 增删或跨类移动技能后，必须依次运行：
   ```bash
