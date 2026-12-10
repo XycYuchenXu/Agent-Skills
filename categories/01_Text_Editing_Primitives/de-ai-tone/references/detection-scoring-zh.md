@@ -1,4 +1,4 @@
-<!-- 依据：references/rules-zh.md（白名单规则库；629 篇 / 2,826,972 字对照语料，300 篇模型生成 vs 329 篇人类）。词汇清单压缩自 humanize-chinese 的 SKILL.md 与 README-original.md，其 CLI 与 patterns_cn.json 未随本库安装。 -->
+<!-- 依据：references/rules-zh.md（白名单规则库；629 篇 / 2,826,972 字对照语料，300 篇模型生成 vs 329 篇人类）。词汇清单压缩自 humanize-chinese 的 SKILL.md 与其上游 README（上游 README 正文未随本库分发，许可原文见 LICENSE-humanize-chinese.txt），其 CLI 与 patterns_cn.json 未随本库安装。 -->
 <!-- 本文件含 humanize-chinese（MIT Non-Commercial）衍生材料；商用前见 ../NOTICE.md §3。 -->
 
 # 中文 AI 味检测与自检评分

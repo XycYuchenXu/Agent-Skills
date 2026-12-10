@@ -709,11 +709,14 @@ cd examples/covariates-forecasting && python demo_covariates.py
 
 ### Expected Outputs
 
+脚本运行时写回各自的 `output/` 目录（不入库）；**已跑过的样例产物归档在**
+`docs/showcase/timesfm-forecasting/<example>/`，可直接对照预期结果。
+
 | Example | Key output files | Acceptance criteria |
 | ------- | ---------------- | ------------------- |
-| global-temperature | `output/forecast_output.json`, `output/forecast_visualization.png` | `point_forecast` has 12 values; PNG shows context + forecast + PI bands |
-| anomaly-detection | `output/anomaly_detection.json`, `output/anomaly_detection.png` | Sep 2023 flagged CRITICAL (z >= 3.0); >= 2 forecast CRITICAL from injected anomalies |
-| covariates-forecasting | `output/sales_with_covariates.csv`, `output/covariates_data.png` | CSV has 108 rows (3 stores x 36 weeks); stores have **distinct** price arrays |
+| global-temperature | `forecast_output.json`, `forecast_visualization.png`、`forecast_animation.gif` | `point_forecast` has 12 values; PNG 显示 context + forecast + PI bands |
+| anomaly-detection | `anomaly_detection.json`, `anomaly_detection.png` | Sep 2023 flagged CRITICAL (z >= 3.0); >= 2 forecast CRITICAL from injected anomalies |
+| covariates-forecasting | `sales_with_covariates.csv`, `covariates_data.png` | CSV has 108 rows (3 stores x 36 weeks); stores have **distinct** price arrays |
 
 ## Quality Checklist
 

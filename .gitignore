@@ -7,6 +7,9 @@ all_skills/
 
 # ── 备份与临时文件 ────────────────────────────────────────────────
 backups/
+
+# 示例脚本的运行产物（归档副本在 docs/showcase/）
+categories/**/examples/*/output/
 *.bak
 *.bak.*
 *.orig
