@@ -104,7 +104,7 @@ flowchart LR
 
 ## <a id="mounts"></a>🔌 挂载覆盖
 
-`scripts/link_all_agents.py` 是唯一的挂载实现，**30 个挂载点**，两种模式：
+`scripts/link_all_agents.py` 是唯一的挂载实现，**11 个挂载点**，两种模式：
 
 | 模式 | 做法 | 用在 |
 |---|---|---|
@@ -112,44 +112,31 @@ flowchart LR
 | `entries` | 在 `<root>` 内逐技能建软链，目录里其余文件原样保留 | 客户端在 skills 目录内保存自身状态 |
 
 > [!NOTE]
-> `entries` 不是可选项：WorkBuddy 会往 `~/.workbuddy/skills/` 写 `.*_migration.json`，Kimi Code 在
-> `~/.kimi-code/skills/.system/` 保留内置技能。整目录软链会把这两处状态挤进 `all_skills/` 污染共享池。
+> `entries` 不是可选项：WorkBuddy 会往 `~/.workbuddy/skills/` 写 `.*_migration.json`，Kimi 桌面版在
+> `daimon-share/daimon/skills/` 放 15 个内置技能，Kimi Code 在 `~/.kimi-code/skills/.system/` 保留系统技能。
+> 整目录软链会把这些状态挤进 `all_skills/` 污染共享池。
+
+> [!IMPORTANT]
+> 每个挂载点都要能在客户端自身代码里找到扫描证据，逐项核查记录见 [docs/MOUNTS.md](docs/MOUNTS.md)。
+> 2026-12-10 复核时删掉了 18 个「按命名习惯推测、代码里根本不存在」的路径（Cursor/Windsurf/Trae/
+> Continue、豆包、Kimi 旧目录、Application Support 下的同名猜测等）。
 
 <details>
-<summary><b>全部 30 个挂载点</b>（点击展开）</summary>
+<summary><b>全部 11 个挂载点</b>（点击展开）</summary>
 
-| 模式 | 客户端 | 路径 |
-|---|:--|:--|
-| `dir` | Claude Code | <code>~/.claude/skills</code> |
-| `dir` | OpenAI Codex | <code>~/.codex/skills</code> |
-| `dir` | Gemini CLI | <code>~/.gemini/config/skills</code> |
-| `dir` | Antigravity | <code>~/.gemini/antigravity/skills</code> |
-| `dir` | DSH Desktop | <code>~/Library/Application Support/dsh-desktop/harness/skills</code> |
-| `dir` | DSH TokenWorks Desktop | <code>~/Library/Application Support/tokenworks-electron/dsh/skills</code> |
-| `dir` | DSH CLI Default | <code>~/.dsh/skills</code> |
-| `dir` | DeepSeek Harness Root | <code>~/Documents/deepseek-harness/skills</code> |
-| `dir` | DeepSeek Harness Workspace | <code>~/Documents/deepseek-harness/default-workspace/skills</code> |
-| `dir` | Qoder Home | <code>~/.qoder/skills</code> |
-| `dir` | Qoder AppSupport | <code>~/Library/Application Support/Qoder/skills</code> |
-| `dir` | QoderWork Home | <code>~/.qoderwork/skills</code> |
-| `dir` | QoderWork AppSupport | <code>~/Library/Application Support/QoderWork/skills</code> |
-| `dir` | Kimi Home | <code>~/.kimi/skills</code> |
-| `dir` | Kimi Work | <code>~/.kimi-work/skills</code> |
-| `dir` | Kimi AppSupport | <code>~/Library/Application Support/Kimi/skills</code> |
-| `dir` | Kimi Desktop AppSupport | <code>~/Library/Application Support/kimi-desktop/skills</code> |
-| `dir` | Doubao Home | <code>~/.doubao/skills</code> |
-| `dir` | Doubao AppSupport | <code>~/Library/Application Support/Doubao/skills</code> |
-| `dir` | Cursor IDE | <code>~/.cursor/skills</code> |
-| `dir` | Windsurf IDE | <code>~/.windsurf/skills</code> |
-| `dir` | Continue Extension | <code>~/.continue/skills</code> |
-| `dir` | Trae IDE | <code>~/.trae/skills</code> |
-| `dir` | ZCode | <code>~/.zcode/skills</code> |
-| `dir` | Shared agents root | <code>~/.agents/skills</code> |
-| `dir` | CodeBuddy CLI | <code>~/.codebuddy/skills</code> |
-| `dir` | GitHub Copilot CLI | <code>~/.copilot/skills</code> |
-| `dir` | Doubao CLI home | <code>~/Doubao/skills</code> |
-| `entries` | WorkBuddy | <code>~/.workbuddy/skills</code> |
-| `entries` | Kimi Code | <code>~/.kimi-code/skills</code> |
+| 模式 | 客户端 | 路径 | 客户端的扫描证据 |
+|---|:--|:--|:--|
+| `dir` | Claude Code | `~/.claude/skills` | `join(homedir(), ".claude", "skills")` |
+| `dir` | OpenAI Codex | `~/.codex/skills` | `scan "<CODEX_HOME 或 ~/.codex>/skills" user` |
+| `dir` | 共享 agents 根 | `~/.agents/skills` | Codex / DSH / Kimi 均在 user 级扫描 |
+| `dir` | DSH CLI | `~/.dsh/skills` | `roots(): <dshHome>/skills` |
+| `dir` | Qoder IDE | `~/.qoder/skills` | `join(userHome, ".qoder", "skills")` |
+| `dir` | QoderWork | `~/.qoderwork/skills` | `join(homedir(), ".qoderwork", "skills")` |
+| `dir` | Antigravity | `~/.gemini/config/skills` | `language_server`: `~/.gemini/config/skills/<name>/` |
+| `dir` | CodeBuddy CLI | `~/.codebuddy/skills` | WorkBuddy 监视列表含该路径 |
+| `entries` | WorkBuddy | `~/.workbuddy/skills` | `.skill-list-cache.json` 记录其中 `SKILL.md` |
+| `entries` | Kimi 桌面版 | `~/Library/Application Support/kimi-desktop/daimon-share/daimon/skills` | `config.toml`: `extra_skill_dirs` |
+| `entries` | Kimi Code CLI | `~/.kimi-code/skills` | `~/.kimi` 的 390 个技能迁入此处 |
 
 </details>
 

@@ -28,62 +28,47 @@ TS = time.strftime('%Y%m%d%H%M%S')
 
 # (label, path, group) -- group "extra" = clients added after the original rollout
 DIR_TARGETS = [
-    # 1. Global / English Agents
+    # 只挂载能在客户端自身代码/状态里找到扫描证据的目录（核查记录见 docs/MOUNTS.md，
+    # 核查日期 2026-12-10）。按客户端命名习惯推测、但代码里根本没有该路径的一律不挂。
     ('Claude Code', '~/.claude/skills', 'core'),
+    #   Claude.app: join(homedir(), ".claude", "skills")，另有项目级 <proj>/.claude/skills
+
     ('OpenAI Codex', '~/.codex/skills', 'core'),
-    ('Gemini CLI', '~/.gemini/config/skills', 'core'),
-    ('Antigravity', '~/.gemini/antigravity/skills', 'core'),
+    #   CodexCLI 扫描脚本: scan "<CODEX_HOME 或 ~/.codex>/skills" user
 
-    # 2. DeepSeek Harness (Desktop & CLI & Workspace)
-    ('DSH Desktop', '~/Library/Application Support/dsh-desktop/harness/skills', 'core'),
-    ('DSH TokenWorks Desktop', '~/Library/Application Support/tokenworks-electron/dsh/skills', 'core'),
+    ('Shared agents root', '~/.agents/skills', 'core'),
+    #   多客户端共用的 user 级根：Codex 扫描 $HOME/.agents/skills；DSH roots() 的
+    #   user-agents；Kimi agent-core 的 USER_GENERIC_DIRS
+
     ('DSH CLI Default', '~/.dsh/skills', 'core'),
-    #   DSH 的扫描根只有 ~/.dsh/skills、~/.agents/skills、<projectRoot>/.dsh/skills、
-    #   <projectRoot>/.agents/skills 与内置目录（见 dsh-skill-filesystem/lib/index.js 的
-    #   roots()）。~/Documents/deepseek-harness{,/default-workspace}/skills 从来不在其中，
-    #   2026-12-10 核实后删除，不要重新加回；DSH 的数据目录已迁至
-    #   ~/Documents/Agent Default Workspaces/deepseek-harness。
+    #   dsh-skill-filesystem roots(): <dshHome>/skills，dshHome 默认 ~/.dsh
 
-    # 3. Qoder & QoderWork
-    ('Qoder Home', '~/.qoder/skills', 'core'),
-    ('Qoder AppSupport', '~/Library/Application Support/Qoder/skills', 'core'),
-    ('QoderWork Home', '~/.qoderwork/skills', 'core'),
-    ('QoderWork AppSupport', '~/Library/Application Support/QoderWork/skills', 'core'),
+    ('Qoder IDE', '~/.qoder/skills', 'core'),
+    #   workbench: join(userHome, ".qoder", "skills")，另有项目级 <folder>/.qoder/skills
+    ('QoderWork', '~/.qoderwork/skills', 'core'),
+    #   constants: join(homedir(), ".qoderwork", "skills")，用户级唯一根
 
-    # 4. Kimi (Moonshot)
-    ('Kimi Home', '~/.kimi/skills', 'core'),
-    ('Kimi Work', '~/.kimi-work/skills', 'core'),
-    ('Kimi AppSupport', '~/Library/Application Support/Kimi/skills', 'core'),
-    ('Kimi Desktop AppSupport', '~/Library/Application Support/kimi-desktop/skills', 'core'),
+    ('Antigravity', '~/.gemini/config/skills', 'core'),
+    #   技能逻辑在原生 bin/language_server（不在 Electron 壳里）：
+    #   "~/.gemini/config/skills/<name>/" 加可配置 skills_paths / extra_skills_paths。
+    #   Gemini.app 本身没有默认技能目录（只认用户自选文件夹与内置插件）。
 
-    # 5. Qwen (Tongyi Qianwen / Qwen-Agent) —— 不挂载
-    #   Qwen 桌面版 5.2 的技能由应用自管：Application Support/Qianwen/qwen-agent/
-    #   <instance>/skills + .cloud-skills.json(云端同步)。原来的三条候选路径
-    #   (~/.qwen/skills, ~/.qwen-agent/skills, AppSupport/Qwen/skills) 于 2026-11-11
-    #   验证为惰性挂载并已删除；探针实验与结论见 README「挂载覆盖」。不要重新加回。
-
-    # 6. Doubao (ByteDance)
-    ('Doubao Home', '~/.doubao/skills', 'core'),
-    ('Doubao AppSupport', '~/Library/Application Support/Doubao/skills', 'core'),
-
-    # 7. AI Code Editors
-    ('Cursor IDE', '~/.cursor/skills', 'core'),
-    ('Windsurf IDE', '~/.windsurf/skills', 'core'),
-    ('Continue Extension', '~/.continue/skills', 'core'),
-    ('Trae IDE', '~/.trae/skills', 'core'),
-
-    # 8. 后续补挂的客户端生态
-    ('ZCode', '~/.zcode/skills', 'extra'),
-    ('Shared agents root', '~/.agents/skills', 'extra'),
     ('CodeBuddy CLI', '~/.codebuddy/skills', 'extra'),
-    ('GitHub Copilot CLI', '~/.copilot/skills', 'extra'),
-    ('Doubao CLI home', '~/Doubao/skills', 'extra'),  # 客户端自建目录，来源未核实
+    #   WorkBuddy 的监视列表直接包含 ~/.codebuddy/skills/
 ]
 
 # Clients that keep their own files inside the skills root -> per-entry symlinks.
 ENTRY_TARGETS = [
     ('WorkBuddy', '~/.workbuddy/skills', 'extra'),
-    ('Kimi Code', '~/.kimi-code/skills', 'extra'),
+    #   .skill-list-cache.json 的 filePath 即 ~/.workbuddy/skills/<name>/SKILL.md；
+    #   目录内另有 WorkBuddy 自写的 .*_migration.json，必须保留
+
+    ('Kimi Desktop', '~/Library/Application Support/kimi-desktop/daimon-share/daimon/skills', 'extra'),
+    #   运行时 config.toml: extra_skill_dirs = [".../daimon-share/daimon/skills"]；
+    #   该目录含 15 个内置技能与 .daimon-managed-builtin-skills.json，只能逐条目挂载
+
+    ('Kimi Code CLI', '~/.kimi-code/skills', 'extra'),
+    #   ~/.kimi 的 390 个技能于 2026-10-14 迁入此处；目录内有 .system/（CLI 自带系统技能）
 ]
 
 
