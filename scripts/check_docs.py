@@ -73,8 +73,8 @@ def check_readme_counts():
 def check_notices_coverage():
     try:
         sys.path.insert(0, os.path.join(BASE, "scripts"))
-        import audit_licenses
-        names = {r["name"] for r in audit_licenses.collect()}
+        import audit
+        names = {r["name"] for r in audit.collect()}
     except Exception as exc:
         problems.append("无法读取技能清单：%s" % exc)
         return

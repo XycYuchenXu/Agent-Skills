@@ -62,10 +62,10 @@ def read(path):
 def scan_licenses():
     try:
         sys.path.insert(0, HERE)
-        import audit_licenses
-        rows = audit_licenses.collect()
+        import audit
+        rows = audit.collect()
     except Exception as exc:
-        warnings.append("无法运行 audit_licenses：%s" % exc)
+        warnings.append("无法运行 audit：%s" % exc)
         return
     blocked = [r for r in rows if r["redistribution"] == "blocked"]
     restricted = [r for r in rows if r["redistribution"] == "restricted"]

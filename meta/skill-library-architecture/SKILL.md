@@ -81,6 +81,6 @@ license: CC-BY-NC-SA-4.0
 1. **盘点与只读审计**：结合 `git log` / `git diff` 增量改动与全库扫描，统计各分类技能数、单条 `description` 长度、提示词总字符、巨型文件（>12–20 KB）、薄碎片（<2.5 KB）、语义级能力重叠/作用对象漂移、时效性/年份硬编码及跨技能失效引用。
 2. **正交设计与预算规划**：确定拆分/合并/移类/剪枝方案，核验功能并集守恒与目标客户端预算余量。
 3. **挽救共享依赖并执行原子修改**：先迁移共享 `references/` 与脚本，再执行目录移动、拆分合并、描述压缩与指针更新。
-4. **重建池、软链与治理产物**：运行 `rebuild_all_skills_and_index.py`、`link_all_agents.py --purge-dangling` 与 `audit_licenses.py`（更新 `licenses.json` 与 `docs/license-matrix.md`）。
-5. **同步文档与全量门禁校验**：更新 `README.md`、`docs/THIRD_PARTY_NOTICES.md`、`docs/CHANGELOG.md`，并连续跑通 `verify_skills.py`、`check_docs.py`、`audit_licenses.py --check`、`prepublish_scan.py --check` 与提示词预算断言。
+4. **重建池、软链与治理产物**：运行 `rebuild_all_skills_and_index.py`、`link_all_agents.py --purge-dangling` 与 `audit.py`（更新 `licenses.json` 与 `docs/license-matrix.md`）。
+5. **同步文档与全量门禁校验**：更新 `README.md`、`docs/THIRD_PARTY_NOTICES.md`、`docs/CHANGELOG.md`，并连续跑通 `verify_skills.py`、`check_docs.py`、`audit.py --check`、`prepublish_scan.py --check` 与提示词预算断言。
 6. **清场、提交与推送**：清理多余临时脚本与残留空目录，检查 `git status`，提交并推送至远程仓库，并通过 `gh run list` 核验远端 CI 状态。

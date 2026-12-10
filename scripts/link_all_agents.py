@@ -11,7 +11,7 @@ Two mounting modes:
            .*_migration.json markers there; Kimi Code keeps a real .system/).
 
 Usage:
-  python3 link_all_agents.py [--group all|extra] [--dry-run] [--purge-dangling]
+  python3 link_all_agents.py [--dry-run] [--purge-dangling]
 """
 import argparse
 import os
@@ -31,24 +31,24 @@ DIR_TARGETS = [
     # 规则一：能在客户端代码里找到扫描证据才挂（核查记录见 docs/MOUNTS.md，2026-12-10）。
     # 规则二：客户端自己就读共享根 ~/.agents/skills 的，不再额外挂它的自有目录，
     #         避免同一技能在客户端里出现两份；这些客户端只在下表注释与 docs/MOUNTS.md 里登记。
-    ('Shared agents root', '~/.agents/skills', 'core'),
+    ('Shared agents root', '~/.agents/skills'),
     #   user 级共享根，已覆盖：OpenAI Codex（scan "$HOME/.agents/skills" user）、
     #   DeepSeek Harness（roots() 的 user-agents）、Kimi（agent-core USER_GENERIC_DIRS）。
     #   因此 ~/.codex/skills、~/.dsh/skills、Kimi 的 daimon-share/daimon/skills 与
     #   ~/.kimi-code/skills 都不再单独挂载。
 
-    ('Claude Code', '~/.claude/skills', 'core'),
+    ('Claude Code', '~/.claude/skills'),
     #   Claude.app: join(homedir(), ".claude", "skills")；项目级 <proj>/.claude/skills。
     #   Claude 不读 .agents，必须单独挂。
 
-    ('Qoder IDE', '~/.qoder/skills', 'core'),
+    ('Qoder IDE', '~/.qoder/skills'),
     #   workbench: join(userHome, ".qoder", "skills")；项目级 <folder>/.qoder/skills。
     #   Qoder 对 .agents 只在项目级生效，user 级自有根仍需挂。
 
-    ('QoderWork', '~/.qoderwork/skills', 'core'),
+    ('QoderWork', '~/.qoderwork/skills'),
     #   constants: join(homedir(), ".qoderwork", "skills")；用户级唯一根，不读 .agents。
 
-    ('Antigravity', '~/.gemini/config/skills', 'core'),
+    ('Antigravity', '~/.gemini/config/skills'),
     #   原生 language_server: "~/.gemini/config/skills/<name>/" 加 skills_paths 配置；
     #   它对 .agents 只在 workspace 级生效，user 级要单独挂。
     #   注意 Gemini.app 本身没有默认技能目录（只认用户自选文件夹与内置插件）。
@@ -56,7 +56,7 @@ DIR_TARGETS = [
 
 # Clients that keep their own files inside the skills root -> per-entry symlinks.
 ENTRY_TARGETS = [
-    ('WorkBuddy', '~/.workbuddy/skills', 'extra'),
+    ('WorkBuddy', '~/.workbuddy/skills'),
     #   .skill-list-cache.json 的 filePath 全在 ~/.workbuddy/skills/<name>/SKILL.md
     #   （397 条），没有任何 .agents 来源 —— 它不读共享根，必须单独挂；
     #   目录内另有 WorkBuddy 自写的 .*_migration.json，只能逐条目建链。
@@ -146,8 +146,6 @@ def link_entries(name, target_path, dry_run, purge_dangling, results):
 
 def main():
     ap = argparse.ArgumentParser(description='Link the shared skill pool into local AI clients.')
-    ap.add_argument('--group', choices=['all', 'extra', 'core'], default='all',
-                    help='all = every client (default); extra = only the later additions')
     ap.add_argument('--dry-run', action='store_true', help='report actions without touching the filesystem')
     ap.add_argument('--purge-dangling', action='store_true',
                     help='entries mode: delete symlinks inside the root whose target no longer exists')
@@ -155,18 +153,12 @@ def main():
 
     print('=== Universal Agent Skills Symlink Manager ===')
     print(f'Source: {SOURCE_ALL}')
-    print(f'Group : {args.group}' + ('  (dry run)' if args.dry_run else '') + '\n')
-
-    def selected(group):
-        return args.group == 'all' or group == args.group
 
     results = []
-    for name, path, group in DIR_TARGETS:
-        if selected(group):
-            link_dir(name, path, args.dry_run, results)
-    for name, path, group in ENTRY_TARGETS:
-        if selected(group):
-            link_entries(name, path, args.dry_run, args.purge_dangling, results)
+    for name, path in DIR_TARGETS:
+        link_dir(name, path, args.dry_run, results)
+    for name, path in ENTRY_TARGETS:
+        link_entries(name, path, args.dry_run, args.purge_dangling, results)
 
     print('\n--- Symlink Status Report ---')
     for name, path, mode, status in results:

@@ -28,13 +28,13 @@ jobs:
         run: git diff --exit-code -- docs/SKILLS_INDEX.md
       - name: license inventory is up to date
         run: |
-          python scripts/audit_licenses.py --json > /tmp/licenses.json
+          python scripts/audit.py --json > /tmp/licenses.json
           diff -u licenses.json /tmp/licenses.json
       - name: docs consistency
         run: python scripts/check_docs.py
       - name: markdown tables in generated matrix are current
         run: |
-          python scripts/audit_licenses.py --markdown > /tmp/matrix.md
+          python scripts/audit.py --markdown > /tmp/matrix.md
           diff -u docs/license-matrix.md /tmp/matrix.md
 
   readiness:
@@ -49,4 +49,4 @@ jobs:
       - name: prepublish scan
         run: python scripts/prepublish_scan.py --check
       - name: license audit
-        run: python scripts/audit_licenses.py --check
+        run: python scripts/audit.py --check

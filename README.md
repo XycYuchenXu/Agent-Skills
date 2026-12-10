@@ -64,7 +64,7 @@ python3 scripts/link_all_agents.py                # 3) 挂到本机各 Agent（�
 交互式挂载（菜单选择单个生态）：
 
 ```bash
-bash scripts/link_to_agents.sh     # 4) DSH / Qoder / Kimi / 豆包 / 编辑器 … 逐项选择
+bash scripts/link_all_agents.py     # 4) DSH / Qoder / Kimi / 豆包 / 编辑器 … 逐项选择
 ```
 
 > [!IMPORTANT]
@@ -153,7 +153,7 @@ DSH 原生读 `~/.agents/AGENTS.md`，无需挂载。证据与坑见 [docs/GLOBA
 
 ```bash
 python3 scripts/link_all_agents.py                  # 全量，幂等
-python3 scripts/link_all_agents.py --group extra    # 只补挂后加入的客户端
+python3 scripts/link_all_agents.py --dry-run       # 先看会动哪些目录，再实际执行
 python3 scripts/link_all_agents.py --dry-run        # 只报告，不动文件系统
 python3 scripts/link_all_agents.py --purge-dangling # entries 模式顺带清理断链
 ```
@@ -216,15 +216,15 @@ Agent Skills/
 ├── meta/                      # 独立元技能（不计入领域分类）：1 个技能
 │   └── skill-library-architecture/
 ├── all_skills/                # 生成物：扁平软链池（.gitignore）
-├── scripts/
+├── scripts/                   # 全部工具与用法见 scripts/README.md
 │   ├── rebuild_all_skills_and_index.py   # 池 + 索引
 │   ├── verify_skills.py                  # 严格校验
-│   ├── link_all_agents.py / .sh          # 客户端挂载
-│   ├── normalize_discovery.py            # 同名发现项去重
-│   ├── audit_provenance.py               # 来源分组
-│   ├── audit_licenses.py                 # 逐技能许可分类
+│   ├── link_all_agents.py                # 技能挂载
+│   ├── link_global_rules.py              # 全局规则挂载
+│   ├── audit.py                          # 许可 + 来源 + 合规门禁
 │   ├── prepublish_scan.py                # 开源前扫描
-│   └── check_docs.py                     # 文档一致性
+│   ├── check_docs.py                     # 文档一致性
+│   └── normalize_discovery.py            # 同名发现项去重（被 rebuild 调用）
 ├── docs/
 │   ├── SKILLS_INDEX.md        # 生成物：全量索引（CI 校验新鲜度）
 │   ├── THIRD_PARTY_NOTICES.md # 上游仓库、许可、逐技能归属
@@ -252,13 +252,13 @@ categories/07_Statistical_Computing_and_ML/statsmodels/
 
 ## <a id="verify"></a>🔍 校验与维护
 
+改完技能，按顺序跑这四条即可覆盖全部门禁（详细参数见 [scripts/README.md](scripts/README.md)）：
+
 ```bash
-python3 scripts/rebuild_all_skills_and_index.py   # 增删技能后重建软链与索引
+python3 scripts/rebuild_all_skills_and_index.py   # 增删技能后重建软链池与索引
 python3 scripts/verify_skills.py                  # 必须 108/108 通过
-python3 scripts/audit_provenance.py               # 抽查来源分组
-python3 scripts/audit_licenses.py                 # 逐技能许可分类（--json / --markdown / --check）
+python3 scripts/audit.py                          # 许可摘要；--json/--markdown 出产物，--check 做门禁
 python3 scripts/check_docs.py                     # 锚点、相对链接、表格、计数
-python3 scripts/prepublish_scan.py                # 个人信息 / 专有许可 / 疑似密钥
 ```
 
 <details>
@@ -306,11 +306,10 @@ python3 scripts/prepublish_scan.py                # 个人信息 / 专有许可 
 | [anti-defensive-writing](https://github.com/Kiterlin/anti-defensive-writing) | MIT | 1 | 去防御性写作 |
 | 本仓库原创 / 整理 | **CC BY-NC-SA 4.0** | 75 | 方法与流程类技能（含 `meta/`） |
 
-随时核对当前分组：
+随时核对当前分组（完整参数见 [scripts/README.md](scripts/README.md)）：
 
 ```bash
-python3 scripts/audit_provenance.py           # 全部按来源分组
-python3 scripts/audit_provenance.py --local   # 只看无上游声明的技能
+python3 scripts/audit.py --provenance           # 全部按来源分组
 ```
 
 ## <a id="license"></a>📜 许可
@@ -344,7 +343,7 @@ python3 scripts/audit_provenance.py --local   # 只看无上游声明的技能
 阻塞项与解除步骤见 **[docs/OPEN-SOURCE-READINESS.md](docs/OPEN-SOURCE-READINESS.md)**。
 
 ```bash
-python3 scripts/audit_licenses.py            # 许可分类摘要
+python3 scripts/audit.py            # 许可分类摘要
 python3 scripts/prepublish_scan.py           # 开源前扫描（BLOCK / WARN / INFO）
 python3 scripts/check_docs.py                # 文档一致性
 ```

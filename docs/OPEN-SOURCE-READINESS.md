@@ -26,7 +26,7 @@
 
 ## 3. 发布后维护
 
-- 增删技能：`rebuild` → `audit_licenses --json` → `--markdown` → `check_docs` → 提交。
+- 增删技能：`rebuild` → `audit --json` → `audit --markdown` → `check_docs` → 提交（全部工具说明见 scripts/README.md）。
 - 新增第三方内容：技能目录放 `LICENSE`/`NOTICE`，并在 `docs/THIRD_PARTY_NOTICES.md` 记一行；
   原许可不得被整仓许可替换。
 - 每季度跑一次 `python3 scripts/prepublish_scan.py`（个人信息、密钥、许可漂移）。

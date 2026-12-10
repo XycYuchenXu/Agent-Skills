@@ -51,8 +51,8 @@ tags: "tag1, tag2"
 ```bash
 python3 scripts/rebuild_all_skills_and_index.py        # 重建软链池与索引
 python3 scripts/verify_skills.py                       # 必须全量通过
-python3 scripts/audit_licenses.py --json > licenses.json
-python3 scripts/audit_licenses.py --markdown > docs/license-matrix.md
+python3 scripts/audit.py --json > licenses.json
+python3 scripts/audit.py --markdown > docs/license-matrix.md
 python3 scripts/check_docs.py                          # 锚点/链接/表格/计数
 python3 scripts/prepublish_scan.py                     # 个人信息、专有许可、疑似密钥
 ```

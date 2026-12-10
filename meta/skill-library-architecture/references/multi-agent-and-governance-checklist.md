@@ -52,10 +52,10 @@
 ```bash
 python3 scripts/rebuild_all_skills_and_index.py
 python3 scripts/link_all_agents.py --purge-dangling
-python3 scripts/audit_licenses.py --json > licenses.json
-python3 scripts/audit_licenses.py --markdown > docs/license-matrix.md
+python3 scripts/audit.py --json > licenses.json
+python3 scripts/audit.py --markdown > docs/license-matrix.md
 python3 scripts/verify_skills.py
 python3 scripts/check_docs.py
-python3 scripts/audit_licenses.py --check
+python3 scripts/audit.py --check
 python3 scripts/prepublish_scan.py --check
 ```

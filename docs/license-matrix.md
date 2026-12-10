@@ -1,6 +1,6 @@
 # 逐技能许可矩阵
 
-> 由 `scripts/audit_licenses.py --markdown` 生成，请勿手改；增删技能后重跑。
+> 由 `scripts/audit.py --markdown` 生成，请勿手改；增删技能后重跑。
 
 | 状态 | 数量 | 含义 |
 |:--|--:|:--|

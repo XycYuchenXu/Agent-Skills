@@ -1,5 +1,15 @@
 # 变更记录
 
+## 7.9 — 2026-12-10
+
+- **工具层合并与瘦身**：`audit_licenses.py` 与 `audit_provenance.py` 合并为单一入口 `audit.py`
+  （`--json` / `--markdown` / `--check` / `--provenance`），许可策略表与上游名单同处一文件；
+  三个脚本 514 行 → 1 个 312 行文件，输出逐字节不变。
+- **删除过时脚本**：`link_to_agents.sh`（交互式 shell 版挂载器，客户端名单已失效，与 `link_all_agents.py` 重复）。
+- **简化 CLI**：`link_all_agents.py` 去掉 `--group core|extra` 分组开关（当前只有 6 个挂载点，分组已无意义）。
+- **新增 `scripts/README.md`**：8 个脚本的用途、何时跑、CI 对应关系、典型流程与约定集中到一份文档，
+  README 的重复命令块收敛为一条流程 + 指向该文档。
+
 ## 7.8 — 2026-12
 
 - **第 8 类（基金与申报）深度去重、去专业化重构与逻辑升级**：
