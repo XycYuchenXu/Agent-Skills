@@ -1,56 +1,59 @@
 # 挂载点核查记录
 
 > 核查日期：**2026-12-10**。方法：逐个客户端解析其自有代码/状态，找出**真正被扫描**的技能根；
-> 目录存在与否不作为证据（旧版脚本自己会创建目录，所以「目录在」证明不了任何事）。
+> 目录存在与否不作为证据（旧脚本自己会创建目录，「目录在」证明不了任何事）。
+>
+> 两条规则：
+> 1. 有代码证据才挂；
+> 2. 客户端自己就读共享根 `~/.agents/skills` 的，**不再重复挂它的自有目录**，只在下表登记。
 
-## 1. 当前挂载（11 个，全部有代码证据）
+## 1. 当前挂载（6 个）
 
 | 模式 | 客户端 | 路径 | 证据 |
 |---|---|:--|:--|
-| `dir` | Claude Code | `~/.claude/skills` | Claude.app `join(homedir(), ".claude", "skills")`；另有项目级 `<proj>/.claude/skills` |
-| `dir` | OpenAI Codex | `~/.codex/skills` | CodexCLI 扫描脚本 `scan "<CODEX_HOME 或 ~/.codex>/skills" user` |
-| `dir` | 共享 agents 根 | `~/.agents/skills` | Codex 扫描 `$HOME/.agents/skills`；DSH `roots()` 的 user-agents；Kimi `USER_GENERIC_DIRS` |
-| `dir` | DSH CLI | `~/.dsh/skills` | `dsh-skill-filesystem` `roots()`：`<dshHome>/skills`，`dshHome` 默认 `~/.dsh` |
-| `dir` | Qoder IDE | `~/.qoder/skills` | `workbench.desktop.main.js`：`join(userHome, dataFolderName, "skills")`；项目级 `<folder>/.qoder/skills` |
-| `dir` | QoderWork | `~/.qoderwork/skills` | `constants: join(homedir(), ".qoderwork", ...)`；用户级唯一根 |
-| `dir` | Antigravity | `~/.gemini/config/skills` | 原生 `bin/language_server`：`~/.gemini/config/skills/<name>/`、`skills_paths`/`extra_skills_paths` |
-| `dir` | CodeBuddy CLI | `~/.codebuddy/skills` | WorkBuddy 监视列表含 `~/.codebuddy/skills/` |
-| `entries` | WorkBuddy | `~/.workbuddy/skills` | `.skill-list-cache.json` 的 `filePath` 指向其中 `SKILL.md`；目录内有自写 `.*_migration.json` |
-| `entries` | Kimi 桌面版 | `~/Library/Application Support/kimi-desktop/daimon-share/daimon/skills` | 运行时 `config.toml`：`extra_skill_dirs`；目录内 15 个内置技能 |
-| `entries` | Kimi Code CLI | `~/.kimi-code/skills` | `~/.kimi` 的 390 个技能于 2026-10-14 迁入；目录内有 `.system/` |
+| `dir` | 共享 agents 根 | `~/.agents/skills` | 见 §2，一处覆盖三个客户端 |
+| `dir` | Claude Code | `~/.claude/skills` | Claude.app `join(homedir(), ".claude", "skills")`；不读 `.agents` |
+| `dir` | Qoder IDE | `~/.qoder/skills` | `join(userHome, ".qoder", "skills")`；`.agents` 仅项目级 |
+| `dir` | QoderWork | `~/.qoderwork/skills` | `join(homedir(), ".qoderwork", "skills")`；不读 `.agents` |
+| `dir` | Antigravity | `~/.gemini/config/skills` | 原生 `language_server`：`~/.gemini/config/skills/<name>/`；`.agents` 仅 workspace 级 |
+| `entries` | WorkBuddy | `~/.workbuddy/skills` | `.skill-list-cache.json` 397 条 `filePath` 全在此目录，无 `.agents` 来源 |
 
-## 2. 2026-12-10 删除的挂载（18 个）
+## 2. 由共享根覆盖的客户端（不单独挂载，仅登记）
 
-| 路径 | 判定 | 依据 |
+| 客户端 | 自有目录（本机已有但不再挂） | 它怎么读共享根 |
+|---|:--|:--|
+| OpenAI Codex | `~/.codex/skills` | 扫描脚本：`scan "$HOME/.agents/skills" user`，先于 `CODEX_HOME/skills` |
+| DeepSeek Harness（原生 / TokenWorks / CLI） | `~/.dsh/skills` | `dsh-skill-filesystem` `roots()` 的 `user-agents` 根 |
+| Kimi（桌面版 / Kimi Code） | `…/kimi-desktop/daimon-share/daimon/skills`、`~/.kimi-code/skills` | `@moonshot-ai/agent-core`：`USER_GENERIC_DIRS = [".agents/skills"]`（user 级） |
+
+> 这三家都是「自有根 + 共享根」双根扫描。只挂共享根即可覆盖，且避免同一技能出现两份。
+> 如果哪天上游版本去掉了对 `.agents/skills` 的支持，把对应自有目录加回 §1 的表即可。
+
+## 3. 2026-12-10 删除的挂载（24 个）
+
+| 批次 | 路径 | 判定 |
 |---|---|---|
-| `~/.gemini/antigravity/skills` | 状态目录，非技能根 | Antigravity 技能逻辑在原生 `language_server`；Electron 壳 `skill` 命中 0 |
-| `~/.cursor/skills` | 未安装 / 无证据 | 目录只有旧脚本建的软链，无客户端代码 |
-| `~/.windsurf/skills` | 同上 | 同上 |
-| `~/.continue/skills` | 同上 | 同上 |
-| `~/.trae/skills` | 同上 | 同上 |
-| `~/.doubao/skills` | 无技能目录逻辑 | Doubao.app 的 Resources 全量检索 `skills` 命中 0 |
-| `~/Doubao/skills` | 同上 | 同上 |
-| `~/Library/Application Support/Doubao/skills` | 同上 | 同上 |
-| `~/.kimi/skills` | 已废弃的旧 home | 2026-10-14 迁移到 `~/.kimi-code`（`migration-report.json`：390 个技能） |
-| `~/.kimi-work/skills` | 仅产品命名 | `kimi-work` 只出现在 IPC 通道名，从不是路径段 |
-| `~/Library/Application Support/Kimi/skills` | 应用名不符 | Kimi 的 userData 是 `kimi-desktop`，无该目录引用 |
-| `~/Library/Application Support/kimi-desktop/skills` | 层级错误 | 真实根是 `daimon-share/daimon/skills` |
-| `~/Library/Application Support/Qoder/skills` | 无引用 | workbench 里 `Application Support` 只用于导入 Claude 配置 |
-| `~/Library/Application Support/QoderWork/skills` | 无引用 | QoderWork 只用 `homedir()/.qoderwork` |
-| `~/Library/Application Support/dsh-desktop/harness/skills` | 旧 home，重复 | DSH 家族统一读 `<home>/skills` 与 `~/.agents/skills`；已由后两者覆盖 |
-| `~/Library/Application Support/tokenworks-electron/dsh/skills` | 同上 | 同上 |
-| `~/.zcode/skills` | 未验证 | ZCode CLI 未安装、无扫描证据 |
-| `~/.copilot/skills` | 未验证 | 本机 Copilot 无技能根证据 |
+| 第一批（18 个） | `~/.gemini/antigravity/skills` | Antigravity 的状态目录，不是技能根（技能逻辑在原生 binary，Electron 壳里 `skill` 命中 0） |
+| | `~/.cursor/skills` `~/.windsurf/skills` `~/.continue/skills` `~/.trae/skills` | 本机未安装，只有旧脚本建的软链 |
+| | `~/.doubao/skills` `~/Doubao/skills` `AppSupport/Doubao/skills` | Doubao.app 全量检索 `skills` 命中 0 |
+| | `~/.kimi/skills` `~/.kimi-work/skills` `AppSupport/Kimi/skills` `AppSupport/kimi-desktop/skills` | 旧 home / 仅产品命名 / 层级错误 |
+| | `AppSupport/Qoder/skills` `AppSupport/QoderWork/skills` | 无任何引用 |
+| | `AppSupport/dsh-desktop/harness/skills` `AppSupport/tokenworks-electron/dsh/skills` | 旧 DSH home，已被 `.agents` 覆盖 |
+| | `~/.zcode/skills` `~/.copilot/skills` | 无扫描证据 |
+| 第二批（6 个，被共享根覆盖） | `~/.codex/skills` | 读 `.agents`，重复 |
+| | `~/.dsh/skills` | 读 `.agents`，重复 |
+| | `…/daimon-share/daimon/skills` | Kimi 读 `.agents`，重复；该目录留给 Kimi 自带技能 |
+| | `~/.kimi-code/skills` | Kimi 读 `.agents`，重复 |
+| | `~/.codebuddy/skills` | 只在 WorkBuddy 的监视白名单里出现，不是技能扫描根，未验证 |
 
-## 3. 有意不挂载
+## 4. 有意不挂载
 
-- **Qwen / 千问**：用户级没有技能根。App 自管 `…/Qianwen/qwen-agent/<instance>/skills`（云端清单 `.cloud-skills.json` 驱动），
-  另外会读项目级 `<cwd>/.qwen-agent/skills` 与 `<cwd>/skills`。要给它加技能，只能放进项目目录或走云端。
-- **Gemini.app**：没有默认技能目录，只认用户自己在设置里选的文件夹与内置插件（`BundledPlugins.bundle`）。
-- **客户端内部目录**：`~/.codex/vendor_imports/skills`、`~/.vscode/extensions/**/skills`、
-  `~/Library/Application Support/*/…/skills` 等，属于客户端自管，不干预。
+- **Qwen / 千问**：用户级没有技能根。App 自管 `…/Qianwen/qwen-agent/<instance>/skills`（云端清单 `.cloud-skills.json`），
+  另有项目级 `<cwd>/.qwen-agent/skills` 与 `<cwd>/skills`。要加技能只能放进项目目录或走云端。
+- **Gemini.app**：无默认技能目录，只认用户在设置里选的文件夹与内置插件。
+- **客户端内部目录**：`~/.codex/vendor_imports/skills`、`~/.vscode/extensions/**/skills` 等，属客户端自管。
 
-## 4. 维护
+## 5. 维护
 
-客户端升级可能改变扫描根。复核方法：在该客户端 bundle 里搜索 `SKILL.md`/`skills` 的**路径拼接**，
-只接受「代码里真的 join 出这个目录」的证据；确认后再改 `scripts/link_all_agents.py` 并更新本文件。
+客户端升级可能改变扫描根。复核方法：在其 bundle/二进制里搜 `SKILL.md`/`skills` 的**路径拼接**，
+只接受「代码里真的 join 出这个目录」的证据；确认后改 `scripts/link_all_agents.py` 并更新本文件。

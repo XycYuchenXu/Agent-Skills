@@ -104,7 +104,7 @@ flowchart LR
 
 ## <a id="mounts"></a>🔌 挂载覆盖
 
-`scripts/link_all_agents.py` 是唯一的挂载实现，**11 个挂载点**，两种模式：
+`scripts/link_all_agents.py` 是唯一的挂载实现，**6 个挂载点**，两种模式：
 
 | 模式 | 做法 | 用在 |
 |---|---|---|
@@ -118,25 +118,28 @@ flowchart LR
 
 > [!IMPORTANT]
 > 每个挂载点都要能在客户端自身代码里找到扫描证据，逐项核查记录见 [docs/MOUNTS.md](docs/MOUNTS.md)。
-> 2026-12-10 复核时删掉了 18 个「按命名习惯推测、代码里根本不存在」的路径（Cursor/Windsurf/Trae/
-> Continue、豆包、Kimi 旧目录、Application Support 下的同名猜测等）。
+> 2026-12-10 复核后从 30 个收敛到 6 个：删掉了 18 个「按命名推测、代码里根本不存在」的路径，
+> 以及 6 个「客户端自己就读共享根、重复挂载」的目录（Codex / DSH / Kimi / CodeBuddy）。
 
 <details>
-<summary><b>全部 11 个挂载点</b>（点击展开）</summary>
+<summary><b>全部 6 个挂载点 + 由共享根覆盖的客户端</b>（点击展开）</summary>
 
-| 模式 | 客户端 | 路径 | 客户端的扫描证据 |
+| 模式 | 客户端 | 路径 | 扫描证据 |
 |---|:--|:--|:--|
+| `dir` | 共享 agents 根 | `~/.agents/skills` | 一处覆盖 Codex / DSH / Kimi |
 | `dir` | Claude Code | `~/.claude/skills` | `join(homedir(), ".claude", "skills")` |
-| `dir` | OpenAI Codex | `~/.codex/skills` | `scan "<CODEX_HOME 或 ~/.codex>/skills" user` |
-| `dir` | 共享 agents 根 | `~/.agents/skills` | Codex / DSH / Kimi 均在 user 级扫描 |
-| `dir` | DSH CLI | `~/.dsh/skills` | `roots(): <dshHome>/skills` |
 | `dir` | Qoder IDE | `~/.qoder/skills` | `join(userHome, ".qoder", "skills")` |
 | `dir` | QoderWork | `~/.qoderwork/skills` | `join(homedir(), ".qoderwork", "skills")` |
 | `dir` | Antigravity | `~/.gemini/config/skills` | `language_server`: `~/.gemini/config/skills/<name>/` |
-| `dir` | CodeBuddy CLI | `~/.codebuddy/skills` | WorkBuddy 监视列表含该路径 |
-| `entries` | WorkBuddy | `~/.workbuddy/skills` | `.skill-list-cache.json` 记录其中 `SKILL.md` |
-| `entries` | Kimi 桌面版 | `~/Library/Application Support/kimi-desktop/daimon-share/daimon/skills` | `config.toml`: `extra_skill_dirs` |
-| `entries` | Kimi Code CLI | `~/.kimi-code/skills` | `~/.kimi` 的 390 个技能迁入此处 |
+| `entries` | WorkBuddy | `~/.workbuddy/skills` | `.skill-list-cache.json` 397 条记录全在此 |
+
+**不单独挂载**（它们自己就读共享根，重复挂会让同一技能出现两份）：
+
+| 客户端 | 自有目录（已存在，不再挂） |
+|:--|:--|
+| OpenAI Codex | `~/.codex/skills` |
+| DeepSeek Harness | `~/.dsh/skills` |
+| Kimi 桌面版 / Kimi Code | `…/daimon-share/daimon/skills`、`~/.kimi-code/skills` |
 
 </details>
 

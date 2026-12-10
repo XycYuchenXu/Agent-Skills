@@ -28,47 +28,38 @@ TS = time.strftime('%Y%m%d%H%M%S')
 
 # (label, path, group) -- group "extra" = clients added after the original rollout
 DIR_TARGETS = [
-    # 只挂载能在客户端自身代码/状态里找到扫描证据的目录（核查记录见 docs/MOUNTS.md，
-    # 核查日期 2026-12-10）。按客户端命名习惯推测、但代码里根本没有该路径的一律不挂。
-    ('Claude Code', '~/.claude/skills', 'core'),
-    #   Claude.app: join(homedir(), ".claude", "skills")，另有项目级 <proj>/.claude/skills
-
-    ('OpenAI Codex', '~/.codex/skills', 'core'),
-    #   CodexCLI 扫描脚本: scan "<CODEX_HOME 或 ~/.codex>/skills" user
-
+    # 规则一：能在客户端代码里找到扫描证据才挂（核查记录见 docs/MOUNTS.md，2026-12-10）。
+    # 规则二：客户端自己就读共享根 ~/.agents/skills 的，不再额外挂它的自有目录，
+    #         避免同一技能在客户端里出现两份；这些客户端只在下表注释与 docs/MOUNTS.md 里登记。
     ('Shared agents root', '~/.agents/skills', 'core'),
-    #   多客户端共用的 user 级根：Codex 扫描 $HOME/.agents/skills；DSH roots() 的
-    #   user-agents；Kimi agent-core 的 USER_GENERIC_DIRS
+    #   user 级共享根，已覆盖：OpenAI Codex（scan "$HOME/.agents/skills" user）、
+    #   DeepSeek Harness（roots() 的 user-agents）、Kimi（agent-core USER_GENERIC_DIRS）。
+    #   因此 ~/.codex/skills、~/.dsh/skills、Kimi 的 daimon-share/daimon/skills 与
+    #   ~/.kimi-code/skills 都不再单独挂载。
 
-    ('DSH CLI Default', '~/.dsh/skills', 'core'),
-    #   dsh-skill-filesystem roots(): <dshHome>/skills，dshHome 默认 ~/.dsh
+    ('Claude Code', '~/.claude/skills', 'core'),
+    #   Claude.app: join(homedir(), ".claude", "skills")；项目级 <proj>/.claude/skills。
+    #   Claude 不读 .agents，必须单独挂。
 
     ('Qoder IDE', '~/.qoder/skills', 'core'),
-    #   workbench: join(userHome, ".qoder", "skills")，另有项目级 <folder>/.qoder/skills
+    #   workbench: join(userHome, ".qoder", "skills")；项目级 <folder>/.qoder/skills。
+    #   Qoder 对 .agents 只在项目级生效，user 级自有根仍需挂。
+
     ('QoderWork', '~/.qoderwork/skills', 'core'),
-    #   constants: join(homedir(), ".qoderwork", "skills")，用户级唯一根
+    #   constants: join(homedir(), ".qoderwork", "skills")；用户级唯一根，不读 .agents。
 
     ('Antigravity', '~/.gemini/config/skills', 'core'),
-    #   技能逻辑在原生 bin/language_server（不在 Electron 壳里）：
-    #   "~/.gemini/config/skills/<name>/" 加可配置 skills_paths / extra_skills_paths。
-    #   Gemini.app 本身没有默认技能目录（只认用户自选文件夹与内置插件）。
-
-    ('CodeBuddy CLI', '~/.codebuddy/skills', 'extra'),
-    #   WorkBuddy 的监视列表直接包含 ~/.codebuddy/skills/
+    #   原生 language_server: "~/.gemini/config/skills/<name>/" 加 skills_paths 配置；
+    #   它对 .agents 只在 workspace 级生效，user 级要单独挂。
+    #   注意 Gemini.app 本身没有默认技能目录（只认用户自选文件夹与内置插件）。
 ]
 
 # Clients that keep their own files inside the skills root -> per-entry symlinks.
 ENTRY_TARGETS = [
     ('WorkBuddy', '~/.workbuddy/skills', 'extra'),
-    #   .skill-list-cache.json 的 filePath 即 ~/.workbuddy/skills/<name>/SKILL.md；
-    #   目录内另有 WorkBuddy 自写的 .*_migration.json，必须保留
-
-    ('Kimi Desktop', '~/Library/Application Support/kimi-desktop/daimon-share/daimon/skills', 'extra'),
-    #   运行时 config.toml: extra_skill_dirs = [".../daimon-share/daimon/skills"]；
-    #   该目录含 15 个内置技能与 .daimon-managed-builtin-skills.json，只能逐条目挂载
-
-    ('Kimi Code CLI', '~/.kimi-code/skills', 'extra'),
-    #   ~/.kimi 的 390 个技能于 2026-10-14 迁入此处；目录内有 .system/（CLI 自带系统技能）
+    #   .skill-list-cache.json 的 filePath 全在 ~/.workbuddy/skills/<name>/SKILL.md
+    #   （397 条），没有任何 .agents 来源 —— 它不读共享根，必须单独挂；
+    #   目录内另有 WorkBuddy 自写的 .*_migration.json，只能逐条目建链。
 ]
 
 
