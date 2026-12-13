@@ -11,7 +11,7 @@ Two mounting modes:
            .*_migration.json markers there; Kimi Code keeps a real .system/).
 
 Usage:
-  python3 link_all_agents.py [--dry-run] [--purge-dangling]
+  python3 link_all_agents.py [--target shared] [--dry-run] [--purge-dangling]
 """
 import argparse
 import os
@@ -20,9 +20,13 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 from normalize_discovery import POOL, sources, conflicts
 
-SOURCE_ALL = str(POOL)
+# Stable CLI names, independent of display labels.
+TARGETS = {
+    'shared': 'Shared agents root', 'claude': 'Claude Code',
+    'qoder': 'Qoder IDE', 'qoderwork': 'QoderWork',
+    'antigravity': 'Antigravity', 'workbuddy': 'WorkBuddy',
+}
 
-# (label, path, group) -- group "extra" = clients added after the original rollout
 DIR_TARGETS = [
     # 规则一：能在客户端代码里找到扫描证据才挂（核查记录见 docs/MOUNTS.md，2026-12-10）。
     # 规则二：客户端自己就读共享根 ~/.agents/skills 的，不再额外挂它的自有目录，
@@ -59,16 +63,20 @@ ENTRY_TARGETS = [
 ]
 
 
-def plan(purge):
+def plan(purge, selected):
     skills = sources()
     blocked = conflicts(skills)
     missing = [name for name in skills if not (POOL / name).is_symlink()]
     if blocked or missing:
         raise SystemExit(f"Rebuild or reconcile pool first: {blocked + missing}")
-    for label, raw in DIR_TARGETS:
-        yield label, Path(raw).expanduser(), POOL
-    for label, raw in ENTRY_TARGETS:
+    for label, raw in DIR_TARGETS + ENTRY_TARGETS:
+        if label not in selected:
+            continue
         root = Path(raw).expanduser()
+        # Leave client-owned directories intact, even if initially empty.
+        if (label, raw) in DIR_TARGETS and (root.is_symlink() or not root.exists()):
+            yield label, root, POOL
+            continue
         if root.is_symlink() or (root.exists() and not root.is_dir()):
             raise SystemExit(f"Expected a client-owned directory: {raw}")
         for name in skills:
@@ -86,9 +94,12 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--purge-dangling', action='store_true',
                     help='Remove only broken entries pointing to this pool by name')
+    ap.add_argument('--target', action='append', choices=TARGETS,
+                    help='Mount only this target (repeatable, default: all six)')
     args = ap.parse_args()
+    selected = {TARGETS[key] for key in args.target or TARGETS}
     changes, blocked = [], []
-    for label, dst, src in plan(args.purge_dangling):
+    for label, dst, src in plan(args.purge_dangling, selected):
         if src is not None and dst.is_symlink() and os.readlink(dst) == str(src):
             continue
         if src is not None and os.path.lexists(dst):
@@ -106,8 +117,8 @@ def main():
                     dst.unlink()
             else:
                 dst.parent.mkdir(parents=True, exist_ok=True)
-                dst.symlink_to(src)
-    print(f"{len(DIR_TARGETS)+len(ENTRY_TARGETS)} targets, {len(changes)} changes"
+                dst.symlink_to(src, target_is_directory=True)
+    print(f"{len(selected)} targets, {len(changes)} changes"
           + (" (preview)" if args.dry_run else ""))
 
 

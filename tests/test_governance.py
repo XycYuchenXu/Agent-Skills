@@ -103,6 +103,24 @@ class Governance(unittest.TestCase):
         self.call(RULES)
         self.assertEqual(state, self.snapshot())
 
+    def test_existing_shared_directory(self):
+        root = self.home / '.agents' / 'skills'
+        root.mkdir(parents=True)
+        (root / 'personal').mkdir()
+        (root / 'demo').mkdir()
+        state = self.snapshot()
+        args = ('--target', 'shared', '--target', 'claude')
+        self.call(LINK, *args, fails=True)
+        self.assertEqual(state, self.snapshot())
+        (root / 'demo').rmdir()
+        self.call(LINK, *args)
+        self.assertTrue((root / 'personal').is_dir())
+        self.assertFalse(root.is_symlink())
+        self.assertEqual((root / 'demo').resolve(), self.skill)
+        self.assertEqual((self.home / '.claude/skills').resolve(), self.pool)
+        self.assertFalse((self.home / '.workbuddy').exists())
+        self.assertIn('0 changes', self.call(LINK, *args))
+
     def test_unknown_content(self):
         folder = self.home / '.agents'
         folder.mkdir()

@@ -1,9 +1,42 @@
 # ── 生成物（由 scripts/ 重建，不纳入版本控制）────────────────────────
-all_skills/
+/all_skills/
 
-# ── 上游大体积测试基准（27 MB 模型响应快照，两份副本都不入库）──────
-# 恢复方式见 categories/*/gstack*/.../test/fixtures/README.md
-**/security-bench-haiku-responses.json
+# 本地交接、编辑器恢复文件和运行缓存
+/.ai/state/
+*.tmp
+*.rej
+*.log
+*.temp
+Thumbs.db
+Desktop.ini
+.~lock.*#
+~$*
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+
+# R / RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+
+# TeX 中间文件。保留源文件、参考文献和有意发布的 PDF。
+*.aux
+*.synctex.gz
+*.synctex(busy)
+*.fls
+*.fdb_latexmk
+*.blg
+*.bcf
+*.run.xml
+*.toc
+*.nav
+*.snm
+*.vrb
+*.xdv
 
 # ── 备份与临时文件 ────────────────────────────────────────────────
 backups/
@@ -57,3 +90,11 @@ yarn-error.log*
 *.pem
 *.key
 credentials.json
+*.p12
+*.pfx
+*.keychain-db
+.npmrc
+.netrc
+secrets.json
+token.json
+service-account*.json

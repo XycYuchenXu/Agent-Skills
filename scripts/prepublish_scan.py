@@ -34,7 +34,8 @@ EMAIL_ALLOW = {
     "support@softconf.com",
 }
 TEXT_EXT = {".md", ".txt", ".json", ".yaml", ".yml", ".py", ".sh", ".js", ".mjs", ".ts",
-            ".tex", ".sty", ".bst", ".cfg", ".toml", ".cff", ".example", ".csv", ".html"}
+            ".tex", ".sty", ".bst", ".cfg", ".toml", ".cff", ".example", ".csv", ".html",
+            ".ps1", ".do", ".lua", ".bib", ".mplstyle"}
 
 blockers = []
 warnings = []

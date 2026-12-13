@@ -12,8 +12,8 @@
 | `audit.py` | 许可 + 来源 + 合规三合一（见 §2） | 改许可/来源/新增第三方内容后 | 是 |
 | `check_docs.py` | 文档一致性：锚点、相对链接、表格、分类计数、归属覆盖 | 改文档后 | 是 |
 | `prepublish_scan.py` | 开源前扫描：个人信息、邮箱、专有许可、疑似密钥、大文件 | 对外发布前 | 建议 |
-| `link_all_agents.py` | 把技能池挂到各客户端 skills 目录（`dir` / `entries` 两种模式） | 换机器、加客户端、改挂载表后 | — |
-| `link_global_rules.py` | 把 `~/.agents/AGENTS.md` 挂到各客户端全局规则位置 | 换机器、改协议后 | — |
+| `link_all_agents.py` | 把技能池挂到各客户端 skills 目录（`dir` / `entries` 两种模式） | 换机器、加客户端、改挂载表后 | 隔离测试 |
+| `link_global_rules.py` | 把 `~/.agents/AGENTS.md` 挂到各客户端全局规则位置 | 换机器、改协议后 | 隔离测试 |
 | `normalize_discovery.py` | 只读列出池冲突、缺链和原生重名，不改变共享源 | 诊断时 | — |
 
 ## 2. `audit.py` 三个视角
@@ -46,9 +46,11 @@ python3 scripts/audit.py --markdown > docs/license-matrix.md
 python3 scripts/verify_skills.py && python3 scripts/check_docs.py
 
 # 换机器 / 新增客户端
-python3 scripts/link_all_agents.py --dry-run    # 先看会动哪些目录
-python3 scripts/link_all_agents.py
-python3 scripts/link_global_rules.py
+python3 scripts/link_all_agents.py --target shared --dry-run
+python3 scripts/link_all_agents.py --target shared
+# 可重复指定 --target，不指定时选全部六项。已有实体目录逐项挂载。
+# 全局协议选装，预览后再决定是否应用
+python3 scripts/link_global_rules.py --dry-run
 
 # 对外发布前
 python3 scripts/prepublish_scan.py --check

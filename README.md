@@ -8,7 +8,7 @@
 [![Skills](https://img.shields.io/badge/skills-108-4f8cff?style=flat-square)](#categories)
 [![Categories](https://img.shields.io/badge/categories-10%2Bmeta-7c5cff?style=flat-square)](#categories)
 [![Verified](https://img.shields.io/badge/frontmatter-108%2F108%20passing-2ecc71?style=flat-square)](#verify)
-[![Mounts](https://img.shields.io/badge/mount_points-30-ff9f43?style=flat-square)](#mounts)
+[![Mounts](https://img.shields.io/badge/mount_points-6-ff9f43?style=flat-square)](#mounts)
 [![Metadata](https://img.shields.io/badge/metadata-~27.0%20KB-e67e22?style=flat-square)](#why)
 [![Python](https://img.shields.io/badge/python-3.9%E2%80%943.13-3776ab?style=flat-square&logo=python&logoColor=white)](#quickstart)
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](LICENSE)
@@ -56,20 +56,23 @@
 git clone https://github.com/XycYuchenXu/Agent-Skills.git "Agent Skills"
 cd "Agent Skills"
 
-python3 scripts/rebuild_all_skills_and_index.py   # 1) 生成软链池 + 索引
-python3 scripts/verify_skills.py                  # 2) 校验（应 108/108 通过）
-python3 scripts/link_all_agents.py                # 3) 挂到本机各 Agent（幂等）
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/rebuild_all_skills_and_index.py
+python scripts/verify_skills.py
+python scripts/link_all_agents.py --target shared --dry-run
+python scripts/link_all_agents.py --target shared
 ```
 
-预览挂载和核验规则链接
+以上命令适用于支持目录软链的 macOS / Linux 环境。下载源码 ZIP 后解压并进入仓库根，从创建虚拟环境开始即可。Python 依赖用于技能库管理，具体技能的 R、TeX、模型或服务依赖见各自说明。
 
-```bash
-python3 scripts/link_all_agents.py --dry-run
-python3 scripts/link_global_rules.py --check
-```
+`shared` 挂到 `~/.agents/skills`，供 Codex 等读取。安装后新开会话，检查技能列表中是否有 `skill-library-architecture` 和 `citation-verifier`。已有实体目录时逐项建链，遇到同名冲突保留原文件并停止，先核对来源。仓库需保留在原位置，移动前先核对并解除指向旧位置的挂载。更新后重新运行重建、校验和所选挂载命令。
+
+可重复指定 `--target`，可选值见 `--help`。省略时按兼容模式配置六个挂载点。全局协议单独选装，先阅读 [模板](templates/AGENTS.md) 和 [规则说明](docs/GLOBAL-RULES.md)，按需运行 `python scripts/link_global_rules.py --dry-run`。
 
 > [!IMPORTANT]
-> 客户端解析 frontmatter 失败时**不会报错，只会静默丢弃整个技能**。
+> 部分客户端会静默跳过 frontmatter 无法解析的技能。
 > 重复键、双引号内裸引号、`\C` 这类非法转义都会让技能消失——提交前务必跑 `verify_skills.py`。
 
 <details>
@@ -97,8 +100,8 @@ flowchart LR
     M --> S
     S -->|rebuild| A
     S -->|rebuild| I
-    A -->|"dir × 28"| D1["Claude Code · Codex · DSH<br/>Qoder · Kimi · Cursor · ZCode …"]
-    A -->|"entries × 2"| D2["WorkBuddy · Kimi Code<br/>（自带状态文件的客户端）"]
+    A -->|"dir × 5"| D1["共享根 · Claude Code<br/>Qoder IDE · QoderWork · Antigravity"]
+    A -->|"entries × 1"| D2["WorkBuddy"]
 ```
 
 `categories/`（领域技能）与 `meta/`（独立元技能）是手写源；`all_skills/` 是生成物，客户端只需把自己的 skills 目录指向它。
@@ -109,8 +112,8 @@ flowchart LR
 
 | 模式 | 做法 | 用在 |
 |---|---|---|
-| `dir` | 把 `<root>` 整体软链到 `all_skills/` | 客户端把该目录当作纯技能目录 |
-| `entries` | 在 `<root>` 内逐技能建软链，目录里其余文件原样保留 | 客户端在 skills 目录内保存自身状态 |
+| `dir` | 把 `<root>` 整体软链到 `all_skills/` | 目标目录尚不存在且允许整目录挂载 |
+| `entries` | 在 `<root>` 内逐技能建软链，目录里其余文件原样保留 | WorkBuddy 或已有的实体目录 |
 
 > [!NOTE]
 > `entries` 不是可选项：WorkBuddy 会往 `~/.workbuddy/skills/` 写 `.*_migration.json`，Kimi 桌面版在
@@ -336,12 +339,12 @@ python3 scripts/audit.py --provenance           # 全部按来源分组
 | 原创技能 | 75 个，按 CC BY-NC-SA 4.0 |
 | 第三方技能 | 33 个：MIT / Apache-2.0 / CC BY 4.0 / CC BY-NC-SA 4.0，逐个保留原许可 |
 | 专有许可 | **0** |
-| 个人信息 | **0**（他人路径已替换为公开 DOI） |
+| 隐私检查 | 发布前运行扫描，另行复查新增内容及二进制文件 |
 | 工程就绪 | 许可清单、扫描器、CI、治理文件、引用信息均已就位 |
 
 **已公开发布**：<https://github.com/XycYuchenXu/Agent-Skills>（默认分支 `main`，公开历史从单一起点开始，
 提交者使用 GitHub noreply 邮箱）。逐技能状态见 [docs/license-matrix.md](docs/license-matrix.md)
-（由 [licenses.json](licenses.json) 生成），第三方归属见 [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md)。
+（与 [licenses.json](licenses.json) 均由 audit.py 生成），第三方归属见 [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md)。
 
 发布后维护（完整工具链见 [scripts/README.md](scripts/README.md)）：
 
@@ -385,7 +388,7 @@ python3 scripts/audit.py --provenance           # 全部按来源分组
 
 <div align="center">
 
-**108 skills (107 in 10 categories + 1 standalone meta) · 30 mount points · verified 108/108**
+**108 skills (107 in 10 categories + 1 standalone meta) · 6 mount points · verified 108/108**
 
 本仓库的分类体系、去重与维护脚本由维护者编写；技能内容的知识产权归各上游作者所有。
 
