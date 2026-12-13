@@ -5,7 +5,7 @@
 - 仓库：<https://github.com/WUBING2023/PaperSpine>
 - 路径：`src/scripts/`（52 个文件，约 1.3 MB）
 - 许可：**MIT**，Copyright (c) 2026 PaperSpine contributors，全文见 [`LICENSE-PaperSpine.txt`](LICENSE-PaperSpine.txt)
-- 引入时间：2026-12-10，逐字复制，未做修改
+- 引入时间：2026-12-10。2026-12-13 本地修改 `structured_review.py`，标明只生成了提示文件并约束缺失回执的处理。
 
 ## 为什么随技能分发
 

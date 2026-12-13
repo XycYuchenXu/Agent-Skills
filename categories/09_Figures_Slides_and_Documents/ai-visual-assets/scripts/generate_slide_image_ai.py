@@ -20,13 +20,13 @@ Requirements:
 
 Usage:
     # Full slide for PDF workflow
-    python generate_slide_image_ai.py "Title: Introduction to ML\nKey points: supervised learning, neural networks" -o slide_01.png
+    python generate_slide_image_ai.py --allow-remote "Title: Introduction to ML\nKey points: supervised learning, neural networks" -o slide_01.png
     
     # Visual only for PPT workflow
-    python generate_slide_image_ai.py "Neural network architecture diagram" -o figure.png --visual-only
+    python generate_slide_image_ai.py --allow-remote "Neural network architecture diagram" -o figure.png --visual-only
     
     # With reference images attached
-    python generate_slide_image_ai.py "Create a slide explaining this chart" -o slide.png --attach chart.png --attach logo.png
+    python generate_slide_image_ai.py --allow-remote "Create a slide explaining this chart" -o slide.png --attach chart.png --attach logo.png
 """
 
 import argparse
@@ -144,7 +144,7 @@ STYLE:
 - Corporate/academic level of polish
 """
     
-    def __init__(self, api_key: Optional[str] = None, verbose: bool = False):
+    def __init__(self, api_key: Optional[str] = None, verbose: bool = False, *, allow_remote: bool = False):
         """
         Initialize the generator.
         
@@ -152,6 +152,8 @@ STYLE:
             api_key: OpenRouter API key (or use OPENROUTER_API_KEY env var)
             verbose: Print detailed progress information
         """
+        if not allow_remote:
+            raise PermissionError("OpenRouter generation requires explicit authorization")
         self.api_key = api_key or os.getenv("OPENROUTER_API_KEY")
         
         if not self.api_key:
@@ -659,25 +661,26 @@ Generate a high-quality {'visual/figure' if visual_only else 'presentation slide
 def main():
     """Command-line interface."""
     parser = argparse.ArgumentParser(
+        allow_abbrev=False,
         description="Generate presentation slides or visuals using Nano Banana Pro AI",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
   # Generate a full slide (for PDF workflow)
-  python generate_slide_image_ai.py "Title: Machine Learning Basics\\nKey points: supervised learning, neural networks, deep learning" -o slide_01.png
+  python generate_slide_image_ai.py --allow-remote "Title: Machine Learning Basics\\nKey points: supervised learning, neural networks, deep learning" -o slide_01.png
   
   # Generate just a visual/figure (for PPT workflow)
-  python generate_slide_image_ai.py "Neural network architecture diagram with input, hidden, and output layers" -o figure.png --visual-only
+  python generate_slide_image_ai.py --allow-remote "Neural network architecture diagram with input, hidden, and output layers" -o figure.png --visual-only
   
   # With reference images attached (Nano Banana Pro will see these)
-  python generate_slide_image_ai.py "Create a slide explaining this chart with key insights" -o slide.png --attach chart.png
-  python generate_slide_image_ai.py "Combine these images into a comparison slide" -o compare.png --attach before.png --attach after.png
+  python generate_slide_image_ai.py --allow-remote "Create a slide explaining this chart with key insights" -o slide.png --attach chart.png
+  python generate_slide_image_ai.py --allow-remote "Combine these images into a comparison slide" -o compare.png --attach before.png --attach after.png
   
   # With custom iterations
-  python generate_slide_image_ai.py "Title slide for AI Conference 2025" -o title.png --iterations 2
+  python generate_slide_image_ai.py --allow-remote "Title slide for AI Conference 2025" -o title.png --iterations 2
   
   # Verbose output
-  python generate_slide_image_ai.py "Data flow diagram" -o flow.png -v
+  python generate_slide_image_ai.py --allow-remote "Data flow diagram" -o flow.png -v
 
 Environment:
   OPENROUTER_API_KEY    OpenRouter API key (required)
@@ -695,7 +698,11 @@ Environment:
     parser.add_argument("--api-key", help="OpenRouter API key (or set OPENROUTER_API_KEY)")
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
     
+    parser.add_argument("--allow-remote", action="store_true",
+                        help="Authorize OpenRouter processing of this prompt and any attachments")
     args = parser.parse_args()
+    if not args.allow_remote:
+        parser.error("OpenRouter requires --allow-remote for this material")
     
     api_key = args.api_key or os.getenv("OPENROUTER_API_KEY")
     if not api_key:
@@ -716,7 +723,7 @@ Environment:
                 sys.exit(1)
     
     try:
-        generator = SlideImageGenerator(api_key=api_key, verbose=args.verbose)
+        generator = SlideImageGenerator(api_key=api_key, verbose=args.verbose, allow_remote=args.allow_remote)
         results = generator.generate_slide(
             user_prompt=args.prompt,
             output_path=args.output,

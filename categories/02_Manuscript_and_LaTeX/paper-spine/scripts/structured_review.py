@@ -652,6 +652,11 @@ def dispatch_review(out_dir: Path, manuscript_path: Path,
         for s in sections
     )
 
+    receipt_policy = (
+        "Record only host-provided tool receipt IDs and measured token/time usage. "
+        "Mark missing fields unavailable. Never invent values or certify a review "
+        "when required evidence is missing. "
+    )
     reviewer_configs = [
         {
             "file": "methods_reviewer.md",
@@ -732,7 +737,7 @@ def dispatch_review(out_dir: Path, manuscript_path: Path,
             f"1. Score each rubric dimension (1-5) with a brief justification.\n"
             f"2. For every finding, record an exact page/line/paragraph/figure/table locator, "
             f"a short manuscript quote, and the manuscript SHA-256 from review_plan.json.\n"
-            f"3. Record the read/locate/annotate/search tool receipt IDs and actual token/time usage. "
+            f"3. For reading, locating, annotation and search, keep the actual evidence. {receipt_policy}"
             f"A global absence claim needs its searched scope and terms.\n"
             f"4. Keep external literature evidence separate. `provider_failure` and `no_hit` are "
             f"different states and neither proves that prior work is absent.\n"
@@ -762,6 +767,7 @@ def dispatch_review(out_dir: Path, manuscript_path: Path,
             "Read `review_plan.json` first. Every comment must retain an exact manuscript locator "
             "and quote. Every external assertion must retain provider, query, status, record ID/URL, "
             "and tool receipt. A provider failure is degraded coverage, not a no-hit result. "
+            f"{receipt_policy}"
             "Write an independent review plus a JSON finding fragment; do not synthesize other reviewers.\n"
         )
         (prompts_dir / filename).write_text(extra_prompt, encoding="utf-8")
@@ -788,7 +794,8 @@ def dispatch_review(out_dir: Path, manuscript_path: Path,
     (prompts_dir / "dispatch.md").write_text(dispatch_md, encoding="utf-8")
 
     return {
-        "status": "dispatched",
+        "status": "prompts_prepared",
+        "reviewers_launched": False,
         "prompts_dir": str(prompts_dir.relative_to(out_dir)),
         "review_plan": str(review_plan_path.relative_to(out_dir)),
         "files": file_list,

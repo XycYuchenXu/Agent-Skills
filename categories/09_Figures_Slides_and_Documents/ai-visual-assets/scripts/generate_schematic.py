@@ -10,13 +10,13 @@ Quality review: Uses Gemini 3.1 Pro Preview for professional scientific evaluati
 
 Usage:
     # Generate for journal paper (highest quality threshold)
-    python generate_schematic.py "CONSORT flowchart" -o flowchart.png --doc-type journal
+    python generate_schematic.py --allow-remote "CONSORT flowchart" -o flowchart.png --doc-type journal
     
     # Generate for presentation (lower threshold, faster)
-    python generate_schematic.py "Transformer architecture" -o transformer.png --doc-type presentation
+    python generate_schematic.py --allow-remote "Transformer architecture" -o transformer.png --doc-type presentation
     
     # Generate for poster
-    python generate_schematic.py "MAPK signaling pathway" -o pathway.png --doc-type poster
+    python generate_schematic.py --allow-remote "MAPK signaling pathway" -o pathway.png --doc-type poster
 """
 
 import argparse
@@ -29,6 +29,7 @@ from pathlib import Path
 def main():
     """Command-line interface."""
     parser = argparse.ArgumentParser(
+        allow_abbrev=False,
         description="Generate scientific schematics using AI with smart iterative refinement",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
@@ -53,19 +54,19 @@ Document Types (quality thresholds):
 
 Examples:
   # Generate for journal paper (strict quality)
-  python generate_schematic.py "CONSORT participant flow" -o flowchart.png --doc-type journal
+  python generate_schematic.py --allow-remote "CONSORT participant flow" -o flowchart.png --doc-type journal
   
   # Generate for poster (moderate quality)
-  python generate_schematic.py "Transformer architecture" -o arch.png --doc-type poster
+  python generate_schematic.py --allow-remote "Transformer architecture" -o arch.png --doc-type poster
   
   # Generate for slides (faster, lower threshold)
-  python generate_schematic.py "System diagram" -o system.png --doc-type presentation
+  python generate_schematic.py --allow-remote "System diagram" -o system.png --doc-type presentation
   
   # Custom max iterations
-  python generate_schematic.py "Complex pathway" -o pathway.png --iterations 2
+  python generate_schematic.py --allow-remote "Complex pathway" -o pathway.png --iterations 2
   
   # Verbose output
-  python generate_schematic.py "Circuit diagram" -o circuit.png -v
+  python generate_schematic.py --allow-remote "Circuit diagram" -o circuit.png -v
 
 Environment Variables:
   OPENROUTER_API_KEY    Required for AI generation
@@ -87,7 +88,11 @@ Environment Variables:
     parser.add_argument("-v", "--verbose", action="store_true",
                        help="Verbose output")
     
+    parser.add_argument("--allow-remote", action="store_true",
+                        help="Authorize OpenRouter processing of this prompt and any attachments")
     args = parser.parse_args()
+    if not args.allow_remote:
+        parser.error("OpenRouter requires --allow-remote for this material")
     
     # Check for API key
     api_key = args.api_key or os.getenv("OPENROUTER_API_KEY")
@@ -109,7 +114,7 @@ Environment Variables:
         sys.exit(1)
     
     # Build command
-    cmd = [sys.executable, str(ai_script), args.prompt, "-o", args.output]
+    cmd = [sys.executable, str(ai_script), "--allow-remote", args.prompt, "-o", args.output]
     
     if args.doc_type != "default":
         cmd.extend(["--doc-type", args.doc_type])

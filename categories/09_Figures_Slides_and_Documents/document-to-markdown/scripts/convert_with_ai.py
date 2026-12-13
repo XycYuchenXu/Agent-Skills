@@ -10,8 +10,6 @@ import argparse
 import os
 import sys
 from pathlib import Path
-from markitdown import MarkItDown
-from openai import OpenAI
 
 
 # Predefined prompts for different use cases
@@ -23,7 +21,9 @@ Analyze this scientific image or diagram. Provide:
 3. Axes labels, legends, and scales
 4. Notable features or findings
 5. Scientific context and significance
-Be precise, technical, and detailed.
+Transcribe visible labels and numbers first. Mark unreadable text as [unclear].
+Separate observations from a labeled Interpretation section. Do not infer
+unshown values, causal effects or significance from appearance alone.
     """.strip(),
     
     'presentation': """
@@ -73,7 +73,8 @@ def convert_with_ai(
     api_key: str,
     model: str = "anthropic/claude-opus-4.5",
     prompt_type: str = "general",
-    custom_prompt: str = None
+    custom_prompt: str = None,
+    *, allow_remote: bool = False
 ) -> bool:
     """
     Convert a file to Markdown with AI image descriptions.
@@ -85,11 +86,17 @@ def convert_with_ai(
         model: Model name (default: anthropic/claude-opus-4.5)
         prompt_type: Type of prompt to use
         custom_prompt: Custom prompt (overrides prompt_type)
+        allow_remote: Material is authorized for processing via OpenRouter.
         
     Returns:
         True if successful, False otherwise
     """
+    if not allow_remote:
+        raise PermissionError("OpenRouter conversion requires explicit authorization")
     try:
+        from markitdown import MarkItDown
+        from openai import OpenAI
+
         # Initialize OpenRouter client (OpenAI-compatible)
         client = OpenAI(
             api_key=api_key,
@@ -139,6 +146,7 @@ def convert_with_ai(
 
 def main():
     parser = argparse.ArgumentParser(
+        allow_abbrev=False,
         description="Convert documents to Markdown with AI-enhanced image descriptions",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=f"""
@@ -151,17 +159,17 @@ Available prompt types:
 
 Examples:
   # Convert a scientific paper
-  python convert_with_ai.py paper.pdf output.md --prompt-type scientific
+  python convert_with_ai.py --allow-remote paper.pdf output.md --prompt-type scientific
   
   # Convert a presentation with custom model
-  python convert_with_ai.py slides.pptx slides.md --model anthropic/claude-opus-4.5 --prompt-type presentation
+  python convert_with_ai.py --allow-remote slides.pptx slides.md --model anthropic/claude-opus-4.5 --prompt-type presentation
   
   # Use custom prompt with advanced vision model
-  python convert_with_ai.py diagram.png diagram.md --model anthropic/claude-opus-4.5 --custom-prompt "Describe this technical diagram"
+  python convert_with_ai.py --allow-remote diagram.png diagram.md --model anthropic/claude-opus-4.5 --custom-prompt "Describe this technical diagram"
   
   # Set API key via environment variable
   export OPENROUTER_API_KEY="sk-or-v1-..."
-  python convert_with_ai.py image.jpg image.md
+  python convert_with_ai.py --allow-remote image.jpg image.md
 
 Environment Variables:
   OPENROUTER_API_KEY    OpenRouter API key (required if not passed via --api-key)
@@ -172,8 +180,8 @@ Popular Models (use with --model):
         """
     )
     
-    parser.add_argument('input', type=Path, help='Input file')
-    parser.add_argument('output', type=Path, help='Output Markdown file')
+    parser.add_argument('input', nargs='?', type=Path, help='Input file')
+    parser.add_argument('output', nargs='?', type=Path, help='Output Markdown file')
     parser.add_argument(
         '--api-key', '-k',
         help='OpenRouter API key (or set OPENROUTER_API_KEY env var)'
@@ -199,6 +207,8 @@ Popular Models (use with --model):
         help='List available prompt types and exit'
     )
     
+    parser.add_argument('--allow-remote', action='store_true',
+                        help='Authorize sending document content to OpenRouter')
     args = parser.parse_args()
     
     # List prompts and exit
@@ -210,6 +220,10 @@ Popular Models (use with --model):
             print("\n" + "="*60 + "\n")
         sys.exit(0)
     
+    if not args.input or not args.output:
+        parser.error("input and output are required for conversion")
+    if not args.allow_remote:
+        parser.error("Use local extraction or authorize OpenRouter with --allow-remote")
     # Get API key
     api_key = args.api_key or os.environ.get('OPENROUTER_API_KEY')
     if not api_key:
@@ -229,7 +243,8 @@ Popular Models (use with --model):
         api_key=api_key,
         model=args.model,
         prompt_type=args.prompt_type,
-        custom_prompt=args.custom_prompt
+        custom_prompt=args.custom_prompt,
+        allow_remote=args.allow_remote
     )
     
     sys.exit(0 if success else 1)

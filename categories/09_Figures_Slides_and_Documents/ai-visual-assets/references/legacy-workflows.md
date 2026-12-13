@@ -4,7 +4,7 @@
 它们绑定特定图像模型（Nano Banana Pro / Gemini 图像接口）与"整页生成 + 合成 PDF"的路线，
 与当前 provider 无关的主技能正文分离保存在这里：只有当你确实拥有对应模型时才使用。
 
-使用前先读上层 `SKILL.md` 的三条硬规则（不得冒充数据、文字不烘焙进图、必须可追溯）。
+仅在已获准外发相应素材时使用以下远程命令。使用前先读上层 `SKILL.md` 的三条硬规则（不得冒充数据、文字不烘焙进图、必须可追溯）。
 
 ---
 
@@ -21,7 +21,7 @@
 **Example - WRONG (too complex, text will be small):**
 ```bash
 # BAD - too many elements in one graphic
-python scripts/generate_schematic.py "Complete ML pipeline showing data collection, 
+python scripts/generate_schematic.py --allow-remote "Complete ML pipeline showing data collection,
 preprocessing with 5 steps, feature engineering with 8 techniques, model training 
 with hyperparameter tuning, validation with cross-validation, and deployment with 
 monitoring. Include all labels and descriptions." -o figures/pipeline.png
@@ -32,13 +32,13 @@ monitoring. Include all labels and descriptions." -o figures/pipeline.png
 # GOOD - split into multiple simple graphics with large text
 
 # Graphic 1: High-level overview (3-4 elements max)
-python scripts/generate_schematic.py "POSTER FORMAT for A0: Simple 4-step pipeline. 
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0: Simple 4-step pipeline.
 Four large boxes: DATA → PROCESS → MODEL → RESULTS. 
 GIANT labels (80pt+), thick arrows, lots of white space. 
 Only 4 words total. Readable from 8 feet." -o figures/overview.png
 
 # Graphic 2: Key result (1 metric highlighted)
-python scripts/generate_schematic.py "POSTER FORMAT for A0: Single key metric display.
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0: Single key metric display.
 Giant '95%' text (150pt+) with 'ACCURACY' below (60pt+).
 Checkmark icon. Minimal design, high contrast.
 Readable from 10 feet." -o figures/accuracy.png
@@ -116,20 +116,20 @@ mkdir -p figures
 # Drug discovery workflow - HIGH-LEVEL ONLY, 3 stages
 # BAD: "Stage 1: Target ID, Stage 2: Molecular Synthesis, Stage 3: Virtual Screening, Stage 4: AI Lead Opt..."
 # GOOD: Collapse to 3 mega-stages
-python scripts/generate_schematic.py "POSTER FORMAT for A0. ULTRA-SIMPLE 3-box workflow: 'DISCOVER' (120pt bold) → 'VALIDATE' (120pt bold) → 'APPROVE' (120pt bold). Thick arrows (10px). 60% white space. ONLY these 3 words. NO substeps. Readable from 12 feet." -o figures/workflow_simple.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. ULTRA-SIMPLE 3-box workflow: 'DISCOVER' (120pt bold) → 'VALIDATE' (120pt bold) → 'APPROVE' (120pt bold). Thick arrows (10px). 60% white space. ONLY these 3 words. NO substeps. Readable from 12 feet." -o figures/workflow_simple.png
 
 # System architecture - MAXIMUM 3 components
-python scripts/generate_schematic.py "POSTER FORMAT for A0. ULTRA-SIMPLE 3-component stack: 'DATA' box (120pt) → 'AI MODEL' box (120pt) → 'PREDICTION' box (120pt). Thick vertical arrows. 60% white space. 3 words only. Readable from 12 feet." -o figures/architecture.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. ULTRA-SIMPLE 3-component stack: 'DATA' box (120pt) → 'AI MODEL' box (120pt) → 'PREDICTION' box (120pt). Thick vertical arrows. 60% white space. 3 words only. Readable from 12 feet." -o figures/architecture.png
 
 # Timeline - ONLY 3 key milestones (not year-by-year)
 # BAD: "2018, 2019, 2020, 2021, 2022, 2023, 2024 with events"
 # GOOD: Only 3 breakthrough moments
-python scripts/generate_schematic.py "POSTER FORMAT for A0. Timeline with ONLY 3 points: '2018' + icon, '2021' + icon, '2024' + icon. GIANT years (120pt). Large icons. 60% white space. NO connecting lines or details. Readable from 12 feet." -o figures/timeline.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. Timeline with ONLY 3 points: '2018' + icon, '2021' + icon, '2024' + icon. GIANT years (120pt). Large icons. 60% white space. NO connecting lines or details. Readable from 12 feet." -o figures/timeline.png
 
 # Case study - ONE case, ONE key metric
 # BAD: "3 case studies: Insilico (details), Recursion (details), Exscientia (details)"
 # GOOD: ONE case with ONE number
-python scripts/generate_schematic.py "POSTER FORMAT for A0. ONE case study: Large logo + '18 MONTHS' (150pt bold) + 'to discovery' (60pt). 3 elements total. 60% white space. Readable from 12 feet." -o figures/case1.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. ONE case study: Large logo + '18 MONTHS' (150pt bold) + 'to discovery' (60pt). 3 elements total. 60% white space. Readable from 12 feet." -o figures/case1.png
 
 # If you need 3 cases → make 3 separate simple graphics (not one complex graphic)
 ```
@@ -137,22 +137,22 @@ python scripts/generate_schematic.py "POSTER FORMAT for A0. ONE case study: Larg
 **For Stylized Blocks and Graphics (Nano Banana Pro):**
 ```bash
 # Title block - SIMPLE
-python scripts/generate_schematic.py "POSTER FORMAT for A0. Title block: 'ML FOR DRUG DISCOVERY' in HUGE bold text (120pt+). Dark blue background. ONE subtle icon. NO other text. 40% white space. Readable from 15 feet." -o figures/title_block.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. Title block: 'ML FOR DRUG DISCOVERY' in HUGE bold text (120pt+). Dark blue background. ONE subtle icon. NO other text. 40% white space. Readable from 15 feet." -o figures/title_block.png
 
 # Introduction visual - SIMPLE, 3 elements only
-python scripts/generate_schematic.py "POSTER FORMAT for A0. SIMPLE problem visual with ONLY 3 icons: drug icon, arrow, target icon. ONE label per icon (80pt+). 50% white space. NO detailed text. Readable from 8 feet." -o figures/intro_visual.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. SIMPLE problem visual with ONLY 3 icons: drug icon, arrow, target icon. ONE label per icon (80pt+). 50% white space. NO detailed text. Readable from 8 feet." -o figures/intro_visual.png
 
 # Conclusion/summary - ONLY 3 items, GIANT numbers
-python scripts/generate_schematic.py "POSTER FORMAT for A0. KEY FINDINGS with EXACTLY 3 cards only. Card 1: '95%' (150pt font) with 'ACCURACY' (60pt). Card 2: '2X' (150pt) with 'FASTER' (60pt). Card 3: checkmark icon with 'READY' (60pt). 50% white space. NO other text. Readable from 10 feet." -o figures/conclusions_graphic.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. KEY FINDINGS with EXACTLY 3 cards only. Card 1: '95%' (150pt font) with 'ACCURACY' (60pt). Card 2: '2X' (150pt) with 'FASTER' (60pt). Card 3: checkmark icon with 'READY' (60pt). 50% white space. NO other text. Readable from 10 feet." -o figures/conclusions_graphic.png
 
 # Background visual - SIMPLE, 3 icons only
-python scripts/generate_schematic.py "POSTER FORMAT for A0. SIMPLE visual with ONLY 3 large icons in a row: problem icon → challenge icon → impact icon. ONE word label each (80pt+). 50% white space. NO detailed text. Readable from 8 feet." -o figures/background_visual.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. SIMPLE visual with ONLY 3 large icons in a row: problem icon → challenge icon → impact icon. ONE word label each (80pt+). 50% white space. NO detailed text. Readable from 8 feet." -o figures/background_visual.png
 ```
 
 **For Data Visualizations - SIMPLE, 3 bars max:**
 ```bash
 # SIMPLE chart with ONLY 3 bars, GIANT labels
-python scripts/generate_schematic.py "POSTER FORMAT for A0. SIMPLE bar chart with ONLY 3 bars: BASELINE (70%), EXISTING (85%), OURS (95%). GIANT percentage labels ON the bars (100pt+). NO axis labels, NO legend, NO gridlines. Our bar highlighted in different color. 40% white space. Readable from 8 feet." -o figures/comparison_chart.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. SIMPLE bar chart with ONLY 3 bars: BASELINE (70%), EXISTING (85%), OURS (95%). GIANT percentage labels ON the bars (100pt+). NO axis labels, NO legend, NO gridlines. Our bar highlighted in different color. 40% white space. Readable from 8 feet." -o figures/comparison_chart.png
 ```
 
 ### Step 2b: MANDATORY Post-Generation Review (Before Assembly)
@@ -272,20 +272,20 @@ mkdir -p figures
 # STEP 2: Generate ULTRA-SIMPLE graphics with strict limits
 
 # Workflow - HIGH-LEVEL ONLY (collapsed from 7 stages to 3)
-python scripts/generate_schematic.py "POSTER FORMAT for A0. ULTRA-SIMPLE 3-box workflow: 'DISCOVER' → 'VALIDATE' → 'APPROVE'. Each word 120pt+ bold. Thick arrows (10px). 60% white space. ONLY 3 words total. Readable from 12 feet." -o figures/workflow.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. ULTRA-SIMPLE 3-box workflow: 'DISCOVER' → 'VALIDATE' → 'APPROVE'. Each word 120pt+ bold. Thick arrows (10px). 60% white space. ONLY 3 words total. Readable from 12 feet." -o figures/workflow.png
 
 # Case study 1 - ONE case, ONE metric (will make 3 separate graphics)
-python scripts/generate_schematic.py "POSTER FORMAT for A0. ONE case: Company logo + '18 MONTHS' (150pt bold) + 'to drug discovery' (60pt). 3 elements only. 60% white space. Readable from 12 feet." -o figures/case1.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. ONE case: Company logo + '18 MONTHS' (150pt bold) + 'to drug discovery' (60pt). 3 elements only. 60% white space. Readable from 12 feet." -o figures/case1.png
 
-python scripts/generate_schematic.py "POSTER FORMAT for A0. ONE case: Company logo + '95% SUCCESS' (150pt bold) + 'in trials' (60pt). 3 elements only. 60% white space." -o figures/case2.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. ONE case: Company logo + '95% SUCCESS' (150pt bold) + 'in trials' (60pt). 3 elements only. 60% white space." -o figures/case2.png
 
-python scripts/generate_schematic.py "POSTER FORMAT for A0. ONE case: Company logo + 'FDA APPROVED' (150pt bold) + '2024' (60pt). 3 elements only. 60% white space." -o figures/case3.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. ONE case: Company logo + 'FDA APPROVED' (150pt bold) + '2024' (60pt). 3 elements only. 60% white space." -o figures/case3.png
 
 # Timeline - ONLY 3 key years (not 7 years)
-python scripts/generate_schematic.py "POSTER FORMAT for A0. ONLY 3 years: '2018' (150pt) + icon, '2021' (150pt) + icon, '2024' (150pt) + icon. Large icons. 60% white space. NO lines or details. Readable from 12 feet." -o figures/timeline.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. ONLY 3 years: '2018' (150pt) + icon, '2021' (150pt) + icon, '2024' (150pt) + icon. Large icons. 60% white space. NO lines or details. Readable from 12 feet." -o figures/timeline.png
 
 # Results - ONLY 2 bars (our method vs best baseline, not 5 methods)
-python scripts/generate_schematic.py "POSTER FORMAT for A0. TWO bars only: 'BASELINE 70%' and 'OURS 95%' (highlighted). GIANT percentages (150pt) ON bars. NO axis, NO legend. 60% white space. Readable from 12 feet." -o figures/results.png
+python scripts/generate_schematic.py --allow-remote "POSTER FORMAT for A0. TWO bars only: 'BASELINE 70%' and 'OURS 95%' (highlighted). GIANT percentages (150pt) ON bars. NO axis, NO legend. 60% white space. Readable from 12 feet." -o figures/results.png
 
 # STEP 2b: Post-Generation Review (MANDATORY)
 # Open each figure at 25% zoom:
@@ -463,23 +463,23 @@ To ensure unified formatting across all slides in a presentation:
 
 ```bash
 # Title slide (first slide - establishes the style)
-python scripts/generate_slide_image.py "Title slide for presentation: 'Machine Learning: From Theory to Practice'. Subtitle: 'AI Conference 2025'. Speaker: K-Dense. FORMATTING GOAL: Dark blue background (#1a237e), white text, gold accents (#ffc107), minimal design, sans-serif fonts, generous margins, no decorative elements." -o slides/01_title.png
+python scripts/generate_slide_image.py --allow-remote "Title slide for presentation: 'Machine Learning: From Theory to Practice'. Subtitle: 'AI Conference 2025'. Speaker: K-Dense. FORMATTING GOAL: Dark blue background (#1a237e), white text, gold accents (#ffc107), minimal design, sans-serif fonts, generous margins, no decorative elements." -o slides/01_title.png
 
 # Content slide with citations (attach previous slide for consistency)
-python scripts/generate_slide_image.py "Presentation slide titled 'Why Machine Learning Matters'. Three key points with simple icons: 1) Industry adoption, 2) Breakthrough applications, 3) Future potential. CITATIONS: Include at bottom in small text: (LeCun et al., 2015; Goodfellow et al., 2016). FORMATTING GOAL: Match attached slide style - dark blue background, white text, gold accents, minimal professional design, no visual clutter." -o slides/02_intro.png --attach slides/01_title.png
+python scripts/generate_slide_image.py --allow-remote "Presentation slide titled 'Why Machine Learning Matters'. Three key points with simple icons: 1) Industry adoption, 2) Breakthrough applications, 3) Future potential. CITATIONS: Include at bottom in small text: (LeCun et al., 2015; Goodfellow et al., 2016). FORMATTING GOAL: Match attached slide style - dark blue background, white text, gold accents, minimal professional design, no visual clutter." -o slides/02_intro.png --attach slides/01_title.png
 
 # Background slide with multiple citations
-python scripts/generate_slide_image.py "Presentation slide titled 'Deep Learning Revolution'. Key milestones: ImageNet breakthrough (2012), transformer architecture (2017), GPT models (2018-present). CITATIONS: Show references at bottom: (Krizhevsky et al., 2012; Vaswani et al., 2017; Brown et al., 2020). FORMATTING GOAL: Match attached slide style exactly - same colors, fonts, minimal design." -o slides/03_background.png --attach slides/02_intro.png
+python scripts/generate_slide_image.py --allow-remote "Presentation slide titled 'Deep Learning Revolution'. Key milestones: ImageNet breakthrough (2012), transformer architecture (2017), GPT models (2018-present). CITATIONS: Show references at bottom: (Krizhevsky et al., 2012; Vaswani et al., 2017; Brown et al., 2020). FORMATTING GOAL: Match attached slide style exactly - same colors, fonts, minimal design." -o slides/03_background.png --attach slides/02_intro.png
 
 # RESULTS SLIDE - Attach actual data figure from working directory
 # First, check what figures exist: ls figures/ or ls results/
-python scripts/generate_slide_image.py "Presentation slide titled 'Model Performance Results'. Create a slide presenting the attached accuracy chart. Key findings to highlight: 1) 95% accuracy achieved, 2) Outperforms baseline by 12%, 3) Consistent across test sets. CITATIONS: Include at bottom: (Our results, 2025). FORMATTING GOAL: Match attached slide style exactly." -o slides/04_results.png --attach slides/03_background.png --attach figures/accuracy_chart.png
+python scripts/generate_slide_image.py --allow-remote "Presentation slide titled 'Model Performance Results'. Create a slide presenting the attached accuracy chart. Key findings to highlight: 1) 95% accuracy achieved, 2) Outperforms baseline by 12%, 3) Consistent across test sets. CITATIONS: Include at bottom: (Our results, 2025). FORMATTING GOAL: Match attached slide style exactly." -o slides/04_results.png --attach slides/03_background.png --attach figures/accuracy_chart.png
 
 # RESULTS SLIDE - Multiple figures comparison
-python scripts/generate_slide_image.py "Presentation slide titled 'Before vs After Comparison'. Build a side-by-side comparison slide using the two attached figures. Left: baseline results, Right: our improved results. Add brief labels explaining the improvement. FORMATTING GOAL: Match attached slide style exactly." -o slides/05_comparison.png --attach slides/04_results.png --attach figures/baseline.png --attach figures/improved.png
+python scripts/generate_slide_image.py --allow-remote "Presentation slide titled 'Before vs After Comparison'. Build a side-by-side comparison slide using the two attached figures. Left: baseline results, Right: our improved results. Add brief labels explaining the improvement. FORMATTING GOAL: Match attached slide style exactly." -o slides/05_comparison.png --attach slides/04_results.png --attach figures/baseline.png --attach figures/improved.png
 
 # METHODOLOGY SLIDE - Attach existing diagram
-python scripts/generate_slide_image.py "Presentation slide titled 'System Architecture'. Present the attached architecture diagram with brief explanatory bullet points: 1) Input processing, 2) Model inference, 3) Output generation. FORMATTING GOAL: Match attached slide style exactly." -o slides/06_architecture.png --attach slides/05_comparison.png --attach diagrams/system_architecture.png
+python scripts/generate_slide_image.py --allow-remote "Presentation slide titled 'System Architecture'. Present the attached architecture diagram with brief explanatory bullet points: 1) Input processing, 2) Model inference, 3) Output generation. FORMATTING GOAL: Match attached slide style exactly." -o slides/06_architecture.png --attach slides/05_comparison.png --attach diagrams/system_architecture.png
 ```
 
 **IMPORTANT: Before creating results slides, always:**
@@ -517,13 +517,13 @@ When creating PowerPoint presentations, use Nano Banana Pro to generate images a
 
 ```bash
 # Generate a figure for the introduction slide
-python scripts/generate_slide_image.py "Professional illustration showing machine learning applications: healthcare diagnosis, financial analysis, autonomous vehicles, and robotics. Modern flat design, colorful icons on white background." -o figures/ml_applications.png --visual-only
+python scripts/generate_slide_image.py --allow-remote "Professional illustration showing machine learning applications: healthcare diagnosis, financial analysis, autonomous vehicles, and robotics. Modern flat design, colorful icons on white background." -o figures/ml_applications.png --visual-only
 
 # Generate a diagram for the methods slide
-python scripts/generate_slide_image.py "Neural network architecture diagram showing input layer, three hidden layers, and output layer. Clean, technical style with node connections. Blue and gray color scheme." -o figures/neural_network.png --visual-only
+python scripts/generate_slide_image.py --allow-remote "Neural network architecture diagram showing input layer, three hidden layers, and output layer. Clean, technical style with node connections. Blue and gray color scheme." -o figures/neural_network.png --visual-only
 
 # Generate a conceptual graphic for results
-python scripts/generate_slide_image.py "Before and after comparison showing improvement: left side shows cluttered data, right side shows organized insights. Arrow connecting them. Professional business style." -o figures/results_visual.png --visual-only
+python scripts/generate_slide_image.py --allow-remote "Before and after comparison showing improvement: left side shows cluttered data, right side shows organized insights. Arrow connecting them. Professional business style." -o figures/results_visual.png --visual-only
 ```
 
 **Step 2: Build PowerPoint with PPTX Skill**
@@ -545,14 +545,14 @@ Generate presentation slides or visuals using Nano Banana Pro AI.
 
 ```bash
 # Full slide (default) - generates complete slide as image
-python scripts/generate_slide_image.py "slide description" -o output.png
+python scripts/generate_slide_image.py --allow-remote "slide description" -o output.png
 
 # Visual only - generates just the image/figure for embedding in PPT
-python scripts/generate_slide_image.py "visual description" -o output.png --visual-only
+python scripts/generate_slide_image.py --allow-remote "visual description" -o output.png --visual-only
 
 # With reference images attached (Nano Banana Pro will see these)
-python scripts/generate_slide_image.py "Create a slide explaining this chart" -o slide.png --attach chart.png
-python scripts/generate_slide_image.py "Combine these into a comparison slide" -o compare.png --attach before.png --attach after.png
+python scripts/generate_slide_image.py --allow-remote "Create a slide explaining this chart" -o slide.png --attach chart.png
+python scripts/generate_slide_image.py --allow-remote "Combine these into a comparison slide" -o compare.png --attach before.png --attach after.png
 ```
 
 **Options:**

@@ -50,9 +50,9 @@ Copyright (c) 2026 voidborne-d (sway)。仅许可原文（`references/LICENSE-hu
 
 ### 1.8 [WUBING2023/PaperSpine](https://github.com/WUBING2023/PaperSpine) — MIT — 随 1 个技能分发的 CLI
 
-Copyright (c) 2026 PaperSpine contributors。`src/scripts/` 的 52 个文件逐字复制到
+Copyright (c) 2026 PaperSpine contributors。`src/scripts/` 的 52 个文件引入到
 `categories/02_Manuscript_and_LaTeX/paper-spine/scripts/`，许可全文见该技能目录下 `LICENSE-PaperSpine.txt`，
-细节见 `paper-spine/NOTICE.md`。这些脚本单独取用时按 MIT。
+本地评审提示调整见 `paper-spine/NOTICE.md`。这些脚本单独取用时按 MIT。
 
 ## 2. 仅署名、无公开仓库（1 位作者 / 2 个技能）
 

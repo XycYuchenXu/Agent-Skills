@@ -13,9 +13,9 @@ Requirements:
     - requests library
 
 Usage:
-    python generate_schematic_ai.py "Create a flowchart showing CONSORT participant flow" -o flowchart.png
-    python generate_schematic_ai.py "Neural network architecture diagram" -o architecture.png --iterations 2
-    python generate_schematic_ai.py "Simple block diagram" -o diagram.png --doc-type poster
+    python generate_schematic_ai.py --allow-remote "Create a flowchart showing CONSORT participant flow" -o flowchart.png
+    python generate_schematic_ai.py --allow-remote "Neural network architecture diagram" -o architecture.png --iterations 2
+    python generate_schematic_ai.py --allow-remote "Simple block diagram" -o diagram.png --doc-type poster
 """
 
 import argparse
@@ -116,7 +116,7 @@ IMPORTANT - NO FIGURE NUMBERS:
 - The diagram should contain only the visual content itself
 """
     
-    def __init__(self, api_key: Optional[str] = None, verbose: bool = False):
+    def __init__(self, api_key: Optional[str] = None, verbose: bool = False, *, allow_remote: bool = False):
         """
         Initialize the generator.
         
@@ -125,6 +125,8 @@ IMPORTANT - NO FIGURE NUMBERS:
             verbose: Print detailed progress information
         """
         # Priority: 1) explicit api_key param, 2) environment variable, 3) .env file
+        if not allow_remote:
+            raise PermissionError("OpenRouter generation requires explicit authorization")
         self.api_key = api_key or os.getenv("OPENROUTER_API_KEY")
         
         # If not found in environment, try loading from .env file
@@ -726,21 +728,22 @@ Generate a publication-quality scientific diagram that meets all the guidelines 
 def main():
     """Command-line interface."""
     parser = argparse.ArgumentParser(
+        allow_abbrev=False,
         description="Generate scientific schematics using AI with smart iterative refinement",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
   # Generate a flowchart for a journal paper
-  python generate_schematic_ai.py "CONSORT participant flow diagram" -o flowchart.png --doc-type journal
+  python generate_schematic_ai.py --allow-remote "CONSORT participant flow diagram" -o flowchart.png --doc-type journal
   
   # Generate neural network architecture for presentation (lower threshold)
-  python generate_schematic_ai.py "Transformer encoder-decoder architecture" -o transformer.png --doc-type presentation
+  python generate_schematic_ai.py --allow-remote "Transformer encoder-decoder architecture" -o transformer.png --doc-type presentation
   
   # Generate with custom max iterations for poster
-  python generate_schematic_ai.py "Biological signaling pathway" -o pathway.png --iterations 2 --doc-type poster
+  python generate_schematic_ai.py --allow-remote "Biological signaling pathway" -o pathway.png --iterations 2 --doc-type poster
   
   # Verbose output
-  python generate_schematic_ai.py "Circuit diagram" -o circuit.png -v
+  python generate_schematic_ai.py --allow-remote "Circuit diagram" -o circuit.png -v
 
 Document Types (quality thresholds):
   journal      8.5/10  - Nature, Science, peer-reviewed journals
@@ -774,7 +777,11 @@ Environment:
     parser.add_argument("-v", "--verbose", action="store_true",
                        help="Verbose output")
     
+    parser.add_argument("--allow-remote", action="store_true",
+                        help="Authorize OpenRouter processing of this prompt and any attachments")
     args = parser.parse_args()
+    if not args.allow_remote:
+        parser.error("OpenRouter requires --allow-remote for this material")
     
     # Check for API key
     api_key = args.api_key or os.getenv("OPENROUTER_API_KEY")
@@ -791,7 +798,7 @@ Environment:
         sys.exit(1)
     
     try:
-        generator = ScientificSchematicGenerator(api_key=api_key, verbose=args.verbose)
+        generator = ScientificSchematicGenerator(api_key=api_key, verbose=args.verbose, allow_remote=args.allow_remote)
         results = generator.generate_iterative(
             user_prompt=args.prompt,
             output_path=args.output,

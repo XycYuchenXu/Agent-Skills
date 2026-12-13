@@ -8,7 +8,7 @@ license: CC-BY-NC-SA-4.0
 
 A read-only explanation, audit or plan ends with the requested result. Updates, launch and configuration below apply to paper production, not Skill inspection or plans.
 
-**脚本已随技能分发**：本文档引用的 `scripts/*.py`（`progress_check.py`、`latex_guard.py`、`publication_cycle.py` 等 52 个文件）来自上游 MIT 项目 [PaperSpine](https://github.com/WUBING2023/PaperSpine) 的 `src/scripts/`，逐字保留，见 [NOTICE.md](NOTICE.md)。在技能根目录直接执行文中命令即可；少数入口（`paperspine5_web.py host/api`）需上游产品运行时。
+**脚本已随技能分发**：本文档引用的 `scripts/*.py`（`progress_check.py`、`latex_guard.py`、`publication_cycle.py` 等 52 个文件）来自上游 MIT 项目 [PaperSpine](https://github.com/WUBING2023/PaperSpine) 的 `src/scripts/`，本库已调整评审提示与准备状态，见 [NOTICE.md](NOTICE.md)。在技能根目录直接执行文中命令即可；少数入口（`paperspine5_web.py host/api`）需上游产品运行时。
 
 Before paper production or resume, read [paper-spine-production-protocol.md](references/paper-spine-production-protocol.md). It is the operational 17-step handoff for the methods below.
 

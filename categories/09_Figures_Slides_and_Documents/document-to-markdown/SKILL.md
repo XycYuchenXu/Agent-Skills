@@ -9,6 +9,8 @@ metadata:
 ---
 # MarkItDown - File to Markdown Conversion
 
+Default to local extraction for transcription. Use remote services only when the user has authorized sending the specific material to that provider. A stored key alone grants no permission. The optional OpenRouter script requires `--allow-remote` (Python API `allow_remote=True`). Preserve uncertainty and separate visible text from interpretations.
+
 ## Overview
 
 MarkItDown is a Python tool developed by Microsoft for converting various file formats to Markdown. It's particularly useful for converting documents into LLM-friendly text format, as Markdown is token-efficient and well-understood by modern language models.

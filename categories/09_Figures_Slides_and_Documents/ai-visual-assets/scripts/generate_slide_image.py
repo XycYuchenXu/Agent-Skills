@@ -13,13 +13,13 @@ Supports attaching reference images for context (Nano Banana Pro will see these)
 
 Usage:
     # Generate full slide for PDF workflow
-    python generate_slide_image.py "Title: Introduction\\nKey points: AI, ML, Deep Learning" -o slide_01.png
+    python generate_slide_image.py --allow-remote "Title: Introduction\\nKey points: AI, ML, Deep Learning" -o slide_01.png
     
     # Generate visual only for PPT workflow
-    python generate_slide_image.py "Neural network diagram" -o figure.png --visual-only
+    python generate_slide_image.py --allow-remote "Neural network diagram" -o figure.png --visual-only
     
     # With reference images attached
-    python generate_slide_image.py "Create a slide about this data" -o slide.png --attach chart.png
+    python generate_slide_image.py --allow-remote "Create a slide about this data" -o slide.png --attach chart.png
 """
 
 import argparse
@@ -32,6 +32,7 @@ from pathlib import Path
 def main():
     """Command-line interface."""
     parser = argparse.ArgumentParser(
+        allow_abbrev=False,
         description="Generate presentation slides or visuals using Nano Banana Pro AI",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
@@ -55,18 +56,18 @@ Attachments:
 
 Examples:
   # Full slide (default) - for PDF workflow
-  python generate_slide_image.py "Title: Machine Learning\\nPoints: supervised, unsupervised, reinforcement" -o slide_01.png
+  python generate_slide_image.py --allow-remote "Title: Machine Learning\\nPoints: supervised, unsupervised, reinforcement" -o slide_01.png
   
   # Visual only - for PPT workflow  
-  python generate_slide_image.py "Flowchart showing data pipeline" -o figure.png --visual-only
+  python generate_slide_image.py --allow-remote "Flowchart showing data pipeline" -o figure.png --visual-only
   
   # With reference images attached
-  python generate_slide_image.py "Create a slide explaining this chart" -o slide.png --attach chart.png
-  python generate_slide_image.py "Combine these into a comparison" -o compare.png --attach before.png --attach after.png
+  python generate_slide_image.py --allow-remote "Create a slide explaining this chart" -o slide.png --attach chart.png
+  python generate_slide_image.py --allow-remote "Combine these into a comparison" -o compare.png --attach before.png --attach after.png
   
   # Multiple slides for PDF
-  python generate_slide_image.py "Title slide: AI Conference 2025" -o slides/01_title.png
-  python generate_slide_image.py "Title: Introduction\\nOverview of deep learning" -o slides/02_intro.png
+  python generate_slide_image.py --allow-remote "Title slide: AI Conference 2025" -o slides/01_title.png
+  python generate_slide_image.py --allow-remote "Title: Introduction\\nOverview of deep learning" -o slides/02_intro.png
 
 Environment Variables:
   OPENROUTER_API_KEY    Required for AI generation
@@ -84,7 +85,11 @@ Environment Variables:
     parser.add_argument("--api-key", help="OpenRouter API key (or use OPENROUTER_API_KEY env var)")
     parser.add_argument("-v", "--verbose", action="store_true", help="Verbose output")
     
+    parser.add_argument("--allow-remote", action="store_true",
+                        help="Authorize OpenRouter processing of this prompt and any attachments")
     args = parser.parse_args()
+    if not args.allow_remote:
+        parser.error("OpenRouter requires --allow-remote for this material")
     
     # Check for API key
     api_key = args.api_key or os.getenv("OPENROUTER_API_KEY")
@@ -106,7 +111,7 @@ Environment Variables:
         sys.exit(1)
     
     # Build command
-    cmd = [sys.executable, str(ai_script), args.prompt, "-o", args.output]
+    cmd = [sys.executable, str(ai_script), "--allow-remote", args.prompt, "-o", args.output]
     
     # Add attachments
     if args.attachments:
