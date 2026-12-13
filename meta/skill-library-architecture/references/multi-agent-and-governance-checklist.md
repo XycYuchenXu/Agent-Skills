@@ -2,8 +2,8 @@
 
 ## 1. 客户端上下文注入预算
 
-- 客户端启动时只读取所有已挂载技能的 frontmatter（主要是 `name` 与 `description`）来构建工具目录。
-- 当总字符超出客户端上限（如 Antigravity 用户技能上限约 ~44 KB）时，客户端会按描述长度静默丢弃超长技能。
+分别度量目录字段与按需读取的正文。客户端的实际加载范围要从当次环境核对。
+历史约 44 KB 的估计不能代替当前客户端的实测结果。
 - **预算标准**：
   - 单条 `description` ≤ 240–250 字符，单行，包含 `Triggers:` 中英双语关键词；
   - 全部已挂载技能拼接后的目录文本控制在客户端上限的 75%–80% 以内（预留 ~10 KB 安全余量）。
@@ -20,12 +20,12 @@
 - **双层手写源**：`categories/<NN>_<Category>/<skill>/`（领域技能）与 `meta/<skill>/`（独立于全部领域分类的元技能）；**生成物**：`all_skills/`。
 - **保护 `.system/`**：重建 `all_skills/` 时只能逐条清理指向 `categories/` 与 `meta/` 的失效软链，绝不可 `shutil.rmtree(all_skills)`。
 - **两类挂载模式**：
-  - `dir`：整个 `skills` 目录软链到 `~/Documents/Agent Skills/all_skills`（当前只有 6 个有代码证据的挂载点：共享根 `~/.agents/skills`、Claude、Qoder、QoderWork、Antigravity，外加 WorkBuddy 的逐条目模式；清单与证据见 `docs/MOUNTS.md`）；
-  - `entries`：在客户端 `skills/` 内逐技能建软链，保留客户端自身状态文件或 `.system/`（适用于 WorkBuddy、Kimi Code）。
-- 增删或跨类移动技能后，必须依次运行：
+  - `dir` 整体链接纯技能目录。扫描证据见 [挂载记录](../../../docs/MOUNTS.md)。
+  - `entries` 保留客户端自管文件，只链接各个技能。
+- 改动目录后重建共享池。挂载预览若提示冲突，先核对原目标和归属。只在部署范围内应用变动。
   ```bash
   python3 scripts/rebuild_all_skills_and_index.py
-  python3 scripts/link_all_agents.py --purge-dangling
+  python3 scripts/link_all_agents.py --dry-run
   ```
 - 检查 `all_skills/` 下不得存在带空格或带数字后缀的 macOS 副本软链（如 `skill-name 2`）。
 - 不得擅自安装后台定时自动更新任务或守护进程。
@@ -47,11 +47,11 @@
 
 ## 6. 发布前全量门禁（与 CI 一致）
 
-每次重构完成后，必须按顺序通过以下全部检查再提交推送（注意 `prepublish_scan.py --check` 扫描 `git ls-files`，新增文件须先 `git add` 后再复扫一次；推送后用 `gh run list --limit 3` 核验远端 CI）：
+实施后执行本地检查。发布前确认新增文件已被扫描，授权推送后用 `gh run list --limit 3` 核验远端 CI。
 
 ```bash
 python3 scripts/rebuild_all_skills_and_index.py
-python3 scripts/link_all_agents.py --purge-dangling
+python3 -m unittest discover -s tests
 python3 scripts/audit.py --json > licenses.json
 python3 scripts/audit.py --markdown > docs/license-matrix.md
 python3 scripts/verify_skills.py

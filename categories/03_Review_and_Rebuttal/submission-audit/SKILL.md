@@ -1,12 +1,14 @@
 ---
 name: submission-audit
 description: 'Run a resubmission preflight on a revised manuscript, response letter, and delta: claim support, figure-panel coverage, legend sync, methods refs, terminology stability. Triggers: resubmission preflight, 返修检查, 重投核查.'
-description_zh: 投稿或返修前的终检：主张支撑、图表面板覆盖、图注同步、方法引用、术语稳定性与面向期刊的风险点。附带图表引用检查脚本。触发词：投稿前检查, 终检, 返修检查, 图表覆盖, 图注同步, 术语稳定, 投稿风险.
+description_zh: 有上轮意见的返修终检，核对承诺、版本差异、图号和回信。首投的主张支撑、图表面板覆盖、图注同步、方法引用、术语稳定和期刊风险由 pre-submission-reviewer 第 6 步处理。附带图表引用检查脚本。触发词：投稿前检查, 终检, 返修检查, 图表覆盖, 图注同步, 术语稳定, 投稿风险.
 license: CC-BY-NC-SA-4.0
 ---
 # Submission Audit — resubmission delta preflight
 
 A thin entry for one situation: the manuscript has already been reviewed once and is coming back. The full cross-component audit and the five writing dimensions live in `pre-submission-reviewer`; this skill adds only what changes when there is a prior round.
+
+For a first submission, route to `pre-submission-reviewer` only. When called during that review, return just the delta findings to the caller. On direct invocation, reuse or request the common checks once for the same manuscript version.
 
 ## What this skill owns
 
@@ -38,6 +40,6 @@ If a requested change is absent, say so in the finding rather than in the readin
 ## Running it
 
 1. Build the closure ledger and the delta list first. These are cheap and catch the failures that survive a full re-read.
-2. Run `python3 scripts/check_figure_refs.py path/to/manuscript.md` for a fast citation pass.
-3. Hand the manuscript to `pre-submission-reviewer` for the five dimensions and the cross-component preflight; do not duplicate those checks here.
+2. Run `python3 scripts/check_figure_refs.py path/to/manuscript.md` for a fast citation pass on Fig. or Figure labels. Check TeX macros, other languages and unsupported ranges separately.
+3. If this is a nested delta pass, return findings to the ongoing review. Otherwise hand the manuscript to `pre-submission-reviewer` for the five dimensions and the cross-component preflight; do not duplicate those checks here.
 4. Report findings with the severity levels defined in `peer-review`. End with a one-sentence readiness assessment, the top remaining risk, and the next highest-leverage fix.

@@ -57,7 +57,7 @@ license: CC-BY-NC-SA-4.0
 - **零幽灵/失效引用**：定期扫描所有 `SKILL.md`，清理指向已删除/已改名技能或不存在章节编号的引用，消除跨技能规则矛盾。
 
 ### 5. 双语触发与客户端注入预算工程
-- **预算即硬约束**：客户端（如 Antigravity）通常对用户技能系统提示词有总字符上限（约 ~44 KB），且在超限时按描述长度优先截断长描述技能。
+- **预算核验**：分别统计名称与描述的字符及字节、实际发现清单和命中后读取量。历史客户端约 44 KB 的估计只供参考。按当前版本核实截断策略。
 - **单条描述上限**：每条 `description` 控制在 **≤ 230–250 字符**，单行输出，包含核心适用条件 + 中英双语高频触发词；中文客户端摘要放入 `description_zh`。
 - **去厂商锁定**：清除提示词正文与元数据中的 `Ask Claude to`、`Codex only` 等特定客户端硬编码，统一使用中立表述（`Agent` / `Terminal`）。
 
@@ -65,22 +65,24 @@ license: CC-BY-NC-SA-4.0
 - **YAML 零容错**：客户端解析 frontmatter 失败时**不会报错，只会静默丢弃整个技能**。严禁重复键、双引号内裸引号与非法转义（如 `\C`）。
 - **双层手写源 + 扁平池**：手写内容只存在于 `categories/<NN>_<Category>/<skill>/` 与 `meta/<skill>/`；`all_skills/` 与索引均由脚本生成。
 - **两类挂载模式**（详见 [references/multi-agent-and-governance-checklist.md](references/multi-agent-and-governance-checklist.md)）：
-  - `dir` 模式：目标目录整体软链到 `all_skills/`（DeepSeek harness desktop、Claude Code、Codex、Gemini/Antigravity、Qoder、Kimi、Doubao、Cursor 等）；
-  - `entries` 模式：目标目录内逐技能建软链（用于 WorkBuddy、Kimi Code 等会在 `skills/` 内写入自身状态文件或 `.system/` 的客户端）。
-- **安全铁律**：严禁对 `all_skills/` 执行整体 `rmtree`（会销毁客户端写入的 `.system/`）；清理断链须用 `--purge-dangling`；禁止出现 macOS `* 2` 重复软链；删除多余临时脚本与空目录；不引入未经请求的后台定时自动更新守护进程。
+  - `dir` 整目录指向共享池。端点和扫描依据见 [挂载记录](../../docs/MOUNTS.md)。
+  - `entries` 逐技能建链，保留客户端自管内容。原生能力可承担经验证的步骤，不能用一端的原生名称过滤共享源。
+- **安全铁律**：严禁对 `all_skills/` 执行整体 `rmtree`（会销毁客户端写入的 `.system/`）；仅逐项挂载的已确认断链可用 `--purge-dangling`；禁止出现 macOS `* 2` 重复软链；删除多余临时脚本与空目录；不引入未经请求的后台定时自动更新守护进程。
 
 ### 7. 许可隔离、隐私红线与 CI/Git 治理
 - **许可隔离**：严禁将 `CC-BY-NC-SA-4.0` 文本混入 `MIT` / `Apache-2.0` 技能；禁止引入 `Proprietary`（保留所有权利）技能；保留第三方 `LICENSE` / `NOTICE` 与 `docs/THIRD_PARTY_NOTICES.md` 记录。
 - **零个人路径与密钥**：任何受版本控制的文件（含 `README.md`、`SKILL.md`、`references/`、`scripts/`）不得出现真实本机家目录路径（如 `/Users/<name>/`）或 API 密钥，路径示例一律使用 `~/` 或 `/Users/yourname/`。
-- **全量门禁与提交**：每次重构后须通过本地全部脚本门禁，检查 `git status`，提交并推送至远端，通过 `gh run list` 确认远端 CI 全绿。
+- **验证与发布**：检查本地门禁和工作区差异。实际挂载、提交、远端发布分别按授权范围处理。
 
 ---
 
 ## 六步审计与重构工作流
 
+只读审计与计划止于第 2 步，不启动改写、挂载或发布。实施时保留必读条件、例外、停止条件和相邻职责。每个分支比较新旧输出与实际读取成本。
+
 1. **盘点与只读审计**：结合 `git log` / `git diff` 增量改动与全库扫描，统计各分类技能数、单条 `description` 长度、提示词总字符、巨型文件（>12–20 KB）、薄碎片（<2.5 KB）、语义级能力重叠/作用对象漂移、时效性/年份硬编码及跨技能失效引用。
 2. **正交设计与预算规划**：确定拆分/合并/移类/剪枝方案，核验功能并集守恒与目标客户端预算余量。
 3. **挽救共享依赖并执行原子修改**：先迁移共享 `references/` 与脚本，再执行目录移动、拆分合并、描述压缩与指针更新。
-4. **重建池、软链与治理产物**：运行 `rebuild_all_skills_and_index.py`、`link_all_agents.py --purge-dangling` 与 `audit.py`（更新 `licenses.json` 与 `docs/license-matrix.md`）。
+4. **重建与部署分开**：实施时重建池和索引，核对许可清单与矩阵。只有路径有变且需要部署时才预览并应用挂载。保护未知文件和第三方链接。
 5. **同步文档与全量门禁校验**：更新 `README.md`、`docs/THIRD_PARTY_NOTICES.md`、`docs/CHANGELOG.md`，并连续跑通 `verify_skills.py`、`check_docs.py`、`audit.py --check`、`prepublish_scan.py --check` 与提示词预算断言。
-6. **清场、提交与推送**：清理多余临时脚本与残留空目录，检查 `git status`，提交并推送至远程仓库，并通过 `gh run list` 核验远端 CI 状态。
+6. **交付**：清理本次临时项，检查 `git status`，报告覆盖与未测项。仅在发布任务中推送并通过 `gh run list` 核验远端 CI。

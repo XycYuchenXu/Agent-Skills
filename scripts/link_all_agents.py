@@ -3,7 +3,7 @@
 
 Two mounting modes:
 
-  dir      Replace <root> with a single symlink to all_skills. Zero redundancy;
+  dir      Mount an absent <root> using a single symlink to all_skills. Zero redundancy;
            use it when the client treats <root> as a pure skill directory.
   entries  Create one symlink per skill inside <root>, leaving every file the
            client keeps there untouched. Use it when the client stores its own
@@ -15,16 +15,12 @@ Usage:
 """
 import argparse
 import os
-import shutil
-import time
+import sys
+from pathlib import Path
+sys.dont_write_bytecode = True
+from normalize_discovery import POOL, sources, conflicts
 
-from normalize_discovery import normalize
-
-normalize()
-
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE_ALL = os.path.join(REPO_ROOT, 'all_skills')
-TS = time.strftime('%Y%m%d%H%M%S')
+SOURCE_ALL = str(POOL)
 
 # (label, path, group) -- group "extra" = clients added after the original rollout
 DIR_TARGETS = [
@@ -63,108 +59,56 @@ ENTRY_TARGETS = [
 ]
 
 
-def link_dir(name, target_path, dry_run, results):
-    full = os.path.expanduser(target_path)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-
-    if os.path.islink(full):
-        if os.readlink(full) == SOURCE_ALL:
-            results.append((name, target_path, 'dir', 'already linked'))
-            return
-        if dry_run:
-            results.append((name, target_path, 'dir', 'would relink'))
-            return
-        os.unlink(full)
-    elif os.path.isdir(full):
-        backup = f'{full}.bak.{TS}'
-        if dry_run:
-            results.append((name, target_path, 'dir', f'would back up to {os.path.basename(backup)} and link'))
-            return
-        print(f'Backing up existing directory {full} -> {backup}')
-        shutil.move(full, backup)
-    elif os.path.exists(full):
-        if not dry_run:
-            os.remove(full)
-
-    if dry_run:
-        results.append((name, target_path, 'dir', 'would link'))
-        return
-    os.symlink(SOURCE_ALL, full)
-    results.append((name, target_path, 'dir', 'linked'))
-
-
-def link_entries(name, target_path, dry_run, purge_dangling, results):
-    full = os.path.expanduser(target_path)
-
-    if os.path.islink(full):
-        # A previous whole-directory link would hide the client's own files; drop it.
-        if dry_run:
-            results.append((name, target_path, 'entries', 'would replace whole-dir link'))
-            return
-        os.unlink(full)
-    if not dry_run:
-        os.makedirs(full, exist_ok=True)
-    elif not os.path.isdir(full):
-        results.append((name, target_path, 'entries', 'would create directory + entries'))
-        return
-
-    created = repaired = kept = 0
-    for entry in sorted(os.listdir(SOURCE_ALL)):
-        if entry.startswith('.'):
-            continue
-        src = os.path.join(SOURCE_ALL, entry)
-        if not os.path.isdir(src) or not os.path.exists(os.path.join(src, 'SKILL.md')):
-            continue
-        dst = os.path.join(full, entry)
-        if os.path.islink(dst):
-            if os.readlink(dst) == src:
-                continue
-            repaired += 1
-            if not dry_run:
-                os.unlink(dst)
-                os.symlink(src, dst)
-        elif os.path.lexists(dst):
-            kept += 1  # client-owned entry with the same name: never overwrite
-        else:
-            created += 1
-            if not dry_run:
-                os.symlink(src, dst)
-
-    purged = 0
-    if purge_dangling and not dry_run:
-        for entry in os.listdir(full):
-            dst = os.path.join(full, entry)
-            if os.path.islink(dst) and not os.path.exists(dst):
-                os.unlink(dst)
-                purged += 1
-
-    note = f'{created} new / {repaired} repaired / {kept} client-owned kept'
-    if purge_dangling:
-        note += f' / {purged} dangling purged'
-    results.append((name, target_path, 'entries', ('would: ' if dry_run else '') + note))
+def plan(purge):
+    skills = sources()
+    blocked = conflicts(skills)
+    missing = [name for name in skills if not (POOL / name).is_symlink()]
+    if blocked or missing:
+        raise SystemExit(f"Rebuild or reconcile pool first: {blocked + missing}")
+    for label, raw in DIR_TARGETS:
+        yield label, Path(raw).expanduser(), POOL
+    for label, raw in ENTRY_TARGETS:
+        root = Path(raw).expanduser()
+        if root.is_symlink() or (root.exists() and not root.is_dir()):
+            raise SystemExit(f"Expected a client-owned directory: {raw}")
+        for name in skills:
+            yield label, root / name, POOL / name
+        if purge and root.exists():
+            for entry in sorted(root.iterdir()):
+                if (not entry.name.startswith('.') and entry.is_symlink()
+                        and os.readlink(entry) == str(POOL / entry.name)
+                        and not entry.exists()):
+                    yield label, entry, None
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Link the shared skill pool into local AI clients.')
-    ap.add_argument('--dry-run', action='store_true', help='report actions without touching the filesystem')
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--purge-dangling', action='store_true',
-                    help='entries mode: delete symlinks inside the root whose target no longer exists')
+                    help='Remove only broken entries pointing to this pool by name')
     args = ap.parse_args()
-
-    print('=== Universal Agent Skills Symlink Manager ===')
-    print(f'Source: {SOURCE_ALL}')
-
-    results = []
-    for name, path in DIR_TARGETS:
-        link_dir(name, path, args.dry_run, results)
-    for name, path in ENTRY_TARGETS:
-        link_entries(name, path, args.dry_run, args.purge_dangling, results)
-
-    print('\n--- Symlink Status Report ---')
-    for name, path, mode, status in results:
-        print(f'  {name:28} [{path:58}] {mode:7} : {status}')
-
-    print(f'\n{len(results)} target(s) processed. Pool: {SOURCE_ALL}')
+    changes, blocked = [], []
+    for label, dst, src in plan(args.purge_dangling):
+        if src is not None and dst.is_symlink() and os.readlink(dst) == str(src):
+            continue
+        if src is not None and os.path.lexists(dst):
+            blocked.append(dst)
+            continue
+        changes.append((dst, src))
+        print(label, dst, '->', src or 'remove managed broken link')
+    if blocked:
+        raise SystemExit(f"Existing entries preserved, reconcile first: {blocked}")
+    if not args.dry_run:
+        for dst, src in changes:
+            if src is None:
+                if (dst.is_symlink() and os.readlink(dst) == str(POOL / dst.name)
+                        and not dst.exists()):
+                    dst.unlink()
+            else:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.symlink_to(src)
+    print(f"{len(DIR_TARGETS)+len(ENTRY_TARGETS)} targets, {len(changes)} changes"
+          + (" (preview)" if args.dry_run else ""))
 
 
 if __name__ == '__main__':

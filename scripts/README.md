@@ -7,14 +7,14 @@
 
 | 脚本 | 作用 | 何时跑 | CI |
 |---|---|---|:--:|
-| `rebuild_all_skills_and_index.py` | 重建 `all_skills/` 扁平软链池（相对链）+ 生成 `docs/SKILLS_INDEX.md`；含断链清理、外指软链自愈、同名副本拦截 | 增删/改名技能后 | 是 |
+| `rebuild_all_skills_and_index.py` | 按源码创建缺失的池链接并生成索引。对冲突和残留先报告，保留现场 | 增删或改名后 | 是 |
 | `verify_skills.py` | 严格校验：frontmatter 严格 YAML、`name` kebab-case 且与目录同名、池与分类一致、无空格/异名条目 | 每次改动 | 是 |
 | `audit.py` | 许可 + 来源 + 合规三合一（见 §2） | 改许可/来源/新增第三方内容后 | 是 |
 | `check_docs.py` | 文档一致性：锚点、相对链接、表格、分类计数、归属覆盖 | 改文档后 | 是 |
 | `prepublish_scan.py` | 开源前扫描：个人信息、邮箱、专有许可、疑似密钥、大文件 | 对外发布前 | 建议 |
 | `link_all_agents.py` | 把技能池挂到各客户端 skills 目录（`dir` / `entries` 两种模式） | 换机器、加客户端、改挂载表后 | — |
 | `link_global_rules.py` | 把 `~/.agents/AGENTS.md` 挂到各客户端全局规则位置 | 换机器、改协议后 | — |
-| `normalize_discovery.py` | 去重同名发现项（被 `rebuild` 与 `link_all_agents` 导入，一般不单独跑） | 由上游脚本调用 | — |
+| `normalize_discovery.py` | 只读列出池冲突、缺链和原生重名，不改变共享源 | 诊断时 | — |
 
 ## 2. `audit.py` 三个视角
 
@@ -58,8 +58,8 @@ python3 scripts/audit.py --check
 ## 4. 约定
 
 - **池只放指针**：`all_skills/<name>` 必须是指向 `../categories/…` 或 `../meta/…` 的相对软链，
-  不得是副本。`rebuild` 会把指向仓库之外的软链自愈回来（2026-12 曾有 `.cc-switch` 副本导致所有客户端读到漂移版本）。
-- **脚本不写技能内容**：所有脚本只读技能文件；唯一会写的产物是 `all_skills/`、`docs/SKILLS_INDEX.md`、
-  `licenses.json`、`docs/license-matrix.md`。
+  不得是副本。发现旧链、同名实体或外指副本时先核对归属，在已确认的范围内解决冲突再重建。
+- **检查与应用分离**：预览和检查不创建目录。实际挂载只补缺失链接，Claude 保留原有正文并追加导入。冲突须单独核实。
+- **清理范围**：`--purge-dangling` 只清理逐项模式中明确指向本池同名目标的断链。池内未知或过期项单独核查。
 - **挂载表即事实**：客户端路径必须有代码证据才能进表，核查记录见 `docs/MOUNTS.md`；
   全局规则文件的证据与坑见 `docs/GLOBAL-RULES.md`。

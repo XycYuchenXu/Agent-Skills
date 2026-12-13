@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 REF_PATTERN = re.compile(
-    r"(?P<kind>Extended\s+Data\s+Fig\.|Supplementary\s+Fig\.|Fig\.)\s*"
+    r"\b(?P<kind>(?:Extended\s+Data\s+|Supplementary\s+)?(?:Fig\.|Figure\b))\s*"
     r"(?P<num>\d+)"
     r"(?P<panels>(?:[a-z](?:[-,][a-z])*)?)"
     r"(?=\b|[)\].,;:])",
@@ -53,7 +53,7 @@ def main() -> None:
                     kind = "main"
                 key = f"{kind}:{match.group('num')}"
                 grouped[key]["mentions"] = int(grouped[key]["mentions"]) + 1
-                panels = expand_panels(match.group("panels"))
+                panels = expand_panels(match.group("panels").lower())
                 if panels:
                     cast = grouped[key]["panels"]
                     assert isinstance(cast, set)

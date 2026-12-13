@@ -68,7 +68,7 @@
 
 1. 把 `~/.cc-switch/skills` 整目录移入废纸篓（可恢复），断掉副本；
 2. 重跑 `scripts/rebuild_all_skills_and_index.py`，池内软链恢复为相对链 `../categories/<cat>/<name>` 与 `../meta/<name>`；
-3. 该脚本新增**自愈**逻辑：池内软链若指向仓库之外，自动改回规范目标；只动软链，真实目录（如 Codex 自建的 `.system/`）不碰。
+3. 当时脚本自动修复外指链接。当前版本遇到未知指向先报冲突，确认归属并处理后再重建。保留真实目录与客户端自管文件。
 
 校验方式：`readlink all_skills/<name>` 应以 `../categories/` 或 `../meta/` 开头；
 客户端侧 `os.path.realpath(~/.agents/skills/<name>/SKILL.md)` 应落在仓库的 `categories/` 内。

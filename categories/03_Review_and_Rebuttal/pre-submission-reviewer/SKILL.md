@@ -8,7 +8,7 @@ license: CC-BY-NC-SA-4.0
 
 ## Companion audits (run these first)
 
-Three imported skills cover ground this five-dimension review does not, and each is cheaper than a full re-read. Run them before the review proper:
+Run the two citation checks before the review. Add the delta check only for a resubmission with prior-round evidence. If called from a delta audit, return the requested checks directly. Reuse completed checks only for the same inputs and scope.
 
 - **`submission-audit`** — the resubmission delta pass. Its cross-component checks (claim support, figure-panel coverage, legend sync, methods references, terminology stability, venue-facing risks) are merged into Step 6 below; `submission-audit` now keeps only what is different about a resubmission.
 - **`claim-source-verification`** — checks that each claim is actually supported by the source cited for it, and that no reference entered the draft without adversarial review. Catches hallucinated or mismatched citations.
@@ -47,7 +47,7 @@ should block submission until addressed.
 ## When NOT to use this skill
 
 - The paper is still being structured. Use `manuscript-optimizer`,
-  `intro-drafter`, or `manuscript-optimizer` (separate plugin) first.
+  or `intro-drafter` first.
 - The user wants structural advice rather than review. Use the
   drafting skills instead.
 

@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """Mount one shared AGENTS.md into each AI client's global rule location.
 
@@ -19,12 +18,11 @@ import argparse
 import os
 import shutil
 import sys
-import time
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(REPO_ROOT, 'templates', 'AGENTS.md')
 DEFAULT_SOURCE = '~/.agents/AGENTS.md'
-TS = time.strftime('%Y%m%d%H%M%S')
+
 
 # (label, target, mode, client evidence)
 TARGETS = [
@@ -43,62 +41,41 @@ def expand(p):
     return os.path.expanduser(p)
 
 
-def backup(path):
-    dst = path + '.bak.' + TS
-    shutil.move(path, dst)
-    return dst
-
-
 def do_link(label, target, source, dry_run, results):
     full = expand(target)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    if os.path.islink(full):
-        if os.readlink(full) == source:
-            results.append((label, target, 'symlink', 'already linked'))
-            return
-        if dry_run:
-            results.append((label, target, 'symlink', 'would relink'))
-            return
-        os.unlink(full)
-    elif os.path.exists(full):
-        if dry_run:
-            results.append((label, target, 'symlink', 'would back up existing file and link'))
-            return
-        print('  backing up existing file %s -> %s' % (full, os.path.basename(full) + '.bak.' + TS))
-        backup(full)
-    if dry_run:
-        results.append((label, target, 'symlink', 'would link'))
-        return
-    os.symlink(source, full)
-    results.append((label, target, 'symlink', 'linked'))
+    if os.path.islink(full) and os.readlink(full) == source:
+        status = 'already linked'
+    elif os.path.lexists(full):
+        status = 'conflict (preserved)'
+    elif dry_run:
+        status = 'would link'
+    else:
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        os.symlink(source, full)
+        status = 'linked'
+    results.append((label, target, 'symlink', status))
 
 
 def do_import(label, target, source, dry_run, results):
     full = expand(target)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    body = ('# Claude Code user memory\n'
-            '# Shared protocol lives in ' + source + ' (mounted by scripts/link_global_rules.py).\n'
-            '@' + source + '\n')
-    if os.path.islink(full):
-        if dry_run:
-            results.append((label, target, 'import', 'would replace symlink with import file'))
-            return
-        os.unlink(full)
-    elif os.path.exists(full):
-        text = open(full, encoding='utf-8').read()
-        if ('@' + source) in text:
-            results.append((label, target, 'import', 'already imports the shared file'))
-            return
-        if dry_run:
-            results.append((label, target, 'import', 'would back up existing file and write import'))
-            return
-        backup(full)
-    if dry_run:
-        results.append((label, target, 'import', 'would write import file'))
-        return
-    with open(full, 'w', encoding='utf-8') as fh:
-        fh.write(body)
-    results.append((label, target, 'import', 'import file written'))
+    line = '@' + source
+    if os.path.islink(full) or (os.path.exists(full) and not os.path.isfile(full)):
+        status = 'conflict (preserved)'
+    else:
+        text = ''
+        if os.path.isfile(full):
+            with open(full, encoding='utf-8') as f:
+                text = f.read()
+        if line in text.splitlines():
+            status = 'already imports the shared file'
+        elif dry_run:
+            status = 'would append import'
+        else:
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, 'a', encoding='utf-8') as f:
+                f.write(('\n' if text and not text.endswith('\n') else '') + line + '\n')
+            status = 'import appended'
+    results.append((label, target, 'import', status))
 
 
 def main():
@@ -112,6 +89,8 @@ def main():
     print('=== Global rule file mount ===')
     print('Source: ' + source)
 
+    if os.path.lexists(source) and not os.path.isfile(source):
+        raise SystemExit('Invalid rule source')
     if not os.path.exists(source):
         if args.dry_run or args.check:
             print('  source missing (would copy templates/AGENTS.md)')
@@ -134,6 +113,11 @@ def main():
         print('  %-14s [%-42s] %-8s : %s' % (label, target, mode, status))
 
     print('\nEvidence for each path: see docs/MOUNTS.md (section: global rule files).')
+    if any(status.startswith('conflict') for *_, status in results):
+        return 1
+    if args.check and (not os.path.isfile(source) or any(
+            status.startswith('would') for *_, status in results)):
+        return 1
     return 0
 
 

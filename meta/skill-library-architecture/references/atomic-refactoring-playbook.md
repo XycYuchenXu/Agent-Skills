@@ -38,7 +38,7 @@
 - **操作**：
   1. 按 `## ` 一级章节边界，将重型分支（如 `Mode A`、`Mode B`、长 `Cookbook`、各库 `Recipes`）**原样无损**迁入 `references/*.md`；
   2. 在 `SKILL.md` 原位置替换为清晰的按需加载路由表与链接；
-  3. 校验「新 `SKILL.md` 行数 + 所有新 `references/*.md` 行数 ≥ 原 `SKILL.md` 行数」，确保零信息丢失。
+  3. 用原章节与迁入内容逐段对照，单列路径变化和例外。行数仅供辅助。验证局部和完整任务能读取必需条件、示例与脚本。
 
 ## 5. 抽离反向依赖（Inverting-Dependency Fix）
 

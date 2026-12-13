@@ -4,6 +4,7 @@
 import os
 import re
 import sys
+from pathlib import Path
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BT = chr(96)
@@ -84,7 +85,30 @@ def check_notices_coverage():
         problems.append("THIRD_PARTY_NOTICES.md: 缺少技能 %s" % name)
 
 
+def check_skill_links():
+    # Literal Markdown links to bundled resources. Ignore code and example projects.
+    for root in ('categories', 'meta'):
+        for md in (Path(BASE) / root).rglob('*.md'):
+            fence = False
+            for number, line in enumerate(md.read_text(encoding='utf-8').splitlines(), 1):
+                if line.startswith((chr(96) * 3, '~~~')):
+                    fence = not fence
+                    continue
+                if fence:
+                    continue
+                line = re.sub(r"`[^`]*`", "", line)
+                for target in re.findall(r"\]\(([^ #)]+\.(?:md|py|sh))(?:#[^)]*)?\)", line):
+                    if ':' in target:
+                        continue
+                    if 'diagrams-as-code/templates/' in md.as_posix() and target.startswith(
+                            ('../../docs/project/', '../adr/', '../workflow_guide.md', '../operational_readiness.md')):
+                        continue
+                    if not (md.parent / target).is_file():
+                        problems.append(f"{md.relative_to(BASE)}:{number} missing {target}")
+
+
 def main():
+    check_skill_links()
     for name in ("README.md", "docs/THIRD_PARTY_NOTICES.md"):
         text = read(name)
         check_anchors(text, name)

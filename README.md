@@ -36,7 +36,7 @@
 文本 → 稿件与 LaTeX → 审稿与回复 → 文献与研究设计 → 统计与数学理论 → 计量因果推断 →
 统计计算与机器学习 → 基金申报 → 交付件与视觉产物 → 代码与工作流纪律，外加专用于治理技能库自身文档的独立元技能。
 
-技能目录只读 frontmatter，`name` + `description` 合计约 27.0 KB，全量加载不会被客户端截断。
+本库的 `name` + `description` 合计约 27 KiB。不同客户端的格式、插件和截断策略会影响实际发现结果。
 
 <details>
 <summary><b>更细的预算口径</b>（点击展开）</summary>
@@ -45,9 +45,9 @@
 |---|---|
 | `name` + `description` 文本 | ≈ 27.0 KB（客户端目录开销的主体） |
 | 完整 frontmatter（含 `license` / `tags` / `allowed-tools` / `description_zh`） | ≈ 70.7 KB |
-| 技能正文（108 个 `SKILL.md`） | ≈ 1.20 MB，全部按需加载、不进目录 |
+| 技能正文（不含头部） | 约 1.07 MiB，按分支读取配套文件 |
 
-正文不占目录预算：客户端只读 frontmatter 建目录，正文在技能被调用时才读取。
+目录字段与命中后的读取成本分别计算。实际加载情况按客户端核对。
 </details>
 
 ## <a id="quickstart"></a>🚀 快速开始
@@ -61,10 +61,11 @@ python3 scripts/verify_skills.py                  # 2) 校验（应 108/108 通�
 python3 scripts/link_all_agents.py                # 3) 挂到本机各 Agent（幂等）
 ```
 
-交互式挂载（菜单选择单个生态）：
+预览挂载和核验规则链接
 
 ```bash
-bash scripts/link_all_agents.py     # 4) DSH / Qoder / Kimi / 豆包 / 编辑器 … 逐项选择
+python3 scripts/link_all_agents.py --dry-run
+python3 scripts/link_global_rules.py --check
 ```
 
 > [!IMPORTANT]
@@ -74,9 +75,9 @@ bash scripts/link_all_agents.py     # 4) DSH / Qoder / Kimi / 豆包 / 编辑器
 <details>
 <summary><b>依赖与环境</b></summary>
 
-- Python 3.9+，唯一第三方依赖是 `PyYAML`（缺失时校验器退回启发式解析并给出提示）。
+- Python 3.9+。严格校验依赖 `PyYAML`，缺失时先安装。
 - 挂载只创建**软链**，不复制内容；删除软链即可卸载，技能本体不受影响。
-- `all_skills/` 是纯生成物，被 `.gitignore` 忽略，可随时重建；`docs/SKILLS_INDEX.md` 已入库以便直接在 GitHub 浏览，其新鲜度由 CI 校验。
+- 共享技能链接由脚本生成。保留 `all_skills/.system/` 及未知条目，禁止清空目录。索引新鲜度由 CI 校验。
 </details>
 
 ## <a id="arch"></a>🏗 架构：一份手写源，两种挂载方式
@@ -153,9 +154,8 @@ DSH 原生读 `~/.agents/AGENTS.md`，无需挂载。证据与坑见 [docs/GLOBA
 
 ```bash
 python3 scripts/link_all_agents.py                  # 全量，幂等
-python3 scripts/link_all_agents.py --dry-run       # 先看会动哪些目录，再实际执行
 python3 scripts/link_all_agents.py --dry-run        # 只报告，不动文件系统
-python3 scripts/link_all_agents.py --purge-dangling # entries 模式顺带清理断链
+python3 scripts/link_all_agents.py --purge-dangling # 仅清理指向本池同名目标的逐项断链
 ```
 
 <details>
@@ -224,7 +224,7 @@ Agent Skills/
 │   ├── audit.py                          # 许可 + 来源 + 合规门禁
 │   ├── prepublish_scan.py                # 开源前扫描
 │   ├── check_docs.py                     # 文档一致性
-│   └── normalize_discovery.py            # 同名发现项去重（被 rebuild 调用）
+│   └── normalize_discovery.py            # 只读盘点源码、冲突与原生同名项
 ├── docs/
 │   ├── SKILLS_INDEX.md        # 生成物：全量索引（CI 校验新鲜度）
 │   ├── THIRD_PARTY_NOTICES.md # 上游仓库、许可、逐技能归属
@@ -267,7 +267,7 @@ python3 scripts/check_docs.py                     # 锚点、相对链接、表�
 
 - 软链是否断裂；`SKILL.md` 是否存在
 - frontmatter 能否被严格 YAML 解析（重复键、裸引号、非法转义）
-- `name` 是否 kebab-case 且与目录同名；`description` 是否非空字符串
+- 技能名与目录一致，描述单行、非空且不超过 250 字符
 - 分类中的技能是否都已挂载；池里是否有空目录残留
 - 池条目名是否含空格或与其链接目标名不一致——macOS「同名保留」产生的 `xxx 2` 副本会在此报错
 
