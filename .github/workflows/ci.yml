@@ -15,7 +15,11 @@ jobs:
     strategy:
       matrix:
         python: ["3.9", "3.11", "3.13"]
-    runs-on: ubuntu-latest
+        os: [ubuntu-latest]
+        include:
+          - python: "3.12"
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,6 +32,15 @@ jobs:
           git ls-files -ci --exclude-per-directory=.gitignore > "$RUNNER_TEMP/tracked-ignored"
           cat "$RUNNER_TEMP/tracked-ignored"
           test ! -s "$RUNNER_TEMP/tracked-ignored"
+      - name: verify source ZIP on macOS
+        if: runner.os == 'macOS'
+        run: |
+          git archive --format=zip --prefix=skills/ -o "$RUNNER_TEMP/source.zip" HEAD
+          unzip -q "$RUNNER_TEMP/source.zip" -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/skills"
+          python scripts/rebuild_all_skills_and_index.py
+          python scripts/verify_skills.py
+          cmp docs/SKILLS_INDEX.md "$GITHUB_WORKSPACE/docs/SKILLS_INDEX.md"
       - name: test isolated maintenance commands
         run: python -m unittest discover -s tests
       - name: rebuild pool and index

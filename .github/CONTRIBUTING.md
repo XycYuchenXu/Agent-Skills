@@ -36,7 +36,7 @@ tags: "tag1, tag2"
 ---
 ```
 
-客户端解析失败时**不会报错，只会静默丢弃整个技能**。以下写法一律拒绝：
+部分客户端会静默跳过无法解析的技能。以下写法一律拒绝：
 
 | 禁止 | 后果 |
 |---|---|
@@ -48,7 +48,10 @@ tags: "tag1, tag2"
 
 ## 4. 提交前自检
 
+按 [快速开始](../README.md#quickstart) 准备虚拟环境和依赖。贡献者无需挂载到个人目录。文件名宜使用 ASCII 字符，避免部分 ZIP 工具解压失败。
+
 ```bash
+python3 -m unittest discover -s tests
 python3 scripts/rebuild_all_skills_and_index.py        # 重建软链池与索引
 python3 scripts/verify_skills.py                       # 必须全量通过
 python3 scripts/audit.py --json > licenses.json
@@ -63,7 +66,7 @@ CI 会重跑上面全部步骤，并校验 `docs/SKILLS_INDEX.md`、`licenses.js
 
 池里不得出现 `xxx 2` 这类同名副本（macOS 在目标已存在时会自动加数字后缀）：
 `rebuild_all_skills_and_index.py` 现在会对「名字与链接目标不一致」或「含空格」的条目直接报错退出，
-`verify_skills.py` 也会把它们判为错误。遇到时先确认内容，再手工删除该副本并重跑。
+`verify_skills.py` 也会把它们判为错误。遇到时先核对来源及差异，保全独有内容，解决冲突后重跑。
 
 ## 5. 上游来源与许可
 

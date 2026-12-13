@@ -97,7 +97,7 @@ exports/                  最终输出（.md + .docx）
 | `references/gpt-handoff-revision-brief.md` | 生成跨 agent 修订交接简报时 |
 | `references/within-approved-proposal.md` | 在已批准的 proposal 框架内扩写时 |
 | `references/worked-example-quaternary-proposal.md` | 需要查看完整 foundation 文件填写示例时 |
-| `references/降承诺提案模式.md` | 证据不足，需要降低承诺强度时 |
+| `references/decommit-pattern.md` | 证据不足，需要降低承诺强度时 |
 
 ## 运行交付
 

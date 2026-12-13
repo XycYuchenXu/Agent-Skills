@@ -87,6 +87,11 @@ def parse_frontmatter(text):
     return data, None
 
 
+# Literal paths in inline code and Markdown links to bundled, read-only assets.
+# Scripts can also refer to companion skills or external tools.
+RESOURCE_PATH = re.compile(r"(?<=[`(])((?:references|assets|templates)/[\w./-]+\.\w+)(?=[`)# ])")
+
+
 def main():
     if not yaml:
         raise SystemExit("Strict verification requires PyYAML")
@@ -102,7 +107,12 @@ def main():
         for nested in directory.rglob("SKILL.md"):
             if nested != md:
                 errors.append(f"Nested entry: {nested}")
-        data, error = parse_frontmatter(md.read_text(encoding="utf-8"))
+        text = md.read_text(encoding="utf-8")
+        for path in sorted(set(RESOURCE_PATH.findall(text))):
+            resource = directory / path
+            if not resource.resolve().is_relative_to(directory) or not resource.is_file():
+                errors.append(f"{name}: missing or external resource {path}")
+        data, error = parse_frontmatter(text)
         if error:
             errors.append(f"{name}: {error}")
             continue

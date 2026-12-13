@@ -72,7 +72,7 @@ references:
     - condition: consulting a completed materials-science example for the expected depth of foundation files
       path: references/worked-example-quaternary-proposal.md
     - condition: evidence is insufficient for a high-commitment proposal and claims must be deliberately narrowed
-      path: references/降承诺提案模式.md
+      path: references/decommit-pattern.md
 
 scripts:
   on_demand:

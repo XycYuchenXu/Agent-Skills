@@ -78,6 +78,13 @@ class Governance(unittest.TestCase):
         self.call(BUILD, fails=True)
         self.assertTrue(link.is_dir())
 
+    def test_missing_resource(self):
+        self.md.write_text(self.md.read_text() + 'See [guide](references/guide.md#example).')
+        self.assertIn('references/guide.md', self.call(VERIFY, fails=True))
+        (self.skill / 'references').mkdir()
+        (self.skill / 'references/guide.md').write_text('# Example')
+        self.call(VERIFY)
+
     def test_duplicate_keys_and_sources(self):
         self.md.write_text(self.md.read_text().replace('name: demo', 'name: demo\nmetadata: {a: 1, a: 2}'))
         self.assertIn('重复键', self.call(VERIFY, fails=True))

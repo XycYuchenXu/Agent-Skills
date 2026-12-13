@@ -6,9 +6,9 @@
 
 ## 报告问题
 
-- 优先使用 **GitHub Security Advisories**（仓库公开后可用）。
-- 在公开渠道建立前，请直接联系维护者；**不要在 issue / PR 中粘贴密钥、内网地址或未公开材料**。
-- 我们会在 7 天内确认收到，并在修复后于 `CHANGELOG.md` 记录。
+- 优先使用 **GitHub Security Advisories**（若已开启私密报告）。
+- 若私密报告不可用，请直接联系维护者；**不要在 issue / PR 中粘贴密钥、内网地址或未公开材料**。
+- 我们会在 7 天内确认收到，并在修复后于 `docs/CHANGELOG.md` 记录。
 
 ## 需要报告什么
 
@@ -24,7 +24,7 @@
 
 - 不入库密钥：`.env` / `.env.*` 已在 `.gitignore` 中（保留 `.env.example` 占位）。
 - 提交前运行 `python3 scripts/prepublish_scan.py`：它只读扫描家目录路径、疑似密钥与专有许可。
-- 第三方技能的许可与归属见 `THIRD_PARTY_NOTICES.md`，逐技能状态见 `docs/license-matrix.md`。
+- 第三方技能的许可与归属见 `docs/THIRD_PARTY_NOTICES.md`，逐技能状态见 `docs/license-matrix.md`。
 - 我们**不会**在 CI 中执行技能自带的脚本；CI 只做静态校验（YAML、软链、许可清单、扫描）。
 
 ## 不在范围内
