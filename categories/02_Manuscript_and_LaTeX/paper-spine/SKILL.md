@@ -6,6 +6,8 @@ license: CC-BY-NC-SA-4.0
 ---
 # PaperSpine Orchestrator
 
+A read-only explanation, audit or plan ends with the requested result. Updates, launch and configuration below apply to paper production, not Skill inspection or plans.
+
 **脚本已随技能分发**：本文档引用的 `scripts/*.py`（`progress_check.py`、`latex_guard.py`、`publication_cycle.py` 等 52 个文件）来自上游 MIT 项目 [PaperSpine](https://github.com/WUBING2023/PaperSpine) 的 `src/scripts/`，逐字保留，见 [NOTICE.md](NOTICE.md)。在技能根目录直接执行文中命令即可；少数入口（`paperspine5_web.py host/api`）需上游产品运行时。
 
 Before paper production or resume, read [paper-spine-production-protocol.md](references/paper-spine-production-protocol.md). It is the operational 17-step handoff for the methods below.
@@ -58,9 +60,6 @@ current public tool schemas, preserving the same task, profile and user files.
 See [product-v1-workflow.md](references/product-v1-workflow.md) for entry details.
 
 ## Start, configure and continue the current paper
-
-A read-only explanation, audit or plan ends with the requested result. Launch
-and configuration below apply to paper production, not Skill inspection or plans.
 
 Read [product-v1-workflow.md](references/product-v1-workflow.md) for the actual
 public tool shapes and [intent-configuration.md](references/intent-configuration.md)

@@ -9,6 +9,8 @@ license: CC-BY-NC-SA-4.0
 对象是**一份 .docx 文件**。一个 .docx 就是一个 zip：`word/document.xml` 存正文，
 `word/styles.xml` 存样式，`word/comments.xml` 存批注，`word/media/` 存图片。
 
+宿主文档工具能保留目标文件、样式、批注和修订时，可用它完成对应步骤。仍须读回结构并逐页检查。工具不支持的操作按下表选用本地路径，先检查部分写入，避免重复修改。
+
 ## 何时使用
 
 - 从结构化内容（JSON/Markdown/表格数据）生成 Word 报告、通知、方案

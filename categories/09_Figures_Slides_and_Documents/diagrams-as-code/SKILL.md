@@ -20,14 +20,7 @@ metadata:
 
 ## Overview
 
-This skill teaches you — and enforces a standard for — creating scientific documentation
-using **markdown with embedded Mermaid diagrams as the default and canonical format**.
-
-The core bet: a relationship expressed as a Mermaid diagram inside a `.md` file is more
-valuable than any image. It is text, so it diffs cleanly in git. It requires no build step.
-It renders natively on GitHub, GitLab, Notion, VS Code, and any markdown viewer. It uses
-fewer tokens than a prose description of the same relationship. And it can always be
-converted to a polished image later — but the text version remains the source of truth.
+Keep a diagram’s editable source alongside its intended output. Mermaid inside Markdown is the default for this workflow when the requested format and renderer support it. Check rendering on the target platform.
 
 > "The more you get your reports and files in .md in just regular text, which mermaid is
 > as well as being a simple 'script language'. This just helps with any downstream rendering
@@ -39,17 +32,7 @@ converted to a polished image later — but the text version remains the source 
 
 ## When to Use This Skill
 
-Use this skill when:
-
-- Creating **any scientific document** — reports, analyses, manuscripts, methods sections
-- Writing **any documentation** — READMEs, how-tos, decision records, project docs
-- Producing **any diagram** — workflows, data pipelines, architectures, timelines, relationships
-- Generating **any output that will be version-controlled** — if it's going into git, it should be markdown
-- Working with **any other skill** — this skill defines the documentation layer that wraps every other output
-- Someone asks you to "add a diagram" or "visualize the relationship" — Mermaid first, always
-
-Do NOT start with Python matplotlib, seaborn, or AI image generation for structural or relational diagrams.
-Those are Phase 2 and Phase 3 — only used when Mermaid cannot express what's needed (e.g., scatter plots with real data, photorealistic images).
+Use this skill for text-defined diagrams in scientific documents, reports, READMEs, decision records or other documentation. Also use the accompanying templates when the user requests them. For a diagram-only edit, preserve the surrounding document and its established style. For Graphviz keep the requested source format. Apply Mermaid-specific rules only to Mermaid.
 
 ## 🎨 The Source Format Philosophy
 
@@ -152,7 +135,7 @@ Check if a template exists before writing from scratch:
 
 ### Step 2: Read the style guide
 
-Before writing any `.md` file: read `references/markdown_style_guide.md`.
+When drafting a complete document with the bundled Markdown templates, read `references/markdown_style_guide.md`.
 
 Key rules to internalize:
 
@@ -186,7 +169,7 @@ accDescr: One or two sentences explaining what this diagram shows.
 
 Start from the template. Apply the markdown style guide. Place diagrams inline with related text — not in a separate "Figures" section.
 
-### Step 5: Commit as text
+### Step 5: Preserve the text source
 
 The `.md` file with embedded Mermaid is what gets committed. If you also generated a PNG or AI image, those are supplementary — the markdown is the source.
 
@@ -274,7 +257,7 @@ Literature review produces summaries with lots of relationship data. Use this sk
 
 ### With any skill that produces output documents
 
-Before finalizing any document from any skill, apply this skill's checklist:
+For a complete document using these Markdown templates, apply the following checks where relevant:
 
 - [ ] Does the document use a template? If so, did I start from the right one?
 - [ ] Are all diagrams in Mermaid with `accTitle` + `accDescr`?

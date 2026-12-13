@@ -6,6 +6,8 @@ license: CC-BY-NC-SA-4.0
 ---
 # Immunising an analysis
 
+The `phack` commands, numbered guides and `scripts/phack_cli.py` examples refer to an external toolkit, not files shipped here. Verify its location and interface before use. Without it, document the design card, search protocol and required calibration, and distinguish proposed diagnostics from those actually computed.
+
 Two situations, two answers.
 
 ## A. Before the data are analysed

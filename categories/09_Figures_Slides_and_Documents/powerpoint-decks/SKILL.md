@@ -9,6 +9,8 @@ license: CC-BY-NC-SA-4.0
 对象是**一个 .pptx 文件**。叙事与节奏归 `talk-decks`，这里只管文件本身：
 读结构、写内容、加图表、加备注、加切换、渲染验收。
 
+宿主工具能保留源模板、占位符、可编辑对象和备注时，可执行对应文件步骤。局部编辑只改指定页及受影响的引用，再读回并目检。仅在需要设计整套演讲时重新规划叙事。
+
 ## 何时使用
 
 - 从结构化内容生成 deck（标题、要点、图、表、备注）
@@ -28,7 +30,7 @@ license: CC-BY-NC-SA-4.0
 
 ## 工作流
 
-1. 先在 `talk-decks` 里定叙事与页数预算。
+1. 新建且需设计叙事时，先在 `talk-decks` 里定叙事与页数预算。
 2. 写 spec（每页 layout + title + bullets/image/table + notes）。
 3. `pptx_build.py spec.json -o deck.pptx`。
 4. `pptx_read.py deck.pptx` 读回页数、文字、备注，与 spec 比对。

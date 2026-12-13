@@ -11,9 +11,11 @@ metadata:
 
 Pyzotero is a Python wrapper for the [Zotero API v3](https://www.zotero.org/support/dev/web_api/v3/start). Use it to programmatically manage Zotero libraries: read items and collections, create and update references, upload attachments, manage tags, and export citations.
 
+For local read-only retrieval or export, use an available local connector or the local mode below. Remote credentials apply to remote API access. Preserve pagination and item keys. Do not escalate a local read to an upload or a write. Check partially completed writes before retrying.
+
 ## Authentication Setup
 
-**Required credentials** — get from https://www.zotero.org/settings/keys:
+**Required remote credentials** — get from https://www.zotero.org/settings/keys:
 - **User ID**: shown as "Your userID for use in API calls"
 - **API Key**: create at https://www.zotero.org/settings/keys/new
 - **Library ID**: for group libraries, the integer after `/groups/` in the group URL

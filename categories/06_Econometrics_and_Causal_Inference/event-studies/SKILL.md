@@ -20,7 +20,7 @@ Use this skill when the user wants to:
 
 ## Quick Decision Tree
 
-Before writing any code, determine the user's situation:
+For financial CAR, define the estimation and event windows, expected-return model and trading calendar. Sum actual minus expected returns over the event window and report missing days and overlapping events. For dynamic DID, reuse the identification and estimator choice from `did-analysis` once, then apply the event-time diagnostics here. Before coding a treatment design, determine the following.
 
 1. **Is treatment timing the same for all treated units?**
    - Yes → Traditional TWFE event study is fine. See `traditional-event-study.md`

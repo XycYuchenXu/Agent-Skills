@@ -30,7 +30,7 @@ git diff HEAD
 git ls-files --others --exclude-standard
 ```
 
-Read each changed or new file in its entirety — not just the diff.
+Cover each changed or new source file beyond the diff, reading large files in sections. Respect project exclusions and state any unreviewed scope.
 
 ## Step 3: Analyze for Issues
 
@@ -53,7 +53,7 @@ Before reporting, confirm each issue is legitimate:
 
 ## Step 5: Output Report
 
-Save to `.agents/code-reviews/[descriptive-name].md`.
+For a read-only review, return findings inline. For a requested file, use the specified destination or default to `.agents/code-reviews/[descriptive-name].md`.
 
 **Format for each issue:**
 
@@ -77,6 +77,6 @@ If no issues found: "Code review passed. No technical issues detected."
 
 ## Next Step
 
-After the review, suggest:
+Report a saved path only after checking the file exists. The example below applies only to a saved review in a host with the named external integrations installed. Otherwise give the applicable next step directly.
 
 > "Code review saved to `.agents/code-reviews/[name].md`. If issues were found, run `/hopla:code-review-fix .agents/code-reviews/[name].md` to fix them. If the review passed clean, proceed to the `execution-report` skill."

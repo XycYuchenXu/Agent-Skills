@@ -24,6 +24,8 @@ MarkItDown is a Python tool developed by Microsoft for converting various file f
 Scientific diagrams: if the deliverable needs a schematic, load `ai-visual-assets`;
 the generation method, prompt style and QA loop live there and are not restated here.
 
+A host extractor may handle supported pages, tables or OCR. Check headings, reading order, table dimensions and missing content against the original. Use the appropriate conversion workflow below for uncovered formats. Flag unresolved loss before treating the output as complete.
+
 ## Supported Formats
 
 | Format | Description | Notes |

@@ -4,7 +4,7 @@
 
 本文档说明：评分如何映射、数据从哪来、会议怎么处理、有哪些 caveat。
 
-recency_score、support_score、composite_score 的定义见 [skill.md](../skill.md) Step 3。support_score 详见 [support-grading.md](support-grading.md)。
+字段和填充阶段见 [data-schema.md](data-schema.md)。[检索脚本](../scripts/search_all.py) 仅在已有支撑度且缺综合分时按期刊层级 0.3、支撑度 0.3、时效性 0.4 补算。此处与[基金主题排序](../../references/fund-search-workflow.md)的用途和权重不同。原逐条支撑度分级表未随库提供，缺少依据时保留未核实状态，不能用期刊等级代替原文核查。
 
 ---
 

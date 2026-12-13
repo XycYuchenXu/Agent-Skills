@@ -9,6 +9,8 @@ license: CC-BY-NC-SA-4.0
 对象是**一个工作簿**。.xlsx 是 zip：`xl/workbook.xml` 存表结构，`xl/worksheets/sheetN.xml` 存单元格，
 `xl/sharedStrings.xml` 存共享字符串。
 
+若宿主工具能保持工作簿身份、公式、格式与未改区域，可在同一文件上完成对应步骤。先确认目标，部分写入后先读回。下表提供本地实现。两条路径都须核对公式、重算值及错误位置。只有结构检查时明确说明未验证重算结果。
+
 ## 何时使用
 
 - 从 CSV/JSON/表格数据生成规范工作簿（表头、列宽、冻结、公式）
@@ -63,6 +65,7 @@ soffice --headless --convert-to xlsx out.xlsx --outdir recalc
 python3 scripts/xlsx_check.py recalc/out.xlsx
 ```
 
+- 错误扫描只能发现文件中已保存的错误，不能代替公式引擎重算。
 - `openpyxl` 用 `data_only=True` 读的是**缓存值**；文件没被任何软件打开过时可能为 `None`。
 - 公式字符串必须以 `=` 开头；写入后检查 `ws["A1"].data_type == "f"`。
 - 跨表引用写 `'Sheet 2'!A1`，表名含空格必须加引号。

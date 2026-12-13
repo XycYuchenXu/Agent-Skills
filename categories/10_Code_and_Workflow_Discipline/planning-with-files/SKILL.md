@@ -34,11 +34,13 @@ license: CC-BY-NC-SA-4.0
 ---
 # Planning with Files
 
+Use this workflow when the task calls for persistent planning files. A request for a plan alone, a read-only review or an output in a specified temporary folder does not authorize initializing project state. Respect the requested destination. Tool count alone does not require persistent planning.
+
 Work like Manus: Use persistent markdown files as your "working memory on disk."
 
 ## FIRST: Restore Context (v2.2.0)
 
-**Before doing anything else**, check if planning files exist and read them:
+**For a persistent planning session, before doing anything else**, check if planning files exist and read them:
 
 1. If `task_plan.md` exists, read `task_plan.md`, `progress.md`, and `findings.md` immediately.
 2. Then check for unsynced context from a previous session:
@@ -52,6 +54,8 @@ $(command -v python3 || command -v python) ${CLAUDE_PLUGIN_ROOT}/scripts/session
 # Windows PowerShell
 & (Get-Command python -ErrorAction SilentlyContinue).Source "$env:USERPROFILE\.claude\skills\planning-with-files\scripts\session-catchup.py" (Get-Location)
 ```
+
+If the host does not set the plugin paths above, resolve `scripts/session-catchup.py` relative to this skill directory and use the same project argument.
 
 If catchup report shows unsynced context:
 1. Run `git diff --stat` to see actual code changes
