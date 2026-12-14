@@ -22,6 +22,7 @@ on an unstable claim, a missing evidence link, or a false scientific premise.
 Use this skill above the sentence level. Own the paper's scientific direction, claim architecture,
 evidence boundaries, section and paragraph functions, figure-text logic, and terminology.
 
+- If competing structures tell different stories about the contribution, consider the optional development review in `academic-paper-reviewer` before a major rewrite.
 - Use `academic-writing-standards` after the architecture is stable to draft or rewrite full prose.
 - Use `write-scientific-manuscript` to repair paragraph-level clarity and local reasoning.
 - Use `stance-and-posture-repair` once the claims are stable, to remove audit, defensive and

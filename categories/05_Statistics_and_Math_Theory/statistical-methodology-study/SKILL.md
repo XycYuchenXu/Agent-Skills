@@ -18,6 +18,8 @@ Unified router for the four theoretical and methodological stages of a statistic
 | **Step 3 — Simulation Study** | Design and run Monte Carlo benchmarks (delegated to standalone skill) | `statistical-experimental-evaluation` |
 | **Step 6 — Result Validation** | Audit problem-method-theory-simulation alignment and claim consistency | [references/result-validation.md](references/result-validation.md) |
 
+If a claim in the main draft could change which proof or simulation is worth pursuing, consider the optional development review in `academic-paper-reviewer` before committing resources.
+
 ## Core Discipline
 
 1. Load only the stage reference(s) needed for the current step.

@@ -1,19 +1,28 @@
 ---
 name: academic-paper-reviewer
-description: 'Simulate a multi-reviewer manuscript panel (EIC + 3 domain referees + Devil''s Advocate) using peer-review criteria for editorial verdicts and revision roadmaps. Triggers: review paper, referee report, 论文审稿, 模拟审稿人团队, 同行评审.'
-description_zh: 多审稿人面板模拟：主编 + 三位独立领域审稿人 + 魔鬼代言人，输出独立报告、编辑决定与修改路线图。本技能只拥有人设与面板机制；方法学、统计、新颖性等评审标准、CRITICAL/MAJOR/MINOR 分级与报告结构统一在 peer-review 定义，这里只引用不复述。触发词：论文审稿, 同行评审, 审稿意见, 审阅论文, 论文评价, 评审反馈, 挑刺, 审稿人回复, 答辩意见, 论文把关, review paper, peer...
+description: 'Guide research project development with occasional adversarial or subjective readings of the main draft. Simulate a journal panel for verdicts and revision roadmaps. Triggers: review paper, referee report, 科研项目推进, 文稿挑刺, 读者视角, 论文审稿, 模拟审稿人团队, 同行评审.'
+description_zh: 项目推进时可请一位独立读者审视主稿，由主 Agent 核实并筛选影响下一步的意见。正式同行评审可模拟主编、三位领域审稿人和魔鬼代言人，形成编辑决定与修改路线图。评审标准与严重程度沿用 peer-review。
 metadata:
-  version: 1.9.0
-  last_updated: '2026-04-23'
+  version: 1.10.0
+  last_updated: '2026-12-14'
   status: active
   data_access_level: verified_only
   task_type: open-ended
   related_skills:
-  - academic-paper
-  - academic-pipeline
+  - peer-review
+  - manuscript-optimizer
+  - paper-spine
 license: CC-BY-NC-SA-4.0
 ---
-# Academic Paper Reviewer — multi-reviewer panel profile
+# Academic Paper Reviewer
+
+## Development review (optional)
+
+When the next research decision hinges on the main draft, consider one fresh reader. Follow [the development review guide](references/development-review.md) and return to the project. The main agent weighs the feedback and owns the next step. Skip routine edits and unchanged questions. This branch requires no panel, score or separate report and cannot satisfy a formal review requirement.
+
+## Journal panel
+
+Use the remaining sections for a requested paper review, including quick and guided modes.
 
 A profile, not a criteria catalog. It simulates an international journal review panel: it configures reviewer identities, keeps their judgments independent, then synthesises an editorial decision and revision roadmap. Every reviewer applies the criteria, severity labels, and report anatomy defined in `peer-review`. If this file and `peer-review` ever disagree about what counts as a finding, `peer-review` wins.
 
@@ -139,12 +148,12 @@ Phase 2.5 (minor or major revision only) EIC Socratic revision coaching
 ## Integration
 
 ```text
-deep-research -> academic-paper -> integrity check -> academic-paper-reviewer
-  -> academic-paper (revision) -> academic-paper-reviewer (re-review) -> finalize
+deep-research -> manuscript draft -> integrity check -> academic-paper-reviewer
+  -> manuscript-optimizer (revision) -> academic-paper-reviewer (re-review) -> finalize
 ```
 
 The Revision Roadmap is the hand-off format for `manuscript-optimizer` revision mode. Agent definitions live in `agents/`; examples in `examples/`.
 
 ## Version
 
-Skill 1.9.0, last updated 2026-04-23, maintainer Cheng-I Wu. Sibling profiles: `peer-review` for the CNS lens, `academic-paper-reviewer` for scores.
+Local version 1.10.0 adds development review to the 1.9.0 panel profile maintained by Cheng-I Wu. Sibling profiles: `peer-review` for the CNS lens, `academic-paper-reviewer` for scores.

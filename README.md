@@ -186,7 +186,7 @@ python3 scripts/link_all_agents.py --purge-dangling # 仅清理指向本池同�
 |:--:|:--|:--|--:|
 | 01 | [`Text_Editing_Primitives`](categories/01_Text_Editing_Primitives) | 一段既有文本（词 / 句 / 段 / 标题 / 标点 / 语域 / 主张强度） | 14 |
 | 02 | [`Manuscript_and_LaTeX`](categories/02_Manuscript_and_LaTeX) | 一份学术稿件与 LaTeX 源码（结构、章节、公式、表格与排版机制） | 10 |
-| 03 | [`Review_and_Rebuttal`](categories/03_Review_and_Rebuttal) | 被评审的稿件、同行评议报告与逐条答辩回复信 | 6 |
+| 03 | [`Review_and_Rebuttal`](categories/03_Review_and_Rebuttal) | 开发中的主稿、同行评议报告与逐条答辩回复信 | 6 |
 | 04 | [`Literature_and_Research_Design`](categories/04_Literature_and_Research_Design) | 文献检索、引文核查、Zotero、立项构思与批判性检验 | 12 |
 | 05 | [`Statistics_and_Math_Theory`](categories/05_Statistics_and_Math_Theory) | 统计方法论、蒙特卡洛仿真、公式推导、定理证明、SymPy | 8 |
 | 06 | [`Econometrics_and_Causal_Inference`](categories/06_Econometrics_and_Causal_Inference) | 因果估计量（DID / IV / RDD / SCM / 事件研究 / R 与 Python 实证） | 11 |

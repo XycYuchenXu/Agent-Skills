@@ -164,6 +164,9 @@ Keep compact notes and valid outputs, not every example form or receipt. Read
 applicable methods fully on first use. On resume, recover saved choices and the
 next action; reopen needed original passages if their content was lost, even when
 files are unchanged. A read marker is not retained knowledge.
+
+If the draft leaves a choice between gathering evidence and narrowing the thesis, consider the optional development review in `academic-paper-reviewer`. Keep the independent review in step 6 separate.
+
 When available and authorized, delegate bounded work with real inputs and disjoint
 writes; inspect returned artifacts and manuscript use yourself. A worker's self-check
 is not independent review. No fixed team is required.
