@@ -6,8 +6,8 @@ Use this during development when an outside reading could change a concrete choi
 
 Use the user's current main document or identify it from the project build or handoff. Follow relevant TeX (.tex) includes, read the active Word manuscript (.doc or .docx) with an appropriate reader, or use the substantive Markdown (.md) draft. Preserve equation, figure and section anchors. Avoid stale exports, unrelated notes and generated copies. If the source is ambiguous or inaccessible, use an identified excerpt with explicit limits or skip the review. Do not create a manuscript to trigger it.
 
-- **Adversarial** when the decision turns on validity. Ask what specific counterexample, competing explanation or missing comparison would overturn the claim under its stated assumptions.
-- **Subjective** when the decision turns on comprehension or perceived value. Ask an intended reader to restate the contribution unaided, then identify where interest or trust changed and why. Treat this as one reader's experience.
+- **Adversarial** when a specific claim needs a stress test. Ask what specific counterexample, competing explanation or missing comparison would overturn the claim under its stated assumptions.
+- **Objective** when deciding what the evidence warrants or which gap to address next. State the relevant criterion and trace the claim through its assumptions, derivation and reported results. Cite supporting and conflicting evidence. Distinguish supported, contradicted and unresolved claims. Missing evidence alone leaves a claim unresolved.
 
 ## Give one reviewer a clean start
 
@@ -17,13 +17,13 @@ If isolation is unavailable or delegation is disallowed, skip this optional pass
 
 Adapt this brief to the chosen perspective.
 
-> Read only the supplied material as [perspective] for [audience]. Address [question]. Do not consult project history or prior feedback, edit files, delegate further or run experiments. Return at most three observations that could change the decision. Give a precise locator, what you read, the consequence and the smallest check or change that would resolve it. Separate preferences from defects. If nothing material emerges, say so.
+> Use the [adversarial or objective] mode selected by the main agent. Read only the supplied material. Address [question]. Do not consult project history or prior feedback, edit files, delegate further or run experiments. Return at most three observations that could change the decision. Give a precise locator, what you read, the consequence and the smallest check or change that would resolve it. Separate preferences from defects. If nothing material emerges, say so.
 
 ## The main agent decides
 
 Check each observation against the actual passage, assumptions, evidence and project goal. Separate the underlying concern from the proposed remedy. Apply the criteria in `peer-review` when judging validity. Reviewer confidence alone sets no priority.
 
-- **Act** on a supported issue that changes correctness, the central contribution, a consequential reader interpretation or the next investment. Choose the smallest sufficient response within scope. Verify the affected result or passage.
+- **Act** on a supported issue that changes correctness, the central contribution, the consistency of the argument or the next investment. Choose the smallest sufficient response within scope. Verify the affected result or passage.
 - **Test** a consequential but uncertain objection with a discriminating check. If unresolved, qualify only the dependent claim and proceed elsewhere. A real limitation stays visible even when costly to address.
 - **Defer or discard** redundant caveats, speculative objections outside the stated scope, stylistic preferences and exhaustive experiments with no decision value. Avoid adding defensive prose or expanding the backlog by default.
 

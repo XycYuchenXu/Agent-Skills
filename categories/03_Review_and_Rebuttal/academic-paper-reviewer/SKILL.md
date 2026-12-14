@@ -1,9 +1,9 @@
 ---
 name: academic-paper-reviewer
-description: 'Guide research project development with occasional adversarial or subjective readings of the main draft. Simulate a journal panel for verdicts and revision roadmaps. Triggers: review paper, referee report, 科研项目推进, 文稿挑刺, 读者视角, 论文审稿, 模拟审稿人团队, 同行评审.'
-description_zh: 项目推进时可请一位独立读者审视主稿，由主 Agent 核实并筛选影响下一步的意见。正式同行评审可模拟主编、三位领域审稿人和魔鬼代言人，形成编辑决定与修改路线图。评审标准与严重程度沿用 peer-review。
+description: 'Guide research project development with adversarial or objective review of the main draft. Simulate a journal panel for verdicts and revision roadmaps. Triggers: review paper, referee report, 科研项目推进, 对抗评审, 客观评审, 论文审稿, 模拟审稿人团队, 同行评审.'
+description_zh: 主稿能影响项目推进时，主 Agent 选择对抗评审或客观评审，核实并筛选影响下一步的意见。正式同行评审可模拟主编、三位领域审稿人和魔鬼代言人，形成编辑决定与修改路线图。评审标准与严重程度沿用 peer-review。
 metadata:
-  version: 1.10.0
+  version: 1.10.1
   last_updated: '2026-12-14'
   status: active
   data_access_level: verified_only
@@ -18,7 +18,7 @@ license: CC-BY-NC-SA-4.0
 
 ## Development review (optional)
 
-When the next research decision hinges on the main draft, consider one fresh reader. Follow [the development review guide](references/development-review.md) and return to the project. The main agent weighs the feedback and owns the next step. Skip routine edits and unchanged questions. This branch requires no panel, score or separate report and cannot satisfy a formal review requirement.
+When the next research decision hinges on the main draft, choose one independent review mode, adversarial or objective. Follow [the development review guide](references/development-review.md) and return to the project. The main agent weighs the feedback and owns the next step. Skip routine edits and unchanged questions. This branch requires no panel, score or separate report and cannot satisfy a formal review requirement.
 
 ## Journal panel
 
@@ -156,4 +156,4 @@ The Revision Roadmap is the hand-off format for `manuscript-optimizer` revision 
 
 ## Version
 
-Local version 1.10.0 adds development review to the 1.9.0 panel profile maintained by Cheng-I Wu. Sibling profiles: `peer-review` for the CNS lens, `academic-paper-reviewer` for scores.
+Local version 1.10.1 adds development review to the 1.9.0 panel profile maintained by Cheng-I Wu. Sibling profiles: `peer-review` for the CNS lens, `academic-paper-reviewer` for scores.
