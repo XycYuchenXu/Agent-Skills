@@ -5,6 +5,14 @@ on:
     branches: [ main ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      macos_runner:
+        description: macOS runner for Python 3.12 and ZIP verification
+        type: choice
+        default: macos-26-intel
+        options:
+          - macos-26-intel
+          - macos-latest
 
 permissions:
   contents: read
@@ -22,7 +30,8 @@ jobs:
           - python: "3.11"
             os: ubuntu-latest
           - python: "3.12"
-            os: macos-latest
+            # Keep automatic checks off the capacity-constrained ARM64 pool.
+            os: ${{ inputs.macos_runner == 'macos-latest' && 'macos-latest' || 'macos-26-intel' }}
           - python: "3.13"
             os: ubuntu-latest
     runs-on: ${{ matrix.os }}
