@@ -38,6 +38,8 @@
 4. 多 Agent 同目录时禁用 `git stash` / `git clean` / `git reset --hard` / `git checkout -- .`；
 5. 保留个人 TeX 约定，限制扫描范围，验收或排障时按需查看产物。
 
+项目推进时，主 Agent 即使只收到“继续推进项目”，也会根据主稿和待决问题判断是否调用 [开发评审](../categories/03_Review_and_Rebuttal/academic-paper-reviewer/references/development-review.md)。例如，正在决定要不要扩大模拟研究时，主稿的关键假设可能值得独立质疑。只修公式编号时跳过。全局协议只负责触发，评审方法与意见取舍由技能维护。
+
 维护建议仅在有需求时采用。纯文本通常用 `.ai/index.md` 配合 `rg` 即可。四个以上 Agent 长期协作且需要跨会话记忆时，再评估本地 MCP 记忆服务。
 
 项目专属内容（入口文件、编译命令、数据路径）写进各项目自己的 `AGENTS.md`，不要塞进全局文件。

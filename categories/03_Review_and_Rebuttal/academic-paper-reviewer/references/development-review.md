@@ -11,7 +11,7 @@ Use the user's current main document or identify it from the project build or ha
 
 ## Give one reviewer a clean start
 
-Where delegation is permitted and a fresh reading is useful, the main agent may request one new read-only subagent without inherited conversation or prior project memory. Disable history and memory retrieval where supported. Give it only the relevant draft or excerpts, essential exhibits, audience, constraints and a neutral question. Omit your preferred answer, previous reviews and author defenses. Preserve applicable instructions and confidentiality. Do not forward private materials to an external service.
+When this pass is warranted and delegation is permitted, the main agent requests one new read-only subagent without inherited conversation or prior project memory. Disable history and memory retrieval where supported. Give it only the relevant draft or excerpts, essential exhibits, audience, constraints and a neutral question. Omit your preferred answer, previous reviews and author defenses. Preserve applicable instructions and confidentiality. Do not forward private materials to an external service.
 
 If isolation is unavailable or delegation is disallowed, skip this optional pass or perform a labeled self-check. Never claim independence or memory isolation you cannot establish. Continue unrelated work while waiting.
 

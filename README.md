@@ -148,7 +148,7 @@ flowchart LR
 </details>
 
 技能之外还有第二类共享物：**一份全局规则文件** `~/.agents/AGENTS.md`（跨 Agent 协作协议：开工先读项目 `.ai/`
-状态、混合 `.tex`/`.md`/`R`/`.py` 按行号读、`handoff` 交接格式、多 Agent 并发禁令）。
+状态、按项目决策需要自动触发主稿评审、混合 `.tex`/`.md`/`R`/`.py` 按行号读、`handoff` 交接格式、多 Agent 并发禁令）。
 `scripts/link_global_rules.py` 把它挂到各家全局位置：Codex `~/.codex/AGENTS.md`、Antigravity
 `~/.gemini/config/rules/00-shared.md`、WorkBuddy `~/.codebuddy/rules/00-shared.md`、Claude 用 `@` include；
 DSH 原生读 `~/.agents/AGENTS.md`，无需挂载。证据与坑见 [docs/GLOBAL-RULES.md](docs/GLOBAL-RULES.md)。
