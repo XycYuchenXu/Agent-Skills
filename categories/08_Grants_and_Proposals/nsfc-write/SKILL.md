@@ -1,6 +1,6 @@
 ---
 name: nsfc-write
-description: 'MANDATORY / ALWAYS use as the NSFC project-proposal profile (青年/面上/重点): official outline, compliance/限项 (policy-and-compliance.md), and fund-*/nsfc-figure dispatch; universal craft in grant-proposal-craft. Triggers: NSFC, 国自然, 标书撰写.'
+description: 'NSFC project grants (青年/面上/重点): outline, compliance, all sections & figures. 国自然标书'
 description_zh: 国家自然科学基金项目类档案（青年/面上/重点/区域联合）：官方提纲结构约束、合规与限项核查、写作范式及专项章节路由。
 version: 0.1.0
 license: CC-BY-NC-SA-4.0
@@ -13,11 +13,11 @@ license: CC-BY-NC-SA-4.0
 
 | 任务 | 优先使用 |
 |---|---|
-| 研究意义、项目背景、立项依据 1.1 | `fund-background-writer` |
-| 国内外研究现状、文献综述、文献评述、立项依据 1.2 | `fund-literature-review-writer` |
-| 研究目标、研究内容、关键科学问题 | `fund-research-content-writer` |
-| 研究方法、技术路线、创新和特色 | `fund-technical-route-writer` |
-| 图表、概念图、技术路线图、研究内容关系图 | `nsfc-figure` |
+| 研究意义、项目背景、立项依据 1.1 | [references/fund-background-writer/guide.md](references/fund-background-writer/guide.md) |
+| 国内外研究现状、文献综述、文献评述、立项依据 1.2 | [references/fund-literature-review-writer/guide.md](references/fund-literature-review-writer/guide.md) |
+| 研究目标、研究内容、关键科学问题 | [references/fund-research-content-writer/guide.md](references/fund-research-content-writer/guide.md) |
+| 研究方法、技术路线、创新和特色 | [references/fund-technical-route-writer/guide.md](references/fund-technical-route-writer/guide.md) |
+| 图表、概念图、技术路线图、研究内容关系图 | [references/nsfc-figure/guide.md](references/nsfc-figure/guide.md) |
 | 限项、AI 使用规范、申请代码、项目类型定位、合规核查 | [references/policy-and-compliance.md](references/policy-and-compliance.md) |
 | 完整模板解析、指南映射、大纲冻结 | [通用模板映射](../grant-proposal-craft/references/template-map.md)，返回本档案核对官方提纲 |
 | 产学研、企业揭榜、其他专项的考核指标、预期成果、进度安排、验收方法 | `write-grant-proposal` 的专项步骤 |

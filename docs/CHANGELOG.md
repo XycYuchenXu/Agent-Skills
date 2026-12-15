@@ -1,5 +1,22 @@
 # 变更记录
 
+## 8.0 — 2026-12
+
+- **全量加载瘦身与无损同对象收口（108 → 63 技能，客户端目录字符降幅 ~68%）**：
+  - **移除 4 项与已装插件重名且无独有内容的本地镜像**：比对后删除 `credentials`、`uv`、`literature-search-arxiv`、`literature-search-openalex`，相关引用改指 `paper-lookup` 与已装插件。
+  - **15 项同对象、同许可无损合并（保留 100% 功能并集与 `MIT`/`CC-BY-NC-SA-4.0` 隔离）**：
+    - 第 1 类（14→6）：`de-ai-tone`（MIT）收口 7 项 `stephenturner/skill-deslop` 表层原语至 `references/primitives/`；`academic-writing-standards` 收口 `text-edit-contract`。
+    - 第 2 类（10→6）：`latex-source-editing` 收口数学符号/表格/数学写作；`manuscript-optimizer` 收口 `draft-marker-discipline`。
+    - 第 3 类（6→4）：`rebuttal-response` 收口 `rebuttal-guidance` 与 `submission-audit`。
+    - 第 4 类（12→9）：`claim-source-verification` 收口 `citation-verifier`。
+    - 第 5 类（8→5）：`proof-architect` 收口 `proof-writer` 与 `formula-derivation`；`statistical-methodology-study` 收口 `statistical-experimental-evaluation`。
+    - 第 6 类（11→4）：`causal-inference-mixtape` 收口 6 项单估计量模块；新建 `empirical-analysis-workflows` 合并 R/Python 实证全流程。
+    - 第 7 类（9→8）：`parallel-computing` 收口 `optimize-for-gpu`。
+    - 第 8 类（10→5）：`nsfc-write` 收口 5 项 NSFC 专有 Layer-3 模块。
+    - 第 9 类（13→9）：新建 `office-documents` 合并 Word/Excel/PowerPoint/PDF；`figure-pipeline` 收口 `figure-planning`。
+    - 第 10 类（14→6）：新建 `verification-discipline` 合并 4 项验证纪律技能；`project-organization` 收口 `content-consolidation` 与 `task-closeout`；`code-review` 收口 `karpathy-guidelines`。
+  - **双语 `description` 压缩**：63 项技能的 `description` 统一压缩至 ≤90 字符（均值 ~77.7 字符），本地技能总注入降至 ~10.5K 字符，使本地 + 内置 + 全部已装插件在 Antigravity 下实现零截断全量加载。
+
 ## 未发布
 
 - 共享协议在项目推进中主动判断主稿评审的价值，满足条件时无需用户点名即可调用开发评审分支。

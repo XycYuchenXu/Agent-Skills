@@ -1,6 +1,6 @@
 ---
 name: de-ai-tone
-description: 'Composition layer for removing AI-generated flavor from finished text across corpus-validated Chinese and English primitives (no AIGC-detector gaming). Triggers: 去AI味, 降AI率, AIGC降重, 改成人话, deslop, humanize writing, remove AI tone.'
+description: 'Remove AI flavor via 7 surface primitives (lexicon/syntax/chain/punct/rhetoric). 去AI味/降AI率'
 description_zh: 去 AI 味的编排层与证据库：判断命中哪个文本基元、按什么顺序执行、如何验收。持有 629 篇 / 283 万字中文对照语料、逐字白名单、三个计量脚本与能力边界；不承诺任何 AIGC 检测分数。规则本身分散在十个基元技能里，本技能只做路由、编排与证据。触发词：去AI味, 降AI率, 降低AIGC, 降AIGC, 去除AI痕迹, 改成人话, 去机器味, AI味, 模板感, 翻译腔, 翻案腔, 破折号滥用, 冒号滥用, 句句同构, 段...
 license: MIT
 tags:
@@ -26,20 +26,20 @@ tags:
 **不拥有**（直接加载对应基元）
 | 对象 | 基元 |
 |---|---|
-| 词、搭配 | `lexicon-deflation` |
-| 句式框架、修辞格 | `rhetoric-repair` |
-| 句内句法 | `sentence-syntax-repair` |
-| 相邻句关系 | `sentence-chain-repair` |
-| 标点、排版记号 | `punctuation-discipline` |
-| 段首、段落单位 | `paragraph-opening-repair` |
-| 标题、列表 | `heading-and-list-hygiene` |
+| 词、搭配 | [references/primitives/lexicon-deflation.md](references/primitives/lexicon-deflation.md) |
+| 句式框架、修辞格 | [references/primitives/rhetoric-repair.md](references/primitives/rhetoric-repair.md) |
+| 句内句法 | [references/primitives/sentence-syntax-repair.md](references/primitives/sentence-syntax-repair.md) |
+| 相邻句关系 | [references/primitives/sentence-chain-repair.md](references/primitives/sentence-chain-repair.md) |
+| 标点、排版记号 | [references/primitives/punctuation-discipline.md](references/primitives/punctuation-discipline.md) |
+| 段首、段落单位 | [references/primitives/paragraph-opening-repair.md](references/primitives/paragraph-opening-repair.md) |
+| 标题、列表 | [references/primitives/heading-and-list-hygiene.md](references/primitives/heading-and-list-hygiene.md) |
 | 作者姿态 | `stance-and-posture-repair` |
 | 主张与证据 | `claim-calibration` |
 | 语域转换 | `register-conversion` |
 
 ## 契约
 
-先加载 `text-edit-contract`。本技能的全部动作都受其六条硬约束：白名单、信息守恒、结构冻结、最小改动、不确定则保留、不虚构声音。**去 AI 味不是重写，是在白名单内做最小修正。**
+先遵循 `academic-writing-standards` 中的编辑契约（白名单、信息守恒、结构冻结、最小改动、不确定则保留、不虚构声音）。**去 AI 味不是重写，是在白名单内做最小修正。**
 
 ## 三种模式
 
@@ -55,13 +55,13 @@ tags:
 
 | 症状 | 基元 | 该基元做什么 |
 |---|---|---|
-| 词不对：AI 词、宣传形容词、空洞宏大词、模糊归因、清嗓、起手式 | `lexicon-deflation` | 换成信息量相当的中性表达，或点名来源 |
-| 框架不对："不是 A 而是 B"、假范围、设问自答、理想化喻体、生造概念 | `rhetoric-repair` | 直接给判断，去掉舞台装置 |
-| 句子别扭：过长定语、"当…时"、话题壳、名词化、轻动词、被动 | `sentence-syntax-repair` | 还原动词、拆前置修饰、按语域决定被动 |
-| 句子连读像填表：连续同构、同头排比、句长过匀 | `sentence-chain-repair` | 打散其中一句的骨架（句长本身不改） |
-| 标点扎眼：破折号、提示性冒号、顿号三连、分号拼接、粗体 | `punctuation-discipline` | 换成句号、逗号、括号或分句 |
-| 段首突兀：没有回指、连接词起段、一点稀释 | `paragraph-opening-repair` | 补"这/那/其"，直接陈述，拆掉重复 |
-| 标题列表像模板：一、二、三、内联标题、列表外套、空转句 | `heading-and-list-hygiene` | 删编号，把列表还原成散文 |
+| 词不对：AI 词、宣传形容词、空洞宏大词、模糊归因、清嗓、起手式 | `de-ai-tone` | 换成信息量相当的中性表达，或点名来源 |
+| 框架不对："不是 A 而是 B"、假范围、设问自答、理想化喻体、生造概念 | `de-ai-tone` | 直接给判断，去掉舞台装置 |
+| 句子别扭：过长定语、"当…时"、话题壳、名词化、轻动词、被动 | `de-ai-tone` | 还原动词、拆前置修饰、按语域决定被动 |
+| 句子连读像填表：连续同构、同头排比、句长过匀 | `de-ai-tone` | 打散其中一句的骨架（句长本身不改） |
+| 标点扎眼：破折号、提示性冒号、顿号三连、分号拼接、粗体 | `de-ai-tone` | 换成句号、逗号、括号或分句 |
+| 段首突兀：没有回指、连接词起段、一点稀释 | `de-ai-tone` | 补"这/那/其"，直接陈述，拆掉重复 |
+| 标题列表像模板：一、二、三、内联标题、列表外套、空转句 | `de-ai-tone` | 删编号，把列表还原成散文 |
 | 语气不对：审计腔、防御腔、自我批评、开发者腔、承诺腔 | `stance-and-posture-repair` | 直接推进主张，保留必要限定 |
 | 话说太满或太怂：SOTA、first、solve、hedge 叠三层 | `claim-calibration` | 让主张强度等于证据强度 |
 | 语体不对：要改成小红书/知乎/学术/文学 | `register-conversion` | 换语域，不换事实 |
@@ -98,7 +98,7 @@ tags:
 
 ## 流程（rewrite）
 
-1. 加载 `text-edit-contract`，锁定结构。
+1. 加载 `academic-writing-standards`，锁定结构。
 2. 判语言、语域、是否有风格参考（有则先读，冲突时风格文档优先）。
 3. 诊断：只找**可定位的触发标记**，列成清单（哪一句、哪个对象）。
 4. 按"对象从大到小"调用基元，逐条最小改动。
@@ -140,7 +140,7 @@ python3 scripts/check-translationese.py <dir...>
 
 ## 相邻技能
 
-- 契约：`text-edit-contract`
+- 契约：`academic-writing-standards`
 - 基元：见上表
 - 学术润色与忠实度：`academic-writing-standards`
 - 投稿前审查：`pre-submission-reviewer`

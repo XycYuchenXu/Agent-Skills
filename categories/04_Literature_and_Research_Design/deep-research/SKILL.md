@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: '13-agent systematic academic research pipeline: research question framing, multi-source search, cross-source synthesis, Socratic dialogue, evidence verification, and structured reports. Triggers: deep research, systematic review, 深度研究, 文献综述.'
+description: '13-agent systematic academic research pipeline with evidence verification. 深度研究'
 description_zh: 研究 深度研究 文獻回顧 文献综述 系统性文献综述 元分析 事实查核 引导研究 梳理前沿
 metadata:
   version: 2.9.3

@@ -1,6 +1,6 @@
 ---
 name: sympy
-description: 'MANDATORY / ALWAYS use for Python symbolic mathematics: exact algebraic simplification, calculus (derivatives/integrals/limits), symbolic matrices, equation solving, LaTeX/code export. Triggers: sympy, 符号计算, 符号代数, 符号求导, 矩阵化简.'
+description: 'Python symbolic math: exact algebra, calculus, matrices, equation solving. 符号计算'
 description_zh: Python 符号代数与符号数学计算库：支持精确微积分、矩阵代数、符号方程求解、泰勒级数展开及定理公式验证。 适用场景与触发词：sympy, 符号计算, 符号代数, 符号微积分, 符号求导, 方程求解, 矩阵化简, 理论推导计算。
 license: https://github.com/sympy/sympy/blob/master/LICENSE
 metadata:

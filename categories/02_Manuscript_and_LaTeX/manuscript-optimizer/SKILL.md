@@ -1,6 +1,6 @@
 ---
 name: manuscript-optimizer
-description: 'Audit and restructure manuscripts whose scientific question, claim hierarchy, evidence chain, section flow, or figures are unclear or out of sync before sentence polishing. Triggers: manuscript restructure, 论文重构, 论证链梳理, 大修优化.'
+description: 'Macro manuscript restructure (claims/flow/figures) + draft markers. 论文重构/草稿标记'
 description_zh: 稿件结构与论证的审计与重构：科学问题、主张层级、证据链、章节逻辑、图表、术语、行文是否清晰或彼此脱节。用于句级润色之前。适用于论证不稳定、主张与证据不匹配、章节顺序混乱、术语漂移。触发词：稿件优化, 论证结构, 主张层级, 证据链, 章节逻辑, 术语漂移, 结构审计, 论文重构.
 license: CC-BY-NC-SA-4.0
 ---
@@ -24,10 +24,11 @@ evidence boundaries, section and paragraph functions, figure-text logic, and ter
 
 - If competing structures tell different stories about the contribution, consider the optional development review in `academic-paper-reviewer` before a major rewrite.
 - Use `academic-writing-standards` after the architecture is stable to draft or rewrite full prose.
+- Use [references/draft-marker-discipline/guide.md](references/draft-marker-discipline/guide.md) for auditable in-source TODO/marker tracking across multi-session manuscripts.
 - Use `write-scientific-manuscript` to repair paragraph-level clarity and local reasoning.
 - Use `stance-and-posture-repair` once the claims are stable, to remove audit, defensive and
   self-critical writing from the main text and SI.
-- Use `punctuation-discipline` (marks) and `sentence-chain-repair` (rhythm) last.
+- Use `de-ai-tone` (marks) and `de-ai-tone` (rhythm) last.
 - Use `write-scientific-manuscript` only when the claims are stable and Results needs local flow repair.
 - Use `academic-writing-standards` instead for a Review, survey, or Perspective.
 
@@ -311,8 +312,8 @@ units, and retain technical distinctions that change the scientific meaning.
 
 ## Prohibited patterns
 
-Canonical owners: `lexicon-deflation` (words), `claim-calibration` (claim
-strength), `sentence-chain-repair` (log sequences). This is the manuscript-local
+Canonical owners: `de-ai-tone` (words), `claim-calibration` (claim
+strength), `de-ai-tone` (log sequences). This is the manuscript-local
 view; do not add new rules here.
 
 Reject or rewrite these patterns unless the evidence and context specifically justify them:

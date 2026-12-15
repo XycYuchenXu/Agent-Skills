@@ -1,6 +1,6 @@
 ---
 name: paper-lookup
-description: 'MANDATORY / ALWAYS use when querying 10 academic paper REST APIs (arXiv, OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall, etc.) for papers, citations, DOIs, or PDFs. Triggers: paper lookup, DOI lookup, 论文快速查找, 获取全文.'
+description: 'Query 10 paper REST APIs (arXiv/OpenAlex/Crossref/S2/CORE/Unpaywall). 论文/DOI查询'
 description_zh: 论文元数据与全文多源快速检索：根据 DOI、arXiv ID 或标题秒级定位论文信息与下载渠道。 适用场景与触发词：论文快速查找, doi查询, 获取论文全文, 论文下载链接, 论文元数据。
 metadata:
   skill-author: K-Dense Inc.

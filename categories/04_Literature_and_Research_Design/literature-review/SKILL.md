@@ -1,6 +1,6 @@
 ---
 name: literature-review
-description: 'MANDATORY / ALWAYS use for comprehensive systematic literature reviews across academic databases: synthesis, thematic structuring, evidence grading, and formatted reports. Triggers: literature review, 文献综述, 系统性文献回顾, 研究现状.'
+description: 'Systematic literature reviews: multi-DB synthesis, themes, grading. 文献综述'
 description_zh: 系统性学术文献综述：跨多个核心数据库执行文献收集、证据综合、研究脉络梳理与空白分析。 适用场景与触发词：文献综述, 系统性文献回顾, 研究现状梳理, 文献脉络分析, 领域进展综述。
 allowed-tools: Read Write Edit Bash
 license: MIT license
@@ -13,7 +13,7 @@ metadata:
 
 Conduct systematic, comprehensive literature reviews following rigorous academic methodology. Search multiple literature databases, synthesize findings thematically, verify all citations for accuracy, and generate professional output documents in markdown and PDF formats.
 
-This skill uses `paper-lookup`, `literature-search-arxiv`, `literature-search-openalex`, and `pyzotero` for academic literature discovery and retrieval, plus specialized tools for citation verification, result aggregation, and document generation. For broad multi-phase research inquiry and Socratic dialogue beyond literature synthesis, use `deep-research`.
+This skill uses `paper-lookup` (plus installed arXiv/OpenAlex plugins) and `pyzotero` for academic literature discovery and retrieval, plus specialized tools for citation verification, result aggregation, and document generation. For broad multi-phase research inquiry and Socratic dialogue beyond literature synthesis, use `deep-research`.
 
 ## When to Use This Skill
 
@@ -65,9 +65,7 @@ Literature reviews follow a structured, multi-phase workflow:
    related terms per concept; Boolean combination; inclusion/exclusion criteria fixed before searching;
    minimum three complementary databases; document the date, range, string and hit count for each.
 2. **Execute the searches (delegated).** Query routing is `paper-lookup`; each database's API and
-   syntax belong to its adapter — `literature-search-arxiv`, `paper-lookup`,
-   `paper-lookup`, `literature-search-openalex`, `paper-lookup`, `paper-lookup`,
-   `paper-lookup` for full text. Do not restate their query syntax here.
+   syntax belong to its adapter — `paper-lookup` (and installed arXiv/OpenAlex plugins) for full text. Do not restate their query syntax here.
 3. **Aggregate and de-duplicate.** Export JSON per database, merge, then run
    `scripts/search_databases.py --deduplicate` (DOI first, title fallback) and record how many
    duplicates were removed.
@@ -170,9 +168,9 @@ Literature reviews follow a structured, multi-phase workflow:
 
 Every citation must be checked before finalizing, but the check is not this skill's method:
 
-- bibliography hygiene + online existence/field verification → `citation-verifier`
+- bibliography hygiene + online existence/field verification → `claim-source-verification`
   (`scripts/verify_citations.py` here remains a convenience wrapper for DOI resolution; the
-  operator and its severity grading live in `citation-verifier`)
+  operator and its severity grading live in `claim-source-verification`)
 - whether a cited paper supports the sentence citing it → `claim-source-verification`
 - formatting in one venue style → `citation-management`
 
@@ -217,10 +215,10 @@ Each database is an adapter; this skill does not repeat their syntax:
 | Source | Adapter |
 |---|---|
 | PubMed / PMC | `paper-lookup`, `paper-lookup` |
-| arXiv | `literature-search-arxiv` |
+| arXiv | `paper-lookup` / arXiv plugin |
 | bioRxiv / medRxiv | `paper-lookup` |
 | Europe PMC | `paper-lookup` |
-| OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall | `paper-lookup`, `literature-search-openalex` |
+| OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall | `paper-lookup` / OpenAlex plugin |
 | Full-text PDF retrieval | `paper-lookup` |
 
 **Citation chaining** is part of the protocol, not of any adapter: take the included studies'
@@ -230,7 +228,7 @@ criteria, and document the added count in the PRISMA flow.
 ## Citation Style
 
 Formatting is owned by `citation-management` (APA, Nature, Vancouver, Chicago, IEEE). This skill only
-requires one style used consistently and a reference list checked by `citation-verifier`.
+requires one style used consistently and a reference list checked by `claim-source-verification`.
 
 **Source prioritization** (citation thresholds, venue tiers, author reputation) is owned by
 `paper-lookup`; see `research-lookup/references/database-selection.md` rather than

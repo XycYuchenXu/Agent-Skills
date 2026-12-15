@@ -1,6 +1,6 @@
 ---
 name: theory-paper-writing
-description: 'MANDATORY / ALWAYS use when writing Theoretical ML/Statistics papers (COLT, NeurIPS Theory, Annals): definition-assumption-theorem pipelines, proof sketches, sample/regret bounds, appendix roadmap. Triggers: theory paper, COLT, 理论论文写作, 泛化界, 收敛性.'
+description: 'Theoretical ML/Stats papers (COLT/Annals): def-thm pipelines, bounds. 理论论文'
 description_zh: 理论论文写作 理论推导 泛化误差界 收敛性证明 样本复杂度 极小极大下界
 tags:
 - Theoretical CS

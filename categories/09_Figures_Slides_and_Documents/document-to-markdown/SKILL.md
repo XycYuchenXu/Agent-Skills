@@ -1,6 +1,6 @@
 ---
 name: document-to-markdown
-description: 'MANDATORY / ALWAYS use when converting PDF, DOCX, PPTX, XLSX, HTML, images (OCR), or audio into clean structured Markdown. Triggers: 转Markdown, PDF转MD, 文档解析, markitdown, convert to markdown.'
+description: 'Convert PDF/DOCX/PPTX/XLSX/HTML/OCR/audio to clean Markdown. 文档转Markdown'
 description_zh: 任意格式转结构化 Markdown：格式覆盖、表格保真、OCR 回退、有损时拒绝。触发词：转Markdown, PDF转MD, 文档解析.
 allowed-tools: Read Write Edit Bash
 license: MIT

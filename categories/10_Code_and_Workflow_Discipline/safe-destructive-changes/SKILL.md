@@ -1,6 +1,6 @@
 ---
 name: safe-destructive-changes
-description: 'Required before large-scale destructive or hard-to-reverse ops (bulk delete, mass rename, overwrite, migration): baseline, rollback plan, per-item safety proof. Triggers: bulk delete, rollback, 批量删除, 回滚方案, 危险操作.'
+description: 'Safety gate before bulk delete/rename/migration: baseline, rollback. 危险操作回滚'
 description_zh: 在执行任何规模化、破坏性或难以回退的操作之前（批量删除、移动、改名、覆盖、就地重写、依赖或语言迁移、跨多文件批改）：先取基线、先定回滚方案、每条删除都要能用一句话证明其安全。适用于一次改动触及大量路径、即将覆盖或删除内容、或"反正能回退"正在代替论证的场景。不用于决定事后重新验证的范围。
 license: CC-BY-NC-SA-4.0
 ---
@@ -72,7 +72,7 @@ The bar rises with the cost of being wrong. The table below lists the **exemptio
 | Scratch and intermediate files you created this task | None — remove them. |
 | A safety snapshot **you took for this task** | Remove only once the change is verified **and** the snapshot is no longer your only rollback. |
 | Duplicate copies | Proof of byte-exactness against the retained copy. |
-| Content merged elsewhere | Content-preservation evidence per [content-consolidation](../content-consolidation/SKILL.md). |
+| Content merged elsewhere | Content-preservation evidence per [content-consolidation](../project-organization/references/content-consolidation/guide.md). |
 | Evidence, results, figures, provenance records | A specific reason per study/artifact group, with affected paths identified. Whole obsolete study outputs may be retired within authorized scope; protect publication evidence and active dependencies. |
 | Valid results, favorable or unfavorable | Publication evidence and active dependencies stay. Nonpublication results may be deleted after current-use review, even when independent or once informative; use the same criteria for success and failure. |
 | Anything a check, manifest, or test names | Reproduce the check after changing it, or do not change it. |
@@ -114,13 +114,13 @@ Details and commands: [references/execution-safety.md](references/execution-safe
 
 Land the change in stages that each end in a checkable state, and run the **invalidated** checks at every stage boundary rather than all of them at the end. A failure found after three further stages is three stages' worth of debugging; the same failure found immediately is one.
 
-"Invalidated" is the operative word. Each stage invalidates some checks — usually the path-sensitive, import, and boundary tests that touch what changed — and leaves self-contained results untouched. Re-run the first; confirm the second is still current. Do not re-execute everything at every boundary for reassurance, and do not skip the boundary because the full suite is expensive. Scope comes from `incremental-verification`.
+"Invalidated" is the operative word. Each stage invalidates some checks — usually the path-sensitive, import, and boundary tests that touch what changed — and leaves self-contained results untouched. Re-run the first; confirm the second is still current. Do not re-execute everything at every boundary for reassurance, and do not skip the boundary because the full suite is expensive. Scope comes from `verification-discipline`.
 
 When a check fails, **stop and repair before continuing**. Do not accumulate a queue of known breakage — the failures interact, and the later ones are usually caused by the earlier ones.
 
 ## Verification here is subject to the trust rules
 
-This skill tells you what to re-run at each stage boundary. Whether a green result is *worth anything* is a separate question with its own skill: [verification-trust](../verification-trust/SKILL.md).
+This skill tells you what to re-run at each stage boundary. Whether a green result is *worth anything* is a separate question with its own skill: [verification-trust](../verification-discipline/references/verification-trust/guide.md).
 
 Two consequences you will hit during a bulk change in particular:
 
@@ -152,4 +152,4 @@ Decide the rollback procedure **before** starting, and make sure it is real:
 
 Report: what changed, what was verified and by which command with observed counts, what was **not** verified, what was already broken before you started, and whether the verification was independent. For intentionally retired sealed paths, identify the retirement record and retained evidence, and state that original seals were preserved. If provenance requirements prevented a removal, say what remained and why.
 
-For deciding *how much* to re-verify after each stage, use `incremental-verification`. For the layout a project should aim at, and the standing decisions that keep a tree from needing this kind of change, see `project-organization`.
+For deciding *how much* to re-verify after each stage, use `verification-discipline`. For the layout a project should aim at, and the standing decisions that keep a tree from needing this kind of change, see `project-organization`.

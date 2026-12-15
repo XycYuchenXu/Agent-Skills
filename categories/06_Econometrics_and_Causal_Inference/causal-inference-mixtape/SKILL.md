@@ -1,6 +1,6 @@
 ---
 name: causal-inference-mixtape
-description: 'MANDATORY / ALWAYS use for causal identification in observational/quasi-experimental settings: potential outcomes, DAGs, matching/IPW/AIPW, IV, DID, RDD, SCM. Triggers: causal inference, DAG, 因果推断, 潜在结果, 内生性.'
+description: 'Causal inference router: DAG, matching, DID, event studies, IV, panel, RDD, SCM. 因果推断'
 description_zh: 因果推断 潜在结果框架 因果图 混杂控制
 argument-hint: <method or identification strategy>
 license: CC-BY-NC-SA-4.0
@@ -20,11 +20,11 @@ Use when the user is:
 
 ## Scope & Delegation
 
-`causal-inference-mixtape` owns identification strategy selection, DAGs, and matching/IPW/AIPW estimators. Delegate deep estimator execution to:
-- DID & staggered estimators (CS/SA/Bacon): `did-analysis`
-- Dynamic lead/lag event-study plots & finance CAR: `event-studies`
-- IV/2SLS, RDD, panel FE/GMM, synthetic control: `iv-estimation`, `rdd-analysis`, `panel-data`, `synthetic-control`
-- End-to-end empirical pipelines: `full-empirical-analysis-r` / `full-empirical-analysis-python`
+`causal-inference-mixtape` owns identification strategy selection, DAGs, and matching/IPW/AIPW estimators. Load bundled estimator guides as needed:
+- DID & staggered estimators (CS/SA/Bacon): [references/did-analysis/guide.md](references/did-analysis/guide.md)
+- Dynamic lead/lag event-study plots & finance CAR: [references/event-studies/guide.md](references/event-studies/guide.md)
+- IV/2SLS, RDD, panel FE/GMM, synthetic control: [references/iv-estimation/guide.md](references/iv-estimation/guide.md), [references/rdd-analysis/guide.md](references/rdd-analysis/guide.md), [references/panel-data/guide.md](references/panel-data/guide.md), [references/synthetic-control/guide.md](references/synthetic-control/guide.md)
+- End-to-end empirical pipelines: `empirical-analysis-workflows`
 - The task is pure prediction/ML (no causal question)
 - The user needs simulation design (use `numerical-auditor` agent)
 

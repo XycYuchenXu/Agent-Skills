@@ -1,6 +1,6 @@
 ---
 name: project-organization
-description: 'Decide where files live from commit 1 onward: scaffold new research/code repos, place experiments cleanly, and flatten session/round clutter when a tree drifts. Triggers: directory layout, reorganize repo, 项目组织, 目录结构.'
+description: 'Repo layout, folding docs/code before parallel files, task closeout. 目录组织/整合/收尾'
 description_zh: 决定项目里各内容的位置——从第一次提交起就适用：新建项目或新研究方向时、决定是否需要新文件/目录/模块/顶层目录时、新增第二个实验或第二种语言时、目录已经开始走样时、或布局与项目实际形态不再匹配时。涵盖默认形态、区分"归档习惯"与"有依赖的结构"、让每个东西停在其内容所描述的层级，以及修复已积累会话/轮次/阶段杂物的目录树。不用于合并文件内容，也不用于任务收尾。
 license: CC-BY-NC-SA-4.0
 ---
@@ -10,7 +10,7 @@ Apply a compact, continuously maintained project. Organize by **topic and functi
 
 This is a **standing** discipline, not a rescue. You apply it when creating the first directory, when deciding whether something deserves a new file, when adding a second experiment — not only when a tree has become a mess. A tree that is organized as it grows never needs the large repair that the last section describes.
 
-This skill decides **where things live**. Whether two things are one thing is `content-consolidation`; the discipline for carrying a large change out safely is `safe-destructive-changes`.
+This skill decides **where things live**. For folding/consolidating overlapping docs or code, see [references/content-consolidation/guide.md](references/content-consolidation/guide.md); for wrapping up persistent-state tasks cleanly, see [references/task-closeout/guide.md](references/task-closeout/guide.md); for large destructive changes, see `safe-destructive-changes`.
 
 ## The default shape
 
@@ -113,7 +113,7 @@ Recovering is a **bulk, hard-to-reverse operation**, not a routine edit. Three c
 
 Two invariants hold in every mode:
 
-- **A structural change expires the previous verification.** Re-run the invalidated subset and report commands, exit codes, and observed counts — not a reference to an earlier green. See `incremental-verification` for scope and `verification-trust` for whether the result means anything.
+- **A structural change expires the previous verification.** Re-run the invalidated subset and report commands, exit codes, and observed counts — not a reference to an earlier green. See `verification-discipline` for scope and `verification-discipline` for whether the result means anything.
 - **Protect needed evidence and honest provenance.** Sealed paths and independent findings are not permanent retention commands. Apply the publication/current-use review above, record intentional retirements, and never claim deleted research remains reproducible from a historical note alone.
 
 ## Reference material
@@ -126,4 +126,4 @@ Two invariants hold in every mode:
 
 Update loaders, paths, commands, document links, output consumers, and provenance mappings together. Run the affected entrypoint and relevant checks; verify retained evidence is still accessible. Remove abandoned scaffolding and redundant copies only after references are repaired. Report the actual structure and the validation limits.
 
-For end-of-task maintenance, use `task-closeout`. For merge decisions, use `content-consolidation`. For baseline, removals, staging, and rollback, use `safe-destructive-changes`.
+For end-of-task maintenance, use `project-organization`. For merge decisions, use `project-organization`. For baseline, removals, staging, and rollback, use `safe-destructive-changes`.

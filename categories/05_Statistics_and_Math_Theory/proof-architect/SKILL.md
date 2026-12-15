@@ -1,6 +1,6 @@
 ---
 name: proof-architect
-description: 'MANDATORY / ALWAYS use to decompose complex mathematical theorems into a modular DAG of helper lemmas, assumptions, and proof dependencies. Triggers: proof architect, lemma decomposition, 证明结构规划, 引理分解, 证明架构.'
+description: 'Math proofs & derivations: lemma DAG, theorem proofs, step-by-step algebra. 数学证明/推导'
 description_zh: 证明结构规划 引理分解 定理证明架构
 license: CC-BY-NC-SA-4.0
 ---
@@ -14,9 +14,9 @@ Use this skill when designing the macro lemma-DAG architecture, proof-type strat
 
 | Task | Owner |
 |---|---|
-| Unfixed algebraic/gradient derivations & theory-line construction | `formula-derivation` |
+| Unfixed algebraic/gradient derivations & theory-line construction | [references/formula-derivation.md](references/formula-derivation.md) |
 | Macro lemma-DAG architecture, statistical proof patterns & checklist | `proof-architect` (this skill) |
-| Micro line-by-line theorem/lemma proof execution | `proof-writer` |
+| Micro line-by-line theorem/lemma proof execution | [references/proof-writer.md](references/proof-writer.md) |
 | Causal/econometric point & partial identification bounds | `identification-proofs` |
 
 ---

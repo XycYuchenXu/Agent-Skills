@@ -1,6 +1,6 @@
 ---
 name: latex-posters
-description: 'MANDATORY / ALWAYS use when creating or editing academic conference posters in LaTeX (beamerposter, baposter, tikzposter): grid, typography, print prep. Triggers: latex poster, 学术海报, 会议海报.'
+description: 'Academic conference posters in LaTeX (beamerposter/baposter/tikzposter). 学术海报'
 description_zh: 学术海报 会议海报 海报排版 展板
 license: CC-BY-NC-SA-4.0
 ---
@@ -128,5 +128,5 @@ pdftoppm -png -r 100 poster.pdf preview      # 逐页目检
 
 - 数据图：`plot-specs`（规格）、`figure-pipeline`（成图与验收）
 - 生成式插图：`ai-visual-assets`
-- 图的叙事结构：`figure-planning`
+- 图的叙事结构：`figure-pipeline`
 - LaTeX 语法与编译排错：`latex-source-editing`

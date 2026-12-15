@@ -1,6 +1,6 @@
 ---
 name: plot-specs
-description: 'MANDATORY / ALWAYS use when specifying or producing publication figures: journal widths, DPI/vector export, colorblind palettes, typography, multi-panel layout. Triggers: 期刊配图, 科学可视化, 统计图表, plot specs.'
+description: 'Publication figure specs: journal widths, DPI/vector, colorblind palettes. 期刊配图规范'
 description_zh: 期刊配图规格、配色、字号、多面板、绘图库配方。触发词：科学可视化, 论文配图, 统计图表, 多面板.
 license: MIT
 metadata:

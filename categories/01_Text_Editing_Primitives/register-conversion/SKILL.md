@@ -1,6 +1,6 @@
 ---
 name: register-conversion
-description: 'Restyle existing text into a target register (casual, academic, tech, blog, 知乎/小红书/公众号/文学) while holding all facts fixed and never inventing detail. Triggers: 语体转换, 换语体, 小红书, 知乎体, 公众号, restyle, register.'
+description: 'Restyle prose across registers (academic/blog/知乎/小红书/公众号), fixed facts. 语体转换'
 description_zh: 语体转换：把同一份内容改成目标语体，事实不动。覆盖八种中文语体（口语、知乎、小红书、公众号、学术、文学、微博、长篇叙事）与三种英文语域（学术、技术、博客）的读者、人称、段形、句长、词汇、标点与禁忌，以及转语体的失败模式。触发词：语体转换, 换语体, 小红书, 知乎体, 公众号, 微博体, 文学化, register.
 license: CC-BY-NC-SA-4.0
 tags:
@@ -26,7 +26,7 @@ tags:
 
 **不拥有**
 - 去 AI 味规则本身（破折号、翻案腔、段首回指等）→ `de-ai-tone` 及其基元
-- 编辑边界、信息守恒、结构冻结 → `text-edit-contract`
+- 编辑边界、信息守恒、结构冻结 → `academic-writing-standards`
 - 主张强度、hedge 校准、限定词取舍 → `claim-calibration`
 - 事实、经历、场景、对话的补充 → **任何技能都不做**；材料没有就不写
 - 论证顺序与段落归属 → 信息层，不改
@@ -35,13 +35,13 @@ tags:
 
 ## 契约
 
-先加载 `text-edit-contract`。转语体只在用户**明确要求换语体**时启动；普通润色、去 AI 味仍受原白名单与结构冻结约束。以下六条是本技能的局部契约：
+先加载 `academic-writing-standards`。转语体只在用户**明确要求换语体**时启动；普通润色、去 AI 味仍受原白名单与结构冻结约束。以下六条是本技能的局部契约：
 
 1. **加声音，不加事实。** 输出里的每个实词都要能在输入里指出出处。不得补经历、场景、对话、数字、日期、来源、因果、动机与心理活动。语气、评价与态度词属于声音，可以加，但不能伪装成事实（“我试过三次”是事实，“真的会谢”是态度）。声音只能来自作者已有的判断、材料与说话习惯。
 2. **分层改。** 只动下面“可以改”的语体层；“绝不能改”的信息层逐字保留。换词不等于换概念：术语、专名、技术含义不转写。
 3. **一次只选一个主语体。** 不串味：知乎开头、小红书结尾、学术中段是失败模式。其他语体只能借一个称呼或一处标点，不能叠加模板。
 4. **可以更用力，不可以更确定。** 能把“成本上升”写成“成本涨得厉害”，不能写成“成本失控”；能把“两者相关”写成“两者一起变”，不能写成“一个导致另一个”。
-5. **句长节奏是语体参数，不是 AI 判据。** 目标语体决定句子长短；不得以“太匀”“不够参差”为由改句长（[do-not-touch] 0.87× 的边界见 `sentence-chain-repair` 规则 4）。
+5. **句长节奏是语体参数，不是 AI 判据。** 目标语体决定句子长短；不得以“太匀”“不够参差”为由改句长（[do-not-touch] 0.87× 的边界见 `de-ai-tone` 规则 4）。
 6. **顺序固定：去 AI 味 → 转语体 → 复查触发标记。** 不能反序。先转语体再去 AI 味，规则会把刚加的称呼和语气词当成痕迹删掉，白做一遍；转语体又最爱把破折号、提示语冒号、“不是…而是”、“值得注意的是”、“先说结论”带回来，所以最后只按触发标记撤该处，不整篇重跑。
 
 **可以改 / 绝不能改**
@@ -78,7 +78,7 @@ tags:
 
 | 维度 | Blog / newsletter | Scientific manuscript | Technical docs |
 |---|---|---|---|
-| 被动语态 | 少用，尽量点明施事 | 施事不明或无关时可用；判断标准见 `sentence-syntax-repair` | 描述系统行为时可用（“the file is written to disk”） |
+| 被动语态 | 少用，尽量点明施事 | 施事不明或无关时可用；判断标准见 `de-ai-tone` | 描述系统行为时可用（“the file is written to disk”） |
 | 破折号 | 少用 | 多数期刊不鼓励，但以刊物规范为准 | 少用，改用逗号或括号 |
 | 第一人称 | 可以用 | 用 “we”；“I” 只用于单作者观点 | 少用，改用祈使句 |
 | 领域术语 | 首次出现时解释 | 直接保留，精确不等于堆砌术语 | 直接保留，这是读者的日常词汇 |
@@ -148,10 +148,10 @@ tags:
 
 ## 相邻技能
 
-- `text-edit-contract`：白名单、信息守恒、结构冻结，先读。
+- `academic-writing-standards`：白名单、信息守恒、结构冻结，先读。
 - `de-ai-tone`：去 AI 味的编排与复查清单；转语体在它之后执行。
-- `lexicon-deflation`：词级去膨胀；转语体的词汇场替换必须等值，不得顺手删 AI 词。
-- `sentence-syntax-repair`、`paragraph-opening-repair`、`punctuation-discipline`：转语体回潮时按它们的触发标记复查。
+- `de-ai-tone`：词级去膨胀；转语体的词汇场替换必须等值，不得顺手删 AI 词。
+- `de-ai-tone`、`de-ai-tone`、`de-ai-tone`：转语体回潮时按它们的触发标记复查。
 - `claim-calibration`：论断强度与 hedge；转语体不得加强或削弱。
 - `stance-and-posture-repair`：作者姿态；转语体可以露脸，但不能新增防御腔或审计腔。
 - `manuscript-optimizer`：论证顺序与章节结构（本技能不改）。
@@ -159,5 +159,5 @@ tags:
 ## 来源
 
 - 语体划分与对照维度（读者、人称、段形、句长、词汇、标点）参考了 [humanize-chinese](https://github.com/voidborne-d/humanize-chinese) 与 Wikipedia《Signs of AI writing》的相关讨论；本文件的表格措辞、英文三语域表与全部示例均为独立撰写，未使用上述材料的原文句式。
-- 去 AI 味与转语体的先后顺序、信息守恒口径与 `text-edit-contract` 一致；转语体回潮标记的复查见 `de-ai-tone`。
+- 去 AI 味与转语体的先后顺序、信息守恒口径与 `academic-writing-standards` 一致；转语体回潮标记的复查见 `de-ai-tone`。
 - 示例仅演示语体层动作，事实、数字与限定词保持原样，不新增任何经历、场景或数据。

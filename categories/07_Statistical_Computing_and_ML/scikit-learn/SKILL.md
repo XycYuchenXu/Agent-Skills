@@ -1,6 +1,6 @@
 ---
 name: scikit-learn
-description: 'MANDATORY / ALWAYS use for classical ML in Python with scikit-learn: classification, regression, clustering, PCA, Pipelines, cross-validation, hyperparameter tuning. Triggers: scikit-learn, 机器学习, 交叉验证, 特征管道.'
+description: 'Classical ML in Python: pipelines, CV, clustering, PCA, tuning. 经典机器学习'
 description_zh: Python 经典机器学习核心算法库：监督与无监督学习、分类、回归、聚类、交叉验证及特征降维流水线。 适用场景与触发词：scikit-learn, 机器学习基础库, 随机森林, 交叉验证, 特征工程管道, 聚类回归。
 license: BSD-3-Clause license
 metadata:

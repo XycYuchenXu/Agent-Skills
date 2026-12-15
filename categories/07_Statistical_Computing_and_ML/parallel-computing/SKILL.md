@@ -1,6 +1,6 @@
 ---
 name: parallel-computing
-description: 'MANDATORY / ALWAYS use when designing or accelerating compute-heavy loops, simulations, bootstraps, or batch jobs across cores/GPUs in R, Python, or C++ (RNG safety, no nested oversubscription). Triggers: parallel computing, 并行计算, 加速.'
+description: 'CPU/GPU acceleration in R/Python/C++ (RNG-safe parallel, CUDA/CuPy/PyTorch). 并行/GPU加速'
 description_zh: 多核 CPU 与集群多进程并行计算加速：利用 multiprocessing、joblib 与 MPI 实现任务的高效并行加速。 适用场景与触发词：并行计算, 多进程加速, joblib多核, 批量任务并行, 计算吞吐优化。
 allowed-tools: Read Write Edit Grep Glob Bash
 license: CC-BY-NC-SA-4.0
@@ -13,7 +13,7 @@ But it is not the only path. If a program has **already started running** and tu
 
 This applies across languages and runtimes — Python, R, C, C++, Fortran, Julia, MATLAB, Rust, Go, Java, shell, and the build tooling around them.
 
-Parallelism is not always warranted. The obligation is to **consider and deliberately choose**, not to always parallelize.
+Parallelism is not always warranted. The obligation is to **consider and deliberately choose**, not to always parallelize. For GPU profiling, CUDA/CuPy/RAPIDS/PyTorch acceleration, see [references/optimize-for-gpu/guide.md](references/optimize-for-gpu/guide.md).
 
 ## Language and Runtime Coverage
 
@@ -181,7 +181,7 @@ This is the part that makes the intervention worth more than one run. **Save the
 * Leave the sequential path reachable (via the switch or `n_workers = 1`) rather than deleting it.
 * If the file is under version control, this is a normal edit — the parallel version becomes the committed default.
 
-Per the `incremental-verification` skill, after the rewrite re-run only what the change invalidated; do not restart the whole pipeline for confirmation.
+Per the `verification-discipline` skill, after the rewrite re-run only what the change invalidated; do not restart the whole pipeline for confirmation.
 
 ## Post-Implementation Check
 

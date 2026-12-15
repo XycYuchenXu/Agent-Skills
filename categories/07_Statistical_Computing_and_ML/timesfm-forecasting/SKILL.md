@@ -1,6 +1,6 @@
 ---
 name: timesfm-forecasting
-description: 'MANDATORY / ALWAYS use for zero-shot univariate time series forecasting using Google TimesFM foundation model with point forecasts and prediction intervals. Triggers: timesfm, 零样本时序预测, 时序大模型, 趋势外推.'
+description: 'Zero-shot univariate time series forecasting with Google TimesFM. 零样本时序预测'
 description_zh: Google TimesFM 零样本时间序列预测大模型：无需训练微调，直接对销售、传感器、能耗等单变量时序进行高精度外推。 适用场景与触发词：timesfm, 零样本时序预测, 时序大模型, 趋势外推, 销量传感器预测。
 allowed-tools: Read Write Edit Bash
 license: Apache-2.0 license

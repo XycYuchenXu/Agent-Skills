@@ -1,6 +1,6 @@
 ---
 name: pre-submission-reviewer
-description: 'MANDATORY / ALWAYS use for 5-dimension pre-submission manuscript audits (macro narrative, micro prose, evidence integrity, math rigor, LaTeX/figure formatting) before deadlines. Triggers: pre-submission review, 投稿前预审, 投递前自查.'
+description: '5-dimension pre-submission audit (narrative, prose, evidence, math, LaTeX). 投稿前预审'
 description_zh: 投稿前预审 论文提交前全面审查 投递前自查
 license: CC-BY-NC-SA-4.0
 ---
@@ -10,9 +10,9 @@ license: CC-BY-NC-SA-4.0
 
 Run the two citation checks before the review. Add the delta check only for a resubmission with prior-round evidence. If called from a delta audit, return the requested checks directly. Reuse completed checks only for the same inputs and scope.
 
-- **`submission-audit`** — the resubmission delta pass. Its cross-component checks (claim support, figure-panel coverage, legend sync, methods references, terminology stability, venue-facing risks) are merged into Step 6 below; `submission-audit` now keeps only what is different about a resubmission.
+- **`rebuttal-response`** — the resubmission delta pass. Its cross-component checks (claim support, figure-panel coverage, legend sync, methods references, terminology stability, venue-facing risks) are merged into Step 6 below; `rebuttal-response` now keeps only what is different about a resubmission.
 - **`claim-source-verification`** — checks that each claim is actually supported by the source cited for it, and that no reference entered the draft without adversarial review. Catches hallucinated or mismatched citations.
-- **`citation-verifier`** — bibliography hygiene: DOI/PMID completeness, placeholder references, BibTeX consistency. Mechanical, scriptable — 脚本在 `citation-verifier` 技能内（`scripts/audit_bib.py`、`scripts/scan_citations.py`），不在本技能目录。
+- **`claim-source-verification`** — bibliography hygiene: DOI/PMID completeness, placeholder references, BibTeX consistency. Mechanical, scriptable — 脚本在 `claim-source-verification` 技能内（`scripts/audit_bib.py`、`scripts/scan_citations.py`），不在本技能目录。
 
 Also relevant when the draft is a revision or a response: **`rebuttal-response`** for reviewer-comment replies, and **`stance-and-posture-repair`** to strip audit/defensive/developer voice that often creeps in while answering reviewers.
 
@@ -24,7 +24,7 @@ paper or key sections and produces a structured review across five
 dimensions, each with severity-tagged findings and concrete
 rewrite suggestions. It enforces the mechanical rules from the
 writing-checklist section (the em-dash budget from
-`punctuation-discipline`, no banned AI-tone
+`de-ai-tone`, no banned AI-tone
 vocabulary, leading text per paragraph, topic-sentence discipline,
 citation-format uniformity) and surfaces the patterns that
 non-native English-speaking authors most commonly violate
@@ -232,7 +232,7 @@ Scan the full paper for:
   impede.
 
 Flag each occurrence with a severity tag. Em-dash budget breaches
-(the budget is owned by `punctuation-discipline`) are MAJOR by
+(the budget is owned by `de-ai-tone`) are MAJOR by
 default; banned AI-tone words are MAJOR if they appear three or
 more times.
 

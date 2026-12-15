@@ -1,6 +1,6 @@
 ---
 name: skill-library-architecture
-description: 'Standalone meta-skill for skill-library documents (SKILL.md, references/, taxonomy, symlinks): semantic atomic split/merge, vertical orthogonality, evergreen de-dating, prompt budget, YAML/CI governance. Triggers: 技能库重构, 技能拆分合并, 分类正交, 技能文档.'
+description: 'Meta-skill for skill-library docs: split/merge, orthogonality, budget, CI. 技能库重构'
 description_zh: 独立于全部领域分类的技能库元技能，专用于处理技能相关文档（SKILL.md、references/、分类体系、索引、许可矩阵与跨端软链）：作用对象正交切分、原子化拆分重组（功能并集守恒）、客户端注入预算与仓库 CI 治理。
 license: CC-BY-NC-SA-4.0
 ---
@@ -13,10 +13,10 @@ license: CC-BY-NC-SA-4.0
 | 关注对象 | 归属技能 |
 |---|---|
 | 单个通用项目的目录布局与防漂移 | `project-organization` |
-| 单份文档/代码在写作时的合并决策 | `content-consolidation` |
+| 单份文档/代码在写作时的合并决策 | `project-organization` |
 | 批量删除/迁移前的基线与回滚证明 | `safe-destructive-changes` |
-| 改动后的增量验证范围与结果可信度 | `verification-scope`、`verification-trust` |
-| 任务结束后的文档同步与清场 | `task-closeout` |
+| 改动后的增量验证范围与结果可信度 | `verification-discipline`、`verification-discipline` |
+| 任务结束后的文档同步与清场 | `project-organization` |
 | 客户端内置的通用单技能脚手架 | 原生 `skill-creator` |
 | **独立于领域分类、专用于技能相关文档（`SKILL.md`、`references/`、分类/索引/许可/软链）的架构设计、正交拆分合并、预算与 CI 治理** | **`skill-library-architecture`（本元技能，`meta/`）** |
 

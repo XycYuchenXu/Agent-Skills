@@ -1,6 +1,6 @@
 ---
 name: pytorch-lightning
-description: 'MANDATORY / ALWAYS use for structured PyTorch deep learning: LightningModules, multi-GPU DDP/FSDP Trainers, callbacks, mixed precision, W&B/TensorBoard logging. Triggers: pytorch-lightning, 深度学习工程化, 多卡ddp训练.'
+description: 'Structured PyTorch DL: LightningModules, DDP/FSDP multi-GPU, mixed precision. 深度学习'
 description_zh: 结构化 PyTorch 深度学习开发范式：将模型解耦为 LightningModule 与 Trainer，一键开启多卡 DDP 与混合精度。 适用场景与触发词：pytorch lightning, 深度学习工程化, 多卡ddp训练, 混合精度训练, 训练流水线。
 license: Apache-2.0 license
 metadata:

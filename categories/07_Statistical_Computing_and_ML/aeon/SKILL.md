@@ -1,6 +1,6 @@
 ---
 name: aeon
-description: 'MANDATORY / ALWAYS use for time series machine learning with aeon: classification, regression, clustering, forecasting, anomaly detection, and segmentation. Triggers: aeon, 时间序列机器学习, 时序分类, 时序聚类.'
+description: 'Time series ML with aeon: classification, regression, clustering, anomaly. 时序机器学习'
 description_zh: 时间序列机器学习与深度学习工具箱：专为时间序列分类、聚类、异常检测及早熟预测算法实现而设计。 适用场景与触发词：aeon, 时间序列机器学习, 时序分类, 时序聚类, 序列异常检测。
 license: BSD-3-Clause license
 metadata:

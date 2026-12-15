@@ -1,6 +1,6 @@
 ---
 name: talent-program-application
-description: "MANDATORY / ALWAYS use as type profile for talent-program applications (海外优青/海优, 优青/青B, 杰青/青A, 长江学者): rubric weights, dossier fields, representative papers, materials, defence. Triggers: 海外优青, 海优, 优青, 杰青, 人才项目申报."
+description: 'Talent grants (海优/优青/青B/杰青/青A/长江): rubrics, papers, defence. 人才项目申报'
 description_zh: 人才项目类型档案（海外优青、优青/青B、杰青/青A、长江学者、万人/青拔）：评分构成、字段口径、代表作选择、附件清单与答辩要点。
 license: CC-BY-NC-SA-4.0
 ---
@@ -51,7 +51,7 @@ license: CC-BY-NC-SA-4.0
 | 段 | 结构 | 通用写法（见 `grant-proposal-craft` 通用工序） |
 |---|---|---|
 | 过去段 | 背景 → 三个创新工作概述 → 三个工作详述 → 过渡 | 按 `grant-proposal-craft` 工序 5（成果四拍 / 技术流）+ 工序 3（主张溯源） |
-| 未来段 | 问题挑战 → 目标 → 三条主线 → 内容 → 示范 → 推广 | 按 `grant-proposal-craft` 工序 6（继承—创新—提升—凝练 + 六层框图，绘图交 `nsfc-figure`）+「与过去的区别」一句 |
+| 未来段 | 问题挑战 → 目标 → 三条主线 → 内容 → 示范 → 推广 | 按 `grant-proposal-craft` 工序 6（继承—创新—提升—凝练 + 六层框图，绘图交 `nsfc-write`）+「与过去的区别」一句 |
 
 > 过去段**不是论文列表**；未来段**不是延长线**。三个创新工作是记住上限，四条线就合并最弱的一条。
 > **近五年与早期硬影响的区分**：代表作与正文着重近 5 年，但若 5 年前的早期工作具有写入教科书、理论被顶刊实验证实、长期高被引等硬核影响，可在「总体情况/成果概述」中作为系统性学术影响亮点呈现（须与近 5 年代表作清晰区分时间口径，不混充近 5 年代表作）。
@@ -118,9 +118,9 @@ license: CC-BY-NC-SA-4.0
 | 强主张坐标核验与不自评 | `grant-proposal-craft` 工序 3 + `claim-source-verification`（Grant-Dossier Mode） |
 | 摘要怎么写 | `grant-proposal-craft` 工序 4（摘要最小完备结构） |
 | 成果叙事与未来工作 | 本文件 §3（结构口径）+ `grant-proposal-craft` 工序 5/6（写法） |
-| 未来六层框图绘制 | `nsfc-figure` |
+| 未来六层框图绘制 | `nsfc-write` |
 | 会评答辩与视频 | `talk-decks` §13（四者一致与门禁见 `grant-proposal-craft` 工序 7） |
-| 文风与去 AI 味 | `de-ai-tone`、`lexicon-deflation` |
+| 文风与去 AI 味 | `de-ai-tone`、`de-ai-tone` |
 
 > **数据时效**：分值权重、字数与材料口径为基于公开经验整理的通用参考框架，**不是官方文件**。
 > 凡涉及资格条件、年龄/年份起算日、分值、格式与批次时间，一律以当年度官方指南及本单位通知为准。

@@ -30,22 +30,22 @@
 > **整仓许可是 CC BY-NC-SA 4.0**（不可商用；改编须同许可；须署名）。
 > 部分第三方技能保留各自的 MIT / Apache-2.0 / CC BY 4.0 许可，单独使用这些组件时按其自身条款；明细见 [docs/license-matrix.md](docs/license-matrix.md)。
 
-## <a id="why"></a>🎯 为什么是 108 个
+## <a id="why"></a>🎯 为什么是 63 个
 
-108 个技能由 **10 个按作用对象分层的领域分类（107 项）** 与 **1 项独立元技能 `meta/skill-library-architecture`** 构成，覆盖从文本编辑原语到交付件的完整科研链路：
+63 个技能由 **10 个按作用对象分层的领域分类（62 项）** 与 **1 项独立元技能 `meta/skill-library-architecture`** 构成，覆盖从文本编辑原语到交付件的完整科研链路：
 文本 → 稿件与 LaTeX → 审稿与回复 → 文献与研究设计 → 统计与数学理论 → 计量因果推断 →
 统计计算与机器学习 → 基金申报 → 交付件与视觉产物 → 代码与工作流纪律，外加专用于治理技能库自身文档的独立元技能。
 
-本库的 `name` + `description` 合计约 27 KiB。不同客户端的格式、插件和截断策略会影响实际发现结果。
+本库的 `name` + `description` 合计约 6.6 KB（客户端目录开销的主体），在 Antigravity 下可实现本地 + 内置 + 已装插件全量零截断加载。
 
 <details>
 <summary><b>更细的预算口径</b>（点击展开）</summary>
 
 | 口径 | 实测 |
 |---|---|
-| `name` + `description` 文本 | ≈ 27.0 KB（客户端目录开销的主体） |
-| 完整 frontmatter（含 `license` / `tags` / `allowed-tools` / `description_zh`） | ≈ 70.7 KB |
-| 技能正文（不含头部） | 约 1.07 MiB，按分支读取配套文件 |
+| `name` + `description` 文本 | ≈ 6.6 KB（客户端目录开销的主体） |
+| 完整 frontmatter（含 `license` / `tags` / `allowed-tools` / `description_zh`） | ≈ 30.2 KB |
+| 技能正文（63 个 `SKILL.md`） | ≈ 0.72 MB，全部按需加载、不进目录 |
 
 目录字段与命中后的读取成本分别计算。实际加载情况按客户端核对。
 </details>
@@ -88,7 +88,7 @@ python scripts/link_all_agents.py --target shared
 ```mermaid
 flowchart LR
     subgraph SRC["双层手写源"]
-        C["categories/<br/>10 类 × 107 技能"]
+        C["categories/<br/>10 类 × 62 技能"]
         M["meta/<br/>1 项独立元技能"]
         S["scripts/<br/>rebuild · verify · link · audit"]
     end
@@ -184,16 +184,16 @@ python3 scripts/link_all_agents.py --purge-dangling # 仅清理指向本池同�
 
 | # | 分类 | 作用对象 | 技能数 |
 |:--:|:--|:--|--:|
-| 01 | [`Text_Editing_Primitives`](categories/01_Text_Editing_Primitives) | 一段既有文本（词 / 句 / 段 / 标题 / 标点 / 语域 / 主张强度） | 14 |
-| 02 | [`Manuscript_and_LaTeX`](categories/02_Manuscript_and_LaTeX) | 一份学术稿件与 LaTeX 源码（结构、章节、公式、表格与排版机制） | 10 |
-| 03 | [`Review_and_Rebuttal`](categories/03_Review_and_Rebuttal) | 开发中的主稿、同行评议报告与逐条答辩回复信 | 6 |
-| 04 | [`Literature_and_Research_Design`](categories/04_Literature_and_Research_Design) | 文献检索、引文核查、Zotero、立项构思与批判性检验 | 12 |
-| 05 | [`Statistics_and_Math_Theory`](categories/05_Statistics_and_Math_Theory) | 统计方法论、蒙特卡洛仿真、公式推导、定理证明、SymPy | 8 |
-| 06 | [`Econometrics_and_Causal_Inference`](categories/06_Econometrics_and_Causal_Inference) | 因果估计量（DID / IV / RDD / SCM / 事件研究 / R 与 Python 实证） | 11 |
-| 07 | [`Statistical_Computing_and_ML`](categories/07_Statistical_Computing_and_ML) | 统计建模、时间序列、贝叶斯、PyTorch、并行与 GPU 加速 | 9 |
-| 08 | [`Grants_and_Proposals`](categories/08_Grants_and_Proposals) | 基金申报书与开题报告（通用工序 / NSFC / 人才类 / 重点研发 / 章节算子） | 10 |
-| 09 | [`Figures_Slides_and_Documents`](categories/09_Figures_Slides_and_Documents) | 交付件与视觉产物（Word / Excel / PPT / PDF、文档转换、海报、幻灯片、数据图、图表、生成式插图） | 13 |
-| 10 | [`Code_and_Workflow_Discipline`](categories/10_Code_and_Workflow_Discipline) | 代码审查、任务规划、运行前检查、增量验证、安全与收尾纪律 | 14 |
+| 01 | [`Text_Editing_Primitives`](categories/01_Text_Editing_Primitives) | 一段既有文本（词 / 句 / 段 / 标题 / 标点 / 语域 / 主张强度） | 6 |
+| 02 | [`Manuscript_and_LaTeX`](categories/02_Manuscript_and_LaTeX) | 一份学术稿件与 LaTeX 源码（结构、章节、公式、表格与排版机制） | 6 |
+| 03 | [`Review_and_Rebuttal`](categories/03_Review_and_Rebuttal) | 开发中的主稿、同行评议报告与逐条答辩回复信 | 4 |
+| 04 | [`Literature_and_Research_Design`](categories/04_Literature_and_Research_Design) | 文献检索、引文核查、Zotero、立项构思与批判性检验 | 9 |
+| 05 | [`Statistics_and_Math_Theory`](categories/05_Statistics_and_Math_Theory) | 统计方法论、蒙特卡洛仿真、公式推导、定理证明、SymPy | 5 |
+| 06 | [`Econometrics_and_Causal_Inference`](categories/06_Econometrics_and_Causal_Inference) | 因果估计量（DID / IV / RDD / SCM / 事件研究 / R 与 Python 实证） | 4 |
+| 07 | [`Statistical_Computing_and_ML`](categories/07_Statistical_Computing_and_ML) | 统计建模、时间序列、贝叶斯、PyTorch、并行与 GPU 加速 | 8 |
+| 08 | [`Grants_and_Proposals`](categories/08_Grants_and_Proposals) | 基金申报书与开题报告（通用工序 / NSFC / 人才类 / 重点研发 / 章节算子） | 5 |
+| 09 | [`Figures_Slides_and_Documents`](categories/09_Figures_Slides_and_Documents) | 交付件与视觉产物（Word / Excel / PPT / PDF、文档转换、海报、幻灯片、数据图、图表、生成式插图） | 9 |
+| 10 | [`Code_and_Workflow_Discipline`](categories/10_Code_and_Workflow_Discipline) | 代码审查、任务规划、运行前检查、增量验证、安全与收尾纪律 | 6 |
 
 **独立元技能（`meta/`，不计入以上 10 个领域分类）：**
 
@@ -212,7 +212,7 @@ python3 scripts/link_all_agents.py --purge-dangling # 仅清理指向本池同�
 
 ```text
 Agent Skills/
-├── categories/                # 领域技能手写源：10 个分类 × 107 个技能
+├── categories/                # 领域技能手写源：10 个分类 × 62 个技能
 │   ├── 01_Text_Editing_Primitives/
 │   ├── …
 │   └── 10_Code_and_Workflow_Discipline/
@@ -260,7 +260,7 @@ categories/07_Statistical_Computing_and_ML/statsmodels/
 
 ```bash
 python3 scripts/rebuild_all_skills_and_index.py   # 增删技能后重建软链池与索引
-python3 scripts/verify_skills.py                  # 必须 108/108 通过
+python3 scripts/verify_skills.py                  # 必须 63/63 通过
 python3 scripts/audit.py                          # 许可摘要；--json/--markdown 出产物，--check 做门禁
 python3 scripts/check_docs.py                     # 锚点、相对链接、表格、计数
 ```

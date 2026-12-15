@@ -1,6 +1,6 @@
 ---
 name: peer-review
-description: 'MANDATORY / ALWAYS use when writing structured manuscript/grant reviews with CRITICAL/MAJOR/MINOR severity taxonomy, methodology assessment, and statistical validity checks. Triggers: peer review, 同行评议, 审稿意见, 方法学评估.'
+description: 'Structured referee reports with CRITICAL/MAJOR/MINOR taxonomy. 同行评议/审稿意见'
 description_zh: 同行评议与稿件系统评审：依据 CONSORT/STROBE 等学术标准，对论文方法学、统计有效性与证据链条进行严格评估。 适用场景与触发词：同行评议, 论文审稿, 稿件评审, 审稿意见, 方法学评估, CONSORT, STROBE。
 allowed-tools: Read Write Edit Bash
 license: MIT license

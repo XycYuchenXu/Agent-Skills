@@ -1,6 +1,6 @@
 ---
 name: grant-proposal-craft
-description: 'MANDATORY / ALWAYS use as universal craft & router for any grant/talent proposal: pre-application triage, rubric back-mapping, reading cost, claim locators, abstract, results/future narrative, defence. Triggers: 申报书通用工序, 评分表反推, 基金写作.'
+description: 'Universal grant/talent craft & router: triage, rubric, locators, narrative. 申报书通用工序'
 description_zh: 基金与人才类项目申报书通用工序与类型路由：申报前判断与赛道布局、评分表反推、三层读者与阅读成本、主张溯源与不自评、摘要结构、成果叙事、未来工作与会评答辩门禁。
 license: CC-BY-NC-SA-4.0
 ---
@@ -149,7 +149,7 @@ A 已发表（t<C）、B 同稿已存在（t<C，须标预印本/在投/已录�
 
 ### 工序 7：会评答辩
 
-**提交不是终点。** 答辩的结构节拍、三层听众、页面原则、内容取舍、现场规范、视频清单与 Q&A 由 `talk-decks` §13 维护；幻灯片文件操作交 `powerpoint-decks`。申报书侧守三条硬门禁：
+**提交不是终点。** 答辩的结构节拍、三层听众、页面原则、内容取舍、现场规范、视频清单与 Q&A 由 `talk-decks` §13 维护；幻灯片文件操作交 `office-documents`。申报书侧守三条硬门禁：
 - **提交后即启动**：提交申请书后即可同步起草答辩框架以反向审视本子逻辑；
 - **四者一致终检**：摘要 / 正文 / 简历或代表作清单 / PPT 的同一数字、名称、位次、出处完全一致；
 - **合规核对入口**：信息脱敏、成果归属、现场禁带与时长上限等细则统一按 `talk-decks` §13 及当年度官方通知逐条核验。

@@ -1,6 +1,6 @@
 ---
 name: ai-visual-assets
-description: 'Generate non-data scientific illustrations, concept diagrams, or abstract visuals for posters/slides/papers with style locks and science checks. Triggers: AI配图, 示意图, 概念图, scientific schematic.'
+description: 'Non-data scientific illustrations, concept schematics, style locks. AI科研示意图'
 description_zh: 生成 示意图 概念图 配图
 license: CC-BY-NC-SA-4.0
 ---

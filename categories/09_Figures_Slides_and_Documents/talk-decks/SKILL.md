@@ -1,13 +1,13 @@
 ---
 name: talk-decks
-description: 'MANDATORY / ALWAYS use when structuring and delivering a scientific talk deck: seminar, conference talk, thesis defence, grant/talent-programme defence, narrative arc, slide budget, Q&A, video defence. Triggers: 学术汇报, 答辩PPT, 视频答辩, talk slides.'
+description: 'Scientific talk & grant/talent defence decks: arc, slide budget, Q&A. 学术汇报/答辩PPT'
 description_zh: 学术汇报 答辩 组会 幻灯片 会议报告
 license: MIT
 ---
 # 学术报告幻灯片
 
 对象是**一场报告**：叙事、每页一个观点、节奏、讲稿和验收。文件级 PPTX 读写归
-`powerpoint-decks`，生成式插图归 `ai-visual-assets`，海报归 `latex-posters`。
+`office-documents`，生成式插图归 `ai-visual-assets`，海报归 `latex-posters`。
 
 ## 何时使用
 
@@ -211,7 +211,7 @@ pdftoppm -png -r 110 deck.pdf page
 
 ## 与其他技能的关系
 
-- PPTX 文件操作：`powerpoint-decks`
+- PPTX 文件操作：`office-documents`
 - 论文→中文组会 deck：`paper-to-deck`
 - 数据图：`plot-specs` / `figure-pipeline`
 - 生成式插图：`ai-visual-assets`

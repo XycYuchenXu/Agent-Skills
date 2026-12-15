@@ -1,6 +1,6 @@
 ---
 name: statsmodels
-description: 'MANDATORY / ALWAYS use for Python statistical modeling and diagnostics: OLS, GLM, mixed-effects, ARIMA/VAR/time series, residual tests, coefficient inference tables. Triggers: statsmodels, 统计建模, OLS回归, 时间序列ARIMA.'
+description: 'Python statistical modeling & diagnostics: OLS, GLM, mixed-effects, ARIMA/VAR. 统计建模'
 description_zh: 经典统计与计量经济学推断建模：提供详尽的 OLS 回归诊断、GLM 广义线性模型、ARIMA 时间序列分析与参数检验表。 适用场景与触发词：statsmodels, 经典统计建模, ols线性回归, 计量经济学回归, 时间序列arima, 回归诊断。
 license: BSD-3-Clause license
 metadata:

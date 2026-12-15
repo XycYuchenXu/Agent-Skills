@@ -1,6 +1,6 @@
 ---
 name: diagrams-as-code
-description: 'MANDATORY / ALWAYS use when writing text-defined diagrams: Mermaid flowcharts, sequence, class, state, ER, Gantt, architecture, or Graphviz in Markdown. Triggers: mermaid, graphviz, 流程图, 架构图.'
+description: 'Text-defined diagrams: Mermaid flowcharts/sequence/ER/architecture, Graphviz. Mermaid图'
 description_zh: 用文本定义图表：Mermaid/Graphviz 的语法、主题、拆分与导出。触发词：mermaid, graphviz, 流程图, 架构图, 时序图.
 allowed-tools: Read Write Edit Bash
 license: Apache-2.0

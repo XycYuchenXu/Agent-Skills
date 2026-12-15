@@ -1,6 +1,6 @@
 ---
 name: academic-writing-standards
-description: 'MANDATORY / ALWAYS use when drafting, revising, polishing, reviewing, or critiquing academic manuscripts, papers, reports, or rebuttals. Enforces claim calibration, academic tone, default English/LaTeX deliverables. Triggers: 学术写作规范, 论文撰写修改, 润色评价.'
+description: 'Academic manuscript drafting, tone, and shared text-edit contract. 学术写作/改写边界'
 description_zh: 论文撰写 论文修改 文稿评价 论文润色 学术写作规范 批改论文 审阅文稿 措辞优化 降重改写 论文降重 论文评估 评审意见修改
 allowed-tools: Read Write Edit Grep Glob Bash
 license: CC-BY-NC-SA-4.0
@@ -18,16 +18,12 @@ restate their rules here; load the one that owns the object being edited.
   voice, self-critical voice, commentary, developer voice, commitment voice.
 - **`claim-calibration`** — claim strength against evidence: hedge once,
   overclaim, scope and limitation placement.
-- **`punctuation-discipline`** — em-dash budget, colon and semicolon use,
-  enumeration commas, emphasis marks.
-- **`sentence-chain-repair`** / **`paragraph-opening-repair`** — sentence
-  adjacency and paragraph openers.
-- **`text-edit-contract`** — what any edit may and may not change.
+- **`de-ai-tone`** (surface primitives: `punctuation-discipline`, `sentence-chain-repair`, `paragraph-opening-repair`, etc.) — punctuation, sentence flow, paragraph openers, lexicon, syntax, rhetoric, and headings/lists.
+- **[references/text-edit-contract.md](references/text-edit-contract.md)** — what any edit may and may not change.
 
 Order for a full revision pass: structure (`manuscript-optimizer`) → prose
 (`write-scientific-manuscript`) → posture (`stance-and-posture-repair`) → claim
-calibration (`claim-calibration`) → object primitives → punctuation
-(`punctuation-discipline`) → venue style.
+calibration (`claim-calibration`) → surface primitives (`de-ai-tone`) → venue style.
 
 ## Deliverable Format and Language Defaults
 
@@ -40,11 +36,11 @@ These are the **defaults**. Apply them whenever producing a formal deliverable, 
 * **Keep the boundary visible.** When a formal deliverable is derived from Chinese working notes, the deliverable itself is still English and LaTeX. Do not let the language or format of the notes leak into the finished artifact.
 * **State the convention when it matters.** If a deliverable could plausibly take more than one form, name the choice you made (language, format, location) rather than silently picking one. If the user asks for a formal deliverable in Markdown or in Chinese, follow that instruction — these are defaults, not restrictions.
 
-This affects `content-consolidation` and `project-organization` decisions as well: notes and the deliverable they feed are different artifacts and should not be filed or merged as though they were the same thing.
+This affects `project-organization` and `project-organization` decisions as well: notes and the deliverable they feed are different artifacts and should not be filed or merged as though they were the same thing.
 
 ## Editing Scope
 
-The binding boundaries for any edit live in `text-edit-contract`. The academic
+The binding boundaries for any edit live in `academic-writing-standards`. The academic
 defaults are:
 
 * Do not freely draft, add, or rewrite content unless the user explicitly asks for new writing or identifies existing content that must be modified.
@@ -84,7 +80,7 @@ Write scientific claims at the strongest level justified by the manuscript's ass
 
 ## Prose Style: Punctuation and Connectives
 
-Punctuation is owned by `punctuation-discipline`; load it rather than applying a
+Punctuation is owned by `de-ai-tone`; load it rather than applying a
 regex pass. Two academic-specific notes belong here. Avoid overusing colons (`:`)
 and semicolons (`;`) to join clauses, but never perform mechanical or regex-based
 global replacements.

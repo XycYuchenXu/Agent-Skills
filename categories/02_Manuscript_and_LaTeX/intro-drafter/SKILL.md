@@ -1,6 +1,6 @@
 ---
 name: intro-drafter
-description: 'MANDATORY / ALWAYS use when drafting, revising, or restructuring a paper Introduction using the 6-paragraph architecture (Hook, Context, Gap, Challenges, Approach/Mechanism, Contributions). Triggers: write introduction, 引言撰写, 引言架构, 论文第一节.'
+description: 'Draft or restructure paper Introductions via 6-paragraph arc. 引言撰写'
 description_zh: 引言撰写 引言架构 论文第一节起草 导师级引言指导
 license: CC-BY-NC-SA-4.0
 ---
@@ -185,8 +185,8 @@ externalized once, on request.
 ## Tone references
 
 The tone pass is owned by `de-ai-tone` (routing) and its atomic skills:
-`lexicon-deflation` for word-level inflation, `claim-calibration` for verb and
-claim strength, `punctuation-discipline` for dashes and colons,
+`de-ai-tone` for word-level inflation, `claim-calibration` for verb and
+claim strength, `de-ai-tone` for dashes and colons,
 `stance-and-posture-repair` for posture. Section conventions and the academic
 phrasebank stay with `academic-writing-standards`; consult them there when finer wording
 support is needed.

@@ -1,6 +1,6 @@
 ---
 name: idea-evaluator
-description: 'MANDATORY / ALWAYS use to stress-test and score research ideas/hypotheses from a PI perspective (5-dimension framework, lifecycle, fatal-flaws audit) before committing scope. Triggers: evaluate idea, 课题评估, 点子把关, 研究可行性.'
+description: 'PI-level idea stress-test: 5-dimension scoring, lifecycle, fatal flaws. 课题评估/点子把关'
 description_zh: 课题评估 点子把关 导师级评估 研究可行性评估
 license: CC-BY-NC-SA-4.0
 ---

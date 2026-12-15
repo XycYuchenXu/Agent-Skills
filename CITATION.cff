@@ -7,7 +7,7 @@ authors:
 repository-code: "https://github.com/XycYuchenXu/Agent-Skills"
 license: CC-BY-NC-SA-4.0
 abstract: >-
-  108 agent skills (107 across 10 object-based categories plus 1 standalone meta-skill), covering academic writing and LaTeX,
+  63 agent skills (62 across 10 object-based categories plus 1 standalone meta-skill), covering academic writing and LaTeX,
   peer review and rebuttal, literature and research design, statistics and mathematical theory,
   econometrics and causal inference, statistical computing and ML, grant proposals,
   figures and documents, code/workflow discipline, and skill-library architecture. Aggregates MIT/Apache-2.0/CC-BY-4.0

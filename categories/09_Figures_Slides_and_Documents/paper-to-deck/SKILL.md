@@ -1,6 +1,6 @@
 ---
 name: paper-to-deck
-description: 'Transform a scientific paper or reading notes into an editable Chinese academic PPTX deck with figures and speaker notes. Triggers: 论文转PPT, 组会PPT, 文献汇报, paper to slides.'
+description: 'Turn a scientific paper or notes into an editable Chinese seminar PPTX. 论文转组会PPT'
 description_zh: 论文→中文组会 deck 管线：论文类型识别、弧线、术语账本、成稿审计。触发词：论文转PPT, 组会PPT, 文献汇报.
 license: MIT
 ---

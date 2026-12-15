@@ -96,7 +96,7 @@ Record what you did not back up.
 
 ## Verification hygiene
 
-Only the part specific to staged execution is repeated here; the rest is in [verification-trust](../../verification-trust/SKILL.md).
+Only the part specific to staged execution is repeated here; the rest is in [verification-trust](../../verification-discipline/references/verification-trust/guide.md).
 
 - **A check has a scope and an expiry.** Passing before a structural change says nothing after it. Re-run rather than reusing — scoped per `incremental-verification`.
 - **Re-run between stages, and do not cite a result from before the stage.** Record the command, exit code, and observed counts.

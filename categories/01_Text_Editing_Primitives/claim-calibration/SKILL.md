@@ -1,6 +1,6 @@
 ---
 name: claim-calibration
-description: 'Calibrate claims against actual evidence: single hedging, strong-medium-weak verb ladder, scope qualifiers, attribution, and reporting thin evidence without overclaiming (first/SOTA/solve). Triggers: claim strength, hedge, 主张强度, 过度声称, 强度校准.'
+description: 'Calibrate claim strength to evidence: hedging, verb ladder, scope. 主张强度/防夸大'
 description_zh: 让主张强度等于证据强度：hedge 只留一层、过度声称集合（first / SOTA / solve / comprehensive / extensive）、强中弱动词阶梯、范围限定与局限落点、归属与作者判断之别、对先前工作的公道，以及材料稀薄时报告而非补写。目标是"证据允许的最强"，不是更强也不是更弱。触发词：主张强度, 过度声称, 说得太满, 说得太怂, hedge 叠加, 限定词, 适用范围, 局限, 归属, 研究表明, ...
 license: MIT
 tags:
@@ -30,10 +30,10 @@ tags:
 
 | 对象 | 去哪里 |
 |---|---|
-| 宣传性形容词与夸张词表的**词面**（groundbreaking、卓越） | `lexicon-deflation` |
+| 宣传性形容词与夸张词表的**词面**（groundbreaking、卓越） | `de-ai-tone` |
 | 防御腔、过度 caveat 的姿态、以局限开段 | `stance-and-posture-repair` |
-| 翻案腔、假范围等框架 | `rhetoric-repair` |
-| 名词化、被动、从句 | `sentence-syntax-repair` |
+| 翻案腔、假范围等框架 | `de-ai-tone` |
+| 名词化、被动、从句 | `de-ai-tone` |
 | 数据是否可信、统计是否做对、实验设计 | 数据分析与同行评议，不在本套技能内 |
 | 章节语体切换 | `register-conversion`；章节惯例见 `academic-writing-standards` |
 
@@ -41,7 +41,7 @@ tags:
 
 ## 契约
 
-- 先加载 `text-edit-contract`。本技能是**唯一被允许改变主张强度**的基元：契约要求保留限定词，这条在此让位于"强度必须匹配证据"。但改变必须由文中已有的证据描述支撑，且必须报告，不静默。
+- 先加载 `academic-writing-standards`。本技能是**唯一被允许改变主张强度**的基元：契约要求保留限定词，这条在此让位于"强度必须匹配证据"。但改变必须由文中已有的证据描述支撑，且必须报告，不静默。
 - 只动情态词、动词、范围限定与声称范围；不新增数据、引文、实验、机制解释（`academic-writing-standards` 的 never fabricate 同样适用）。
 - 不凭外部知识判证据强弱：只看文内给出的设计、样本、对照与统计描述；也不评价数据本身可不可信、统计做得对不对。文内没写的证据按规则 8 处理。
 - 一次只调到证据允许的那一档；不确定时保留原强度，并在报告里写明。
@@ -123,7 +123,7 @@ tags:
 
 ### 7. 归属 vs 判断：谁说的，别改错人 [consensus]
 
-**触发**：(a) 把"研究表明 / Zhang et al. 发现"改写成"笔者认为 / 我们认为"；(b) 反过来，把作者自己的判断包装成"研究表明"；(c) 没有出处的"研究表明"（词面归 `lexicon-deflation`，归属判断归本技能）。
+**触发**：(a) 把"研究表明 / Zhang et al. 发现"改写成"笔者认为 / 我们认为"；(b) 反过来，把作者自己的判断包装成"研究表明"；(c) 没有出处的"研究表明"（词面归 `de-ai-tone`，归属判断归本技能）。
 
 **改法**：保持归属不变。归属方在文内被点名 → 保留名字；只在文献表里 → 保留"已有研究"并报告缺引；作者自己的判断 → 就写成作者判断，不借他人之口。
 
@@ -153,7 +153,7 @@ tags:
 
 ## 流程
 
-1. 读 `text-edit-contract`，锁定结构。
+1. 读 `academic-writing-standards`，锁定结构。
 2. 判章节与语域（Results / Discussion / Abstract / 博客），定该章的强度基线。
 3. 找主张句：每个可检验的判断，配它同段或引文里的证据句；配不上的标"稀薄"。
 4. 定档：强 / 中 / 弱 / 无（规则 4 的判据）。
@@ -173,19 +173,19 @@ tags:
 
 ## 相邻技能
 
-- 先读 `text-edit-contract`；任务级编排与证据在 `de-ai-tone`。
-- 词面：`lexicon-deflation`——它换词，本技能定强度；先强度，后换词。
+- 先读 `academic-writing-standards`；任务级编排与证据在 `de-ai-tone`。
+- 词面：`de-ai-tone`——它换词，本技能定强度；先强度，后换词。
 - 姿态：`stance-and-posture-repair`——防御腔、过度 caveat、以局限开段。
-- 框架与句法：`rhetoric-repair`（翻案腔常伴随强度翻转）、`sentence-syntax-repair`（名词化掩盖施动者与强度）。
+- 框架与句法：`de-ai-tone`（翻案腔常伴随强度翻转）、`de-ai-tone`（名词化掩盖施动者与强度）。
 - 语域与章节惯例：`register-conversion`、`academic-writing-standards`。
 - 上游：`pre-submission-reviewer`（overclaim 清单）、`academic-writing-standards`（非防御写作）。
 
 ## 来源
 
 - 强度校准、never fabricate、忠于作者原意、对先前工作公道：`paper-polish/SKILL.md` 的 §Calibration、§Never fabricate content、§Be fair to prior work；强 / 中 / 弱动词阶梯与局限、差距的措辞：`paper-polish/references/academic-phrasebank.md`（两者 CC-BY-NC-SA-4.0）。
-- inflated-claim wordlist 的**语义半**（该不该软化、往哪软化）：`paper-polish/references/ai-tone-guardrails.md`（CC-BY-NC-SA-4.0）；词面清单在 `lexicon-deflation`。
+- inflated-claim wordlist 的**语义半**（该不该软化、往哪软化）：`paper-polish/references/ai-tone-guardrails.md`（CC-BY-NC-SA-4.0）；词面清单在 `de-ai-tone`。
 - 不过度声称、不系统性弱化、caveat 的保留判据、局限的位置：`academic-writing-standards/SKILL.md` §Scientific Claims and Non-Defensive Writing（本库文件，未标单独 licence）。
 - overclaim 模式（SOTA / comprehensive / extensive / solve / first）：`pre-submission-reviewer/references/forbidden-patterns.md` §4（CC-BY-4.0）。
-- 边界、信息守恒与不改清单：`text-edit-contract`（MIT）。
+- 边界、信息守恒与不改清单：`academic-writing-standards`（MIT）。
 - 中文侧：629 篇语料未单列 hedge 倍率，本技能不引用中文倍率。
 - 正文重新撰写；例子为说明性构造，未复制来源段落。

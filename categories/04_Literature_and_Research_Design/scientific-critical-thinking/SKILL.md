@@ -1,6 +1,6 @@
 ---
 name: scientific-critical-thinking
-description: 'Evaluate scientific claims, experimental design validity, confounders, bias, and formulate falsifiable competing hypotheses. Triggers: critical thinking, hypothesis formulation, 批判性思维, 假说构建, 科学假说提出.'
+description: 'Audit experimental validity, confounders, bias, competing hypotheses. 批判性思维/假说'
 description_zh: 批判性思维 科学质疑 论证严谨性 实验设计把关 识别偏倚
 allowed-tools: Read Write Edit Bash
 license: MIT license

@@ -1,6 +1,6 @@
 ---
 name: figure-pipeline
-description: 'MANDATORY / ALWAYS use when producing or revising a paper figure end to end: data/code inventory, figure manifest, plotting, and visual verification. Triggers: 论文配图, 科研配图, 多面板主图, figure pipeline.'
+description: 'End-to-end paper figures: panel planning, claim-legend sync, plotting, QA. 论文配图/规划'
 description_zh: 从数据与参考图到可复现成图的管线：清单、渲染、目检验收。触发词：论文配图, 科研配图, 多面板主图, 参考图复刻.
 license: CC-BY-NC-SA-4.0
 ---
@@ -19,6 +19,7 @@ do not silently mix them into ordinary scientific plotting.
 
 Read the following references before acting:
 
+- [references/figure-planning.md](references/figure-planning.md) for Stage 0 figure planning (one main claim per figure, panel structure, caption-to-text alignment).
 - `references/research-figure-process.md` for the phase-by-phase workflow.
 - `references/reference-deconstruction.md` before imitating or adapting a
   reference figure.

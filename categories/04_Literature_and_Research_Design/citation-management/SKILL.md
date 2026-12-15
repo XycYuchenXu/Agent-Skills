@@ -1,6 +1,6 @@
 ---
 name: citation-management
-description: 'MANDATORY / ALWAYS use when managing, extracting, verifying, or formatting citations and BibTeX entries across Scholar, Crossref, and academic styles (APA/IEEE/ACM/Nature). Triggers: citation, bibtex, 参考文献, 引文格式, 补全文献.'
+description: 'Verify/format BibTeX & citations (APA/IEEE/ACM/Nature). 参考文献/BibTeX'
 description_zh: 参考文献 引文格式 补全文献 整理文献 格式 文献引用
 allowed-tools: Read Write Edit Bash
 license: MIT License
@@ -42,8 +42,7 @@ Citation management follows a systematic process:
 
 Discovery is delegated: route the query with `paper-lookup` (see
 `research-lookup/references/database-selection.md`), then call the database adapter —
-`paper-lookup`, `literature-search-arxiv`, `paper-lookup`,
-`paper-lookup`, `literature-search-openalex`, or `paper-lookup`. The helper scripts
+`paper-lookup` (or the installed arXiv/OpenAlex plugins). The helper scripts
 in this skill (`search_google_scholar.py`, `search_pubmed.py`) are legacy convenience wrappers for the
 same APIs; prefer the adapters when they are installed.
 
@@ -208,7 +207,7 @@ python scripts/format_bibtex.py references.bib \
 
 ### Phase 4: Citation Validation
 
-Verification is owned by `citation-verifier`: placeholder and duplicate-key scans, identifier gaps,
+Verification is owned by `claim-source-verification`: placeholder and duplicate-key scans, identifier gaps,
 online existence and field-by-field comparison. This skill keeps `scripts/validate_citations.py` only
 as a *formatting linter* for its own BibTeX output (syntax, required fields, casing); it does not
 establish that an entry is true.
@@ -585,7 +584,7 @@ reconstructed is not reproducible.
 
 ## Example Workflows
 
-For bibliography construction, DOI lists, cleaning an existing BibTeX file or seminal-paper searches, follow the matching recipe in [Example Workflows](references/worked-examples.md). For standalone bibliography audits use `citation-verifier`; for claim support use `claim-source-verification`.
+For bibliography construction, DOI lists, cleaning an existing BibTeX file or seminal-paper searches, follow the matching recipe in [Example Workflows](references/worked-examples.md). For standalone bibliography audits use `claim-source-verification`; for claim support use `claim-source-verification`.
 
 ## Integration with Other Skills
 

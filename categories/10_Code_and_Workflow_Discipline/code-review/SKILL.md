@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: 'MANDATORY / ALWAYS use when reviewing or auditing code, PRs, git diffs, or newly implemented functions for bugs, edge cases, performance, and API misuse. Triggers: code review, review code, 代码审查, 找Bug, 代码评审.'
+description: 'Code/PR/diff audit for bugs, edge cases, and Karpathy minimal diffs. 代码审查/极简代码'
 description_zh: 资深工程师级代码审查与架构重构建议：针对代码可读性、边界异常处理、内存泄漏与安全漏洞提供落地改进方案。 适用场景与触发词：代码审查, code review, 代码异味排查, 架构设计评审, 潜在bug审查。
 triggers:
 - review (my |the |this )?code
@@ -12,7 +12,7 @@ license: CC-BY-NC-SA-4.0
 ---
 > 🌐 **Language:** All user-facing output must match the user's language. Code, paths, and commands stay in English.
 
-Perform a technical code review focused on finding real bugs and issues.
+Perform a technical code review focused on finding real bugs and issues. For minimal-diff, anti-overengineering discipline when writing or refactoring code, see [references/karpathy-guidelines.md](references/karpathy-guidelines.md).
 
 ## Step 1: Load Context
 

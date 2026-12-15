@@ -1,6 +1,6 @@
 ---
 name: write-grant-proposal
-description: 'MANDATORY / ALWAYS use when writing or reviewing major non-NSFC science grants, provincial/key R&D programs (重点研发计划), or industry-university challenge grants (揭榜挂帅). Triggers: 重点研发计划, 省市基金, 揭榜挂帅, grant proposal.'
+description: 'Major non-NSFC grants: 重点研发计划, provincial funds, 揭榜挂帅. 重点研发/省基金'
 description_zh: 非 NSFC 重大专项、省市基金、重点研发与揭榜挂帅申报书撰写总控。
 license: CC-BY-NC-SA-4.0
 ---
@@ -21,11 +21,11 @@ license: CC-BY-NC-SA-4.0
 | 任务 | 优先使用 |
 |---|---|
 | NSFC 总体结构、官方提纲、跨章节一致性 | `nsfc-write` |
-| NSFC 研究意义、项目背景、立项依据 1.1 | `fund-background-writer` |
-| NSFC 国内外研究现状、文献综述、文献评述、立项依据 1.2 | `fund-literature-review-writer` |
-| NSFC 研究目标、研究内容、关键科学问题 | `fund-research-content-writer` |
-| NSFC 研究方法、技术路线、创新特色 | `fund-technical-route-writer` |
-| NSFC 图表、技术路线图、概念图 | `nsfc-figure` |
+| NSFC 研究意义、项目背景、立项依据 1.1 | `nsfc-write` |
+| NSFC 国内外研究现状、文献综述、文献评述、立项依据 1.2 | `nsfc-write` |
+| NSFC 研究目标、研究内容、关键科学问题 | `nsfc-write` |
+| NSFC 研究方法、技术路线、创新特色 | `nsfc-write` |
+| NSFC 图表、技术路线图、概念图 | `nsfc-write` |
 | NSFC 政策合规、限项、AI 使用规范、申请代码 | `nsfc-write` |
 | 评分表反推、三层读者、主张溯源、摘要结构、会评答辩（跨类型通用工序） | `grant-proposal-craft` |
 | 人才类（海外优青/优青/杰青）的分值、字段、材料清单 | `talent-program-application` |

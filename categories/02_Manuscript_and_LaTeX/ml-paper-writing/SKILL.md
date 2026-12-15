@@ -1,6 +1,6 @@
 ---
 name: ml-paper-writing
-description: 'MANDATORY / ALWAYS use when writing ML/AI conference papers (NeurIPS, ICML, ICLR, AISTATS, KDD): motivation framing, algorithms, ablations, baselines, theoretical insights, citations. Triggers: ml paper, NeurIPS, ICML, ICLR, AISTATS, 机器学习顶会论文.'
+description: 'ML/AI conference papers (NeurIPS/ICML/ICLR): framing, ablations, baselines. 顶会论文'
 description_zh: 机器学习论文写作 顶会 消融实验设计
 version: 1.2.0
 author: Orchestra Research
@@ -213,7 +213,7 @@ Spend approximately **equal time** on each of:
 ### Writing Style Guidelines
 
 Sentence-level clarity, word choice and terminology are owned by
-`write-scientific-manuscript`; inflated words by `lexicon-deflation`; hedge strength by
+`write-scientific-manuscript`; inflated words by `de-ai-tone`; hedge strength by
 `claim-calibration`. The full Gopen & Swan principles, the micro-tips, and the Lipton /
 Steinhardt word-choice notes remain in
 [references/writing-guide.md](references/writing-guide.md#the-7-principles-of-reader-expectations)
@@ -263,7 +263,7 @@ Understanding reviewer behavior helps prioritize your effort:
 
 ## Citation Workflow (Delegated)
 
-Never hallucinate citations. Delegate BibTeX formatting/lookup to `citation-management`, bibliography hygiene to `citation-verifier`, and claim-to-source verification to `claim-source-verification`.
+Never hallucinate citations. Delegate BibTeX formatting/lookup to `citation-management`, bibliography hygiene to `claim-source-verification`, and claim-to-source verification to `claim-source-verification`.
 
 ## Common Issues and Solutions
 
@@ -309,7 +309,7 @@ See [references/reviewer-guidelines.md](references/reviewer-guidelines.md) for d
 ### Tables
 
 LaTeX table construction (booktabs, decimal alignment, wide-table handling) is owned by
-`latex-table-formatting`. ML-local convention: bold the best value per metric, include
+`latex-source-editing`. ML-local convention: bold the best value per metric, include
 direction symbols (↑ higher is better, ↓ lower is better), right-align numeric columns,
 keep decimal precision consistent.
 

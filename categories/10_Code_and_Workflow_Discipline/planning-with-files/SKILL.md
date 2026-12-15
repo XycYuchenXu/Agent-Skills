@@ -1,6 +1,6 @@
 ---
 name: planning-with-files
-description: 'MANDATORY / ALWAYS use for complex multi-step tasks (5+ calls) needing disk-backed working memory via task_plan.md, findings.md, and progress.md. Triggers: planning with files, 任务规划, 分解任务, 进度跟踪.'
+description: 'Disk-backed memory (task_plan/findings/progress.md) for 5+ step tasks. 文件化规划'
 description_zh: 任务规划 项目计划 制定计划 分解任务 多步骤规划 进度跟踪 文件规划 帮我规划 拆解项目
 user-invocable: true
 allowed-tools: Read Write Edit Bash Glob Grep

@@ -1,6 +1,6 @@
 ---
 name: claim-source-verification
-description: 'Adversarial claim-to-source verification before references enter a draft, plus Grant-Dossier Mode for strong-claim locators in proposals. Triggers: verify claims, 核对引文真实性, 强主张溯源, 申报书坐标核验.'
+description: 'Claim-to-source verification, bibliography hygiene, grant locators. 引文核验/强主张溯源'
 description_zh: 核对稿件中的主张与其所引来源是否相符，在文献检索结果进入草稿前先行验证，并检查代理或合作者提议但缺乏依据的参考文献。附带对抗性验证协议与拒稿分类参考。适用于防止引用幻觉与来源误引。触发词：主张核验, 来源核对, 引用真实性, 文献核验, 防止幻觉引用, 证据对应, 引文支撑.
 license: CC-BY-NC-SA-4.0
 ---
@@ -47,14 +47,14 @@ Use this skill when:
 Do not use this skill for:
 
 - duplicate BibTeX keys, DOI syntax, missing fields, placeholder entries. That is
-  `citation-verifier`, and it runs before this, not instead of it.
+  `claim-source-verification`, and it runs before this, not instead of it.
 - discovering literature from scratch. That is `literature-review`, installed
   with `--set all`. This skill checks what such a pass produces.
 - deciding whether a claim is interesting. That is `manuscript-optimizer`.
 
-The stack: `citation-verifier` owns both bibliography hygiene and online existence/field
-verification (its online pass absorbs the former `citation-verifier` method;
-`citation-verifier` remains only as a Nature/CNS scope entry). This skill owns the last
+The stack: `claim-source-verification` owns both bibliography hygiene and online existence/field
+verification (its online pass absorbs the former `claim-source-verification` method;
+`claim-source-verification` remains only as a Nature/CNS scope entry). This skill owns the last
 question: whether a real, correctly cited paper actually supports the sentence.
 
 ## The Two-Role Protocol
@@ -244,7 +244,7 @@ Reporting line for this mode: `claim | locator (or none) | action (weaken/delete
 
 ## Standing Rules
 
-These are the canonical citation-integrity rules for the whole library. Other skills (`citation-verifier`, `ml-paper-writing`, `rebuttal-response`, `submission-audit`) reference this list rather than restating it, so a change here propagates.
+These are the canonical citation-integrity rules for the whole library. For automated bibliography hygiene, DOI/PMID checks, and audit scripts, also see [references/citation-verifier/guide.md](references/citation-verifier/guide.md). Other skills (`citation-management`, `ml-paper-writing`, `rebuttal-response`) reference this list rather than restating it, so a change here propagates.
 
 1. **Never write a citation from memory.** Not the key, not the year, not the
    volume. A remembered identifier is a fabricated one.

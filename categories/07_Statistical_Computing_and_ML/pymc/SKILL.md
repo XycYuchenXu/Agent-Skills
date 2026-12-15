@@ -1,6 +1,6 @@
 ---
 name: pymc
-description: 'MANDATORY / ALWAYS use for Bayesian modeling with PyMC: hierarchical models, NUTS MCMC sampling, variational inference, LOO/WAIC comparison, posterior predictive checks. Triggers: pymc, 贝叶斯建模, mcmc采样, 层次模型.'
+description: 'Bayesian modeling with PyMC: hierarchical models, NUTS MCMC, VI, LOO/WAIC. 贝叶斯建模'
 description_zh: 现代贝叶斯统计建模与概率编程：构建层次贝叶斯模型、执行 NUTS MCMC 采样与模型比较 (WAIC/LOO)。 适用场景与触发词：pymc, 贝叶斯建模, mcmc采样, 层次模型, 概率编程, 后验分布分析。
 license: Apache License, Version 2.0
 metadata:

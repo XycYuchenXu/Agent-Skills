@@ -1,6 +1,6 @@
 ---
 name: stance-and-posture-repair
-description: 'Remove audit, defensive, self-critical, commentary, developer, and commitment voices while preserving numbers, definitions, null results, and scope conditions. Triggers: 去审计, 审计味, 防御性写作, 自我批评, audit voice, defensive writing.'
+description: 'Remove audit, defensive, self-critical, and commentary voices. 去审计味/防御写作'
 description_zh: 作者姿态层，适用于任何文本：去除审计腔、防御性写作、自我批评、评论腔、开发者腔与承诺腔，保留所有数字、定义、可复现事实、强制声明、零结果与设定报告值的范围条件。六种声音：审计腔（locked/frozen/hashed/verified/post hoc、门禁）、防御腔（does not establish/should not be read as/we do not claim/为完整起见）、自我批评（could not be...
 license: MIT
 tags:
@@ -32,18 +32,18 @@ tags:
 | 对象 | 归谁 |
 |---|---|
 | 主张强度、hedge 层次、SOTA/first 式过度声称 | `claim-calibration` |
-| 破折号、冒号、粗体等记号 | `punctuation-discipline` |
-| 词表、清嗓、起手式、元评论用语、聊天痕迹 | `lexicon-deflation` |
-| 句内句法、防御性复合句的拆分 | `sentence-syntax-repair` |
-| 段首回指、以局限开段、一点稀释 | `paragraph-opening-repair` |
-| 翻案腔、设问自答、假范围 | `rhetoric-repair` |
+| 破折号、冒号、粗体等记号 | `de-ai-tone` |
+| 词表、清嗓、起手式、元评论用语、聊天痕迹 | `de-ai-tone` |
+| 句内句法、防御性复合句的拆分 | `de-ai-tone` |
+| 段首回指、以局限开段、一点稀释 | `de-ai-tone` |
+| 翻案腔、设问自答、假范围 | `de-ai-tone` |
 | 人称、叙述者距离、语域 | `register-conversion` |
-| 标题、列表、块结构 | `heading-and-list-hygiene` |
-| 编辑边界、信息守恒、结构冻结 | `text-edit-contract`（先读） |
+| 标题、列表、块结构 | `de-ai-tone` |
+| 编辑边界、信息守恒、结构冻结 | `academic-writing-standards`（先读） |
 
 ## 契约
 
-先加载 `text-edit-contract`。本技能只补姿态层的边界：
+先加载 `academic-writing-standards`。本技能只补姿态层的边界：
 
 1. **规则零：编辑时不新增。** 多数审计与防御文字是编辑时加上的，不是起草时写的：一次修歧义、回一条合著者或审稿意见、为"保险"补出处。编辑任何文本时：
    - 不加限定、免责或出处说明，除非不加句子就字面为假。
@@ -72,7 +72,7 @@ tags:
 - **改法**：说对象是什么、结果显示了什么（positive scope）。若某限制改变了一个报告值或报告决定，保留一次，放在它起作用的地方，用正写。
 - **例**：`这些排序受限于所测表征集、解码器与种子；它们不是通用的排序稳定性检验。` → `这些排序因此只对所测表征集、解码器与种子成立。`
 - **不改**：真正限定适用范围的条件（换成正写后含义不变）；引用他人原文。
-- **边界**：把一层主张与所有例外、控制焊在一起的复合防御句要拆开；拆句归 `sentence-syntax-repair`。
+- **边界**：把一层主张与所有例外、控制焊在一起的复合防御句要拆开；拆句归 `de-ai-tone`。
 
 ### 3. 自我批评：文本替自己打分或道歉
 
@@ -81,7 +81,7 @@ tags:
 - **表格**：Qualification / Status 这类逐行打分的列删掉——区间已经说了同一件事；只保留读行所需的 Note 列（"三次运行合并""n 是条件数"）。
 - **例**：`两个未覆盖全 panel 的集合在各自子集上打分，与其余不可直接比较。` → `两个未覆盖全 panel 的集合在各自子集上打分。`（决定可比性的事实留下，评判走）
 - **不改**：零结果、阴性或矛盾结果，必须以发现的形式保留；预设规则未达成要直说。
-- **边界**：主张强度与 hedge 层次归 `claim-calibration`；以局限开段归 `paragraph-opening-repair`。
+- **边界**：主张强度与 hedge 层次归 `claim-calibration`；以局限开段归 `de-ai-tone`。
 
 ### 4. 评论腔：评判领域、读者或修辞
 
@@ -89,7 +89,7 @@ tags:
 - **改法**：把修辞换回它代表的事实陈述，并检查这句话字面为真。
 - **例**：`在这个基准里，headline 性能由加性成分主导，而不是任务通常被框定的样本级变异。` → `在这个基准里，总体性能由加性成分主导。`
 - **不改**：真正的反问句（人类用得不比 AI 少，删掉更不像人写）；承担论证的领域判断。
-- **边界**：设问自答、"不是 A 而是 B" 的框架归 `rhetoric-repair`。
+- **边界**：设问自答、"不是 A 而是 B" 的框架归 `de-ai-tone`。
 
 ### 5. 开发者腔：仓库漏进文本
 
@@ -142,7 +142,7 @@ tags:
 **当载体是其它文本**
 
 - **审稿回复**：保留审稿人问了什么、改了什么、证据在何处；删掉对未提问题的预先辩护与"将在后续版本…"的承诺。
-- **代码注释**：保留约束、副作用、不变量、为什么这样做；删掉过程台账（已验证/已锁定）、仓库导览式说明、对评审者的防御。翻案腔（"不是 bug，而是设计"）归 `rhetoric-repair`。
+- **代码注释**：保留约束、副作用、不变量、为什么这样做；删掉过程台账（已验证/已锁定）、仓库导览式说明、对评审者的防御。翻案腔（"不是 bug，而是设计"）归 `de-ai-tone`。
 - **报告/备忘录**：保留结论、口径、数据来源与范围；删掉审计式过程台账、对读者的操作指令、对不存在结论的承诺。
 - **博客/长文**：保留立场与具体材料；删掉自我贬低、与想象批评者的辩论、开发者口吻的仓库导览。
 
@@ -214,14 +214,14 @@ grep -n -i -E "will be (made |publicly )?(available|released|deposited|provided|
 ## 相邻技能
 
 - 主张强度、hedge、过度声称 → `claim-calibration`
-- 标点与记号（破折号、冒号、粗体） → `punctuation-discipline`
-- 词表、清嗓、起手式、元评论用语、聊天痕迹 → `lexicon-deflation`
-- 句内句法、防御性复合句拆分 → `sentence-syntax-repair`
-- 段首回指、以局限开段、一点稀释 → `paragraph-opening-repair`
-- 翻案腔、设问自答、假范围 → `rhetoric-repair`
+- 标点与记号（破折号、冒号、粗体） → `de-ai-tone`
+- 词表、清嗓、起手式、元评论用语、聊天痕迹 → `de-ai-tone`
+- 句内句法、防御性复合句拆分 → `de-ai-tone`
+- 段首回指、以局限开段、一点稀释 → `de-ai-tone`
+- 翻案腔、设问自答、假范围 → `de-ai-tone`
 - 人称、叙述者距离、语域转换 → `register-conversion`
-- 标题、列表、块结构 → `heading-and-list-hygiene`
-- 编辑边界与顺序 → `text-edit-contract`；完整编排 → `de-ai-tone`
+- 标题、列表、块结构 → `de-ai-tone`
+- 编辑边界与顺序 → `academic-writing-standards`；完整编排 → `de-ai-tone`
 
 ## 来源
 

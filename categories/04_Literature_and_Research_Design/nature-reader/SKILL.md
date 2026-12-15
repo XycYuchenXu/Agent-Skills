@@ -1,6 +1,6 @@
 ---
 name: nature-reader
-description: 'Create source-grounded bilingual (CN-EN) deep reading views of scientific papers with aligned text, figures, tables, and equations. Triggers: paper reader, bilingual reading, 双语论文精读, 全文翻译, 论文对照阅读.'
+description: 'Source-grounded bilingual (CN-EN) deep reading of scientific papers. 双语论文精读'
 description_zh: 双语论文精读 论文对照阅读               全文翻译、中英文对照、论文精读
 metadata:
   version: 2.1.1

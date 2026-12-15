@@ -1,6 +1,6 @@
 ---
 name: latex-source-editing
-description: 'MANDATORY / ALWAYS use when working with any LaTeX (.tex) files: editing, patching, debugging compile errors, minimal diff, macro preservation, Cref/eqref, bibtex, verification. Triggers: LaTeX, .tex, TeX, 编译报错, 论文排版, 宏包, 交叉引用.'
+description: 'LaTeX .tex editing, debugging, math notation/writing, booktabs tables. LaTeX排版/公式表格'
 description_zh: 排版 修改 编写 报错 编译错误 交叉引用 论文排版 宏包
 allowed-tools: Read Write Edit Grep Glob Bash
 license: CC-BY-NC-SA-4.0
@@ -8,6 +8,14 @@ license: CC-BY-NC-SA-4.0
 # LaTeX Source Editing
 
 Mechanics for editing `.tex` source files. This skill covers source-level discipline that does not belong to content standards (math or prose) but to the LaTeX format itself.
+
+## Bundled Reference Modules
+
+| Scope | Guide |
+|---|---|
+| Mathematical notation, operators, delimiters, theorem formatting | [references/math-notation-standards.md](references/math-notation-standards.md) |
+| Academic LaTeX tables (`booktabs`, alignment, `siunitx`, multi-column) | [references/table-formatting.md](references/table-formatting.md) |
+| Mathematical prose, equation framing, notation consistency | [references/math-writing-practice.md](references/math-writing-practice.md) |
 
 ## Source Hygiene
 

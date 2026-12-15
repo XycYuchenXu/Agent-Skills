@@ -13,11 +13,11 @@
 
 `aeon` `citation-management` `document-to-markdown` `literature-review` `paper-lookup` `peer-review` `plot-specs` `pymc` `pytorch-lightning` `pyzotero` `scientific-critical-thinking` `scikit-learn` `statistical-analysis` `statsmodels` `sympy` `talk-decks`
 
-### 1.2 [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) — MIT — 8 个技能
+### 1.2 [stephenturner/skill-deslop](https://github.com/stephenturner/skill-deslop) — MIT — 1 个独立技能 + 7 项合并基元
 
-去 AI 味文案改写技能集。
+去 AI 味文案改写技能集。`claim-calibration` 保留为独立技能；其余 7 项表层原语（`lexicon-deflation`、`rhetoric-repair`、`sentence-syntax-repair`、`sentence-chain-repair`、`punctuation-discipline`、`paragraph-opening-repair`、`heading-and-list-hygiene`）已无损收口至 `de-ai-tone/references/primitives/` 并保留 MIT 归属与正文。
 
-`claim-calibration` `heading-and-list-hygiene` `lexicon-deflation` `paragraph-opening-repair` `punctuation-discipline` `rhetoric-repair` `sentence-chain-repair` `sentence-syntax-repair`
+`claim-calibration`
 
 ### 1.3 [ftdq/nature-skills](https://github.com/ftdq/nature-skills) — MIT — 2 个技能
 
@@ -59,26 +59,26 @@ Copyright (c) 2026 PaperSpine contributors。`src/scripts/` 的 52 个文件引�
 Clayton Young / Superior Byte Works, LLC（@borealBytes）：`diagrams-as-code` `timesfm-forecasting`。
 仅署名、无公开仓库，不臆造链接。
 
-## 3. 本仓库原创 / 整理（75 个）
+## 3. 本仓库原创 / 整理（37 个）
 
-**01_Text_Editing_Primitives**（4）：`academic-writing-standards` `register-conversion` `text-edit-contract` `write-scientific-manuscript`
+**01_Text_Editing_Primitives**（3）：`academic-writing-standards` `register-conversion` `write-scientific-manuscript`
 
-**02_Manuscript_and_LaTeX**（9）：`draft-marker-discipline` `latex-math-notation-standards` `latex-source-editing` `latex-table-formatting` `manuscript-optimizer` `math-writing-practice` `ml-paper-writing` `paper-spine` `theory-paper-writing`
+**02_Manuscript_and_LaTeX**（5）：`latex-source-editing` `manuscript-optimizer` `ml-paper-writing` `paper-spine` `theory-paper-writing`
 
-**03_Review_and_Rebuttal**（4）：`academic-paper-reviewer` `rebuttal-guidance` `rebuttal-response` `submission-audit`
+**03_Review_and_Rebuttal**（2）：`academic-paper-reviewer` `rebuttal-response`
 
-**04_Literature_and_Research_Design**（5）：`citation-verifier` `claim-source-verification` `deep-research` `literature-search-arxiv` `literature-search-openalex`
+**04_Literature_and_Research_Design**（2）：`claim-source-verification` `deep-research`
 
-**05_Statistics_and_Math_Theory**（6）：`formula-derivation` `identification-proofs` `proof-architect` `proof-writer` `statistical-experimental-evaluation` `statistical-methodology-study`
+**05_Statistics_and_Math_Theory**（3）：`identification-proofs` `proof-architect` `statistical-methodology-study`
 
-**06_Econometrics_and_Causal_Inference**（11）：`aer-replication` `causal-inference-mixtape` `did-analysis` `event-studies` `full-empirical-analysis-python` `full-empirical-analysis-r` `iv-estimation` `p-hacking-immunization` `panel-data` `rdd-analysis` `synthetic-control`
+**06_Econometrics_and_Causal_Inference**（4）：`aer-replication` `causal-inference-mixtape` `empirical-analysis-workflows` `p-hacking-immunization`
 
-**07_Statistical_Computing_and_ML**（3）：`optimize-for-gpu` `parallel-computing` `torch-geometric`
+**07_Statistical_Computing_and_ML**（2）：`parallel-computing` `torch-geometric`
 
-**08_Grants_and_Proposals**（10）：`fund-background-writer` `fund-literature-review-writer` `fund-research-content-writer` `fund-technical-route-writer` `grant-proposal-craft` `nature-proposal-writer` `nsfc-figure` `nsfc-write` `talent-program-application` `write-grant-proposal`
+**08_Grants_and_Proposals**（5）：`grant-proposal-craft` `nature-proposal-writer` `nsfc-write` `talent-program-application` `write-grant-proposal`
 
-**09_Figures_Slides_and_Documents**（8）：`ai-visual-assets` `excel-workbooks` `figure-pipeline` `figure-planning` `latex-posters` `pdf-documents` `powerpoint-decks` `word-documents`
+**09_Figures_Slides_and_Documents**（4）：`ai-visual-assets` `figure-pipeline` `latex-posters` `office-documents`
 
-**10_Code_and_Workflow_Discipline**（14）：`code-review` `content-consolidation` `credentials` `incremental-verification` `karpathy-guidelines` `planning-with-files` `pre-run-consistency-check` `project-organization` `repomix` `safe-destructive-changes` `task-closeout` `uv` `verification-scope` `verification-trust`
+**10_Code_and_Workflow_Discipline**（6）：`code-review` `planning-with-files` `project-organization` `repomix` `safe-destructive-changes` `verification-discipline`
 
 **meta（独立元技能）**（1）：`skill-library-architecture`

@@ -1,6 +1,6 @@
 ---
 name: rebuttal-response
-description: 'Analyze, draft, revise, or audit point-by-point peer-review response letters, revision summaries, quoted manuscript diffs, and Q&A alignment checks. Triggers: response letter, point-by-point rebuttal, 审稿回复信, 逐条答辩.'
+description: 'Rebuttal strategy, point-by-point response letters, resubmission audit. 审稿回复/返修'
 description_zh: 分析、起草、修改或审计科学同行评审回复信与逐条答辩：审稿意见、回复信、rebuttal、修改说明、引用的稿件改动，以及回复必须与稿件一致的情形。附带分诊与立场、回复模式、最终审计参考。触发词：审稿意见回复, 逐条答辩, rebuttal, 回复审稿人, 修改说明, 返修信, 审稿回复一致性.
 license: CC-BY-NC-SA-4.0
 ---
@@ -10,7 +10,13 @@ Build reviewer replies for a busy reader. Begin every formal response with a bri
 
 ## Method ownership
 
-This is the operator for the reply: it owns the alignment matrix, response architecture, reviewer navigation, reply-level claim calibration, response-manuscript synchronization, and the final audit. It does not own the decision to concede, clarify, or defend (`rebuttal-guidance`), the journal revision package, cover letter, and redline/LaTeX conventions (`rebuttal-response`), or the review criteria themselves (`peer-review`).
+This is the operator for the reply: it owns the alignment matrix, response architecture, reviewer navigation, reply-level claim calibration, response-manuscript synchronization, and the final audit.
+
+| Stage | Guide |
+|---|---|
+| Stage 1 — Strategic stance (concede, clarify, defend) | [references/rebuttal-guidance/guide.md](references/rebuttal-guidance/guide.md) |
+| Stage 2 — Point-by-point response letter & diffs | This file (`SKILL.md`) |
+| Stage 3 — Resubmission preflight & figure/ref audit | [references/submission-audit/guide.md](references/submission-audit/guide.md) |
 
 ## Start from the authoritative materials
 
@@ -89,7 +95,7 @@ A journal response letter has a small fixed shell. Keep it, and spend the effort
 
 ## Difficult comments
 
-For a reviewer who misunderstood, clarify without blaming: "We recognize that our description may not have been sufficiently clear. We have rewritten Section 3.2 to state that ..." For an impossible request, acknowledge its value, state the constraint, offer the closest analysis actually done, and place a limitation where it binds. Whether to concede, clarify, or defend is decided in `rebuttal-guidance`; this section only supplies the wording once that decision is made.
+For a reviewer who misunderstood, clarify without blaming: "We recognize that our description may not have been sufficiently clear. We have rewritten Section 3.2 to state that ..." For an impossible request, acknowledge its value, state the constraint, offer the closest analysis actually done, and place a limitation where it binds. Whether to concede, clarify, or defend is decided in `rebuttal-response`; this section only supplies the wording once that decision is made.
 
 ## Make every paragraph reviewer-navigable
 

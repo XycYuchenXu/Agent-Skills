@@ -1,6 +1,6 @@
 ---
 name: academic-paper-reviewer
-description: 'Guide research project development with adversarial or objective review of the main draft. Simulate a journal panel for verdicts and revision roadmaps. Triggers: review paper, referee report, 科研项目推进, 对抗评审, 客观评审, 论文审稿, 模拟审稿人团队, 同行评审.'
+description: 'Adversarial/objective project & draft review + journal panel simulation. 论文审稿/科研推进'
 description_zh: 主稿能影响项目推进时，主 Agent 选择对抗评审或客观评审，核实并筛选影响下一步的意见。正式同行评审可模拟主编、三位领域审稿人和魔鬼代言人，形成编辑决定与修改路线图。评审标准与严重程度沿用 peer-review。
 metadata:
   version: 1.10.1
@@ -42,7 +42,7 @@ A profile, not a criteria catalog. It simulates an international journal review 
 | Quantitative scoring rubric and aggregation | `academic-paper-reviewer` |
 | Nature/CNS evaluation lens and forensic consistency audit | `peer-review` |
 | Author response prose and point-by-point replies | `rebuttal-response` |
-| Reviewer mindset and concede-vs-defend strategy | `rebuttal-guidance` |
+| Reviewer mindset and concede-vs-defend strategy | `rebuttal-response` |
 
 ## Quick start
 

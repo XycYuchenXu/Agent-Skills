@@ -1,6 +1,6 @@
 ---
 name: pyzotero
-description: 'Interact with Zotero reference libraries via pyzotero Python API: retrieve, search, organize collections, tags, PDFs, and bibliographic notes. Triggers: zotero, pyzotero, Zotero文献库, 文献同步.'
+description: 'Manage Zotero libraries via pyzotero API (tags, PDFs, notes). Zotero文献库'
 description_zh: 文献库 导入 条目 文献同步
 allowed-tools: Read Write Edit Bash
 license: MIT License
