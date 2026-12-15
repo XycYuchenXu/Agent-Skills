@@ -2,10 +2,12 @@
 
 各外部文献与数据检索流程（如 `paper-lookup` 及各 REST API 检索脚本）共享此容器级访问协议，具体端点参数与限速见各数据库参考文件。
 
-## 1. 环境前置
+## 1. 环境前置（先探测宿主能力，再走仓内兜底）
 
-- 需要 `uv` 时，先运行 `uv --version` 检查；如未安装，按官方方式安装（macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`；Windows PowerShell: `irm https://astral.sh/uv/install.ps1 | iex`），并将 `~/.local/bin` 加入 PATH 后复查 `uv --version`。
-- 需要 API key 或 `.env` 时，先检查环境变量或工作区/家目录 `.env` 是否已存在；若缺失，告知用户变量名与申请地址并请用户自行写入 `.env`，禁止要求用户在对话中粘贴明文密钥，禁止在输出里回显 key 值，也不要把 key 写进技能目录。
+先在当前 Agent 运行环境可读的技能/工具列表（内置技能、已启插件、工作区技能或 MCP）中按能力关键词检索；命中则优先复用，未命中时直接执行下方仓内自包含步骤（不绑定任何特定客户端）：
+
+- **`uv` 环境**（检索关键词：`uv` / Python package manager）：若当前环境已提供 `uv` 安装核查技能则优先调用；否则兜底运行 `uv --version` 检查，缺失时按官方方式安装（macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`；Windows PowerShell: `irm https://astral.sh/uv/install.ps1 | iex`），并将 `~/.local/bin` 加入 PATH 后复查 `uv --version`。
+- **API 密钥与 `.env` 安全**（检索关键词：`credentials` / API key / secrets）：若当前环境已提供凭据安全技能则优先调用；否则兜底检查环境变量或工作区/家目录 `.env` 是否已存在，缺失时告知用户变量名与申请地址并请用户自行写入 `.env`，禁止要求用户在对话中粘贴明文密钥、禁止在输出里回显 key 值，也不要把 key 写进技能目录。
 
 ## 2. 许可证告知（每个数据源一次）
 

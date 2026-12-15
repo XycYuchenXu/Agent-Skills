@@ -64,8 +64,7 @@ Literature reviews follow a structured, multi-phase workflow:
 1. **Design the strategy (owned here).** 2–4 concepts from the question; synonyms, abbreviations and
    related terms per concept; Boolean combination; inclusion/exclusion criteria fixed before searching;
    minimum three complementary databases; document the date, range, string and hit count for each.
-2. **Execute the searches (delegated).** Query routing is `paper-lookup`; each database's API and
-   syntax belong to its adapter — `paper-lookup` (covering arXiv, OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall, bioRxiv/medRxiv, and PubMed/PMC) for retrieval and full text. Do not restate their query syntax here.
+2. **Execute the searches (discover host capability first, then fall back).** Check whether your active agent environment exposes a dedicated search/download skill or tool matching the database keywords (`arXiv`, `OpenAlex`, `PubMed`, `bioRxiv`, `Europe PMC`, `paper-finder`). If none is available, fall back to `paper-lookup` (which covers all 10 academic REST APIs). Do not restate per-database query syntax here.
 3. **Aggregate and de-duplicate.** Export JSON per database, merge, then run
    `scripts/search_databases.py --deduplicate` (DOI first, title fallback) and record how many
    duplicates were removed.
@@ -212,14 +211,14 @@ Every citation must be checked before finalizing, but the check is not this skil
 
 Each database is an adapter; this skill does not repeat their syntax:
 
-| Source | Adapter |
-|---|---|
-| PubMed / PMC | `paper-lookup`, `paper-lookup` |
-| arXiv | `paper-lookup` (arXiv adapter) |
-| bioRxiv / medRxiv | `paper-lookup` |
-| Europe PMC | `paper-lookup` |
-| OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall | `paper-lookup` (OpenAlex, Crossref, S2, CORE, Unpaywall adapters) |
-| Full-text PDF retrieval | `paper-lookup` |
+| Source | Host Discovery Keywords (Check First) | Self-Contained Fallback |
+|---|---|---|
+| PubMed / PMC | `PubMed`, `PMC` | `paper-lookup` |
+| arXiv | `arXiv`, `preprint search` | `paper-lookup` |
+| bioRxiv / medRxiv | `bioRxiv`, `medRxiv` | `paper-lookup` |
+| Europe PMC | `Europe PMC` | `paper-lookup` |
+| OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall | `OpenAlex`, `DOI lookup` | `paper-lookup` |
+| Full-text PDF retrieval | `paper-finder`, `PDF download` | `paper-lookup` |
 
 **Citation chaining** is part of the protocol, not of any adapter: take the included studies'
 reference lists (backward) and the papers citing them (forward), screen the new hits with the same
@@ -231,7 +230,7 @@ Formatting is owned by `citation-management` (APA, Nature, Vancouver, Chicago, I
 requires one style used consistently and a reference list checked by `claim-source-verification`.
 
 **Source prioritization** (citation thresholds, venue tiers, author reputation) is owned by
-`paper-lookup`; see `research-lookup/references/database-selection.md` rather than
+`paper-lookup`; see `paper-lookup`'s `database-selection.md` rather than
 duplicating the tables here.
 
 ## Best Practices

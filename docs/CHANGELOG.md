@@ -15,6 +15,7 @@
     - 第 8 类（10→5）：`nsfc-write` 收口 5 项 NSFC 专有 Layer-3 模块。
     - 第 9 类（13→9）：新建 `office-documents` 合并 Word/Excel/PowerPoint/PDF；`figure-pipeline` 收口 `figure-planning`。
     - 第 10 类（14→6）：新建 `verification-discipline` 合并 4 项验证纪律技能；`project-organization` 收口 `content-consolidation` 与 `task-closeout`；`code-review` 收口 `karpathy-guidelines`。
+  - **宿主能力关键词探测 + 仓内自包含兜底**：在 `paper-lookup`、`literature-review`、`citation-management`、`claim-source-verification`、`source-access-protocol.md` 与 `meta/skill-library-architecture` 中建立两级解析机制——先按能力关键词探测当前运行环境可读的宿主/插件能力，未命中时落回仓内自包含兜底方案，并清理遗留的 `research-lookup` 指针。
   - **双语 `description` 压缩**：63 项技能的 `description` 统一压缩至 ≤90 字符（均值 ~77.7 字符），本地技能总注入降至 ~10.5K 字符，使本地 + 内置 + 全部已装插件在 Antigravity 下实现零截断全量加载。
 
 ## 未发布

@@ -40,11 +40,7 @@ Citation management follows a systematic process:
 
 ### Phase 1: Paper Discovery and Search
 
-Discovery is delegated: route the query with `paper-lookup` (see
-`research-lookup/references/database-selection.md`), then call the database adapter —
-`paper-lookup`. The helper scripts
-in this skill (`search_google_scholar.py`, `search_pubmed.py`) are legacy convenience wrappers for the
-same APIs; prefer the adapters when they are installed.
+Discovery is delegated: route the query with `paper-lookup` (see `paper-lookup`'s `database-selection.md`), then check whether your active agent environment exposes a dedicated adapter matching keywords (`arXiv`, `OpenAlex`, `PubMed`, `DOI lookup`, `citation-checker`). If none is available, fall back directly to `paper-lookup`. The helper scripts in this skill (`search_google_scholar.py`, `search_pubmed.py`) are legacy convenience wrappers for the same APIs; prefer host adapters or `paper-lookup` first.
 
 ### Phase 2: Metadata Extraction
 

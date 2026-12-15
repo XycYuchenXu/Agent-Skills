@@ -244,7 +244,7 @@ Reporting line for this mode: `claim | locator (or none) | action (weaken/delete
 
 ## Standing Rules
 
-These are the canonical citation-integrity rules for the whole library. For automated bibliography hygiene, DOI/PMID checks, and audit scripts, also see [references/citation-verifier/guide.md](references/citation-verifier/guide.md). Other skills (`citation-management`, `ml-paper-writing`, `rebuttal-response`) reference this list rather than restating it, so a change here propagates.
+These are the canonical citation-integrity rules for the whole library. When verifying bibliography metadata or fetching full-text PDFs, first check whether your active agent environment exposes a dedicated citation-audit or paper-download capability (keywords: `citation-checker`, `paper-finder`); otherwise use this skill's self-contained workflow and [references/citation-verifier/guide.md](references/citation-verifier/guide.md). Other skills (`citation-management`, `ml-paper-writing`, `rebuttal-response`) reference this list rather than restating it, so a change here propagates.
 
 1. **Never write a citation from memory.** Not the key, not the year, not the
    volume. A remembered identifier is a fabricated one.

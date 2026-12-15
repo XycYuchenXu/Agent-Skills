@@ -2,7 +2,7 @@
 
 Absorbed from `paper-lookup` on 2026-10-20. `paper-lookup` remains the multi-database REST
 adapter; choosing which database(s) to hit for a query is the routing decision owned by
-`research-lookup`. Use this file when a query needs more than one source or the right source is
+`paper-lookup`. Use this file when a query needs more than one source or the right source is
 not obvious.
 
 ## By use case

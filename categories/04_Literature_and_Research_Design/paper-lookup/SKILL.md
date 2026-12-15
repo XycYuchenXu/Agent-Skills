@@ -9,6 +9,8 @@ metadata:
 
 You have access to 10 academic paper databases through their REST APIs. Your job is to figure out which database(s) best serve the user's query, call them, and return the results.
 
+**Host-Skill Discovery First:** Before issuing raw REST calls, check whether your active agent environment already exposes a dedicated, rate-limited search or download skill/tool matching the target database keywords (e.g., `arXiv`, `OpenAlex`, `PubMed`, `bioRxiv`, `Europe PMC`, `paper-finder`). If available, prefer that host capability; otherwise fall back directly to the self-contained REST API reference files in `references/` below.
+
 ## Core Workflow
 
 1. **Understand the query** -- What is the user looking for? A specific paper by DOI? Papers on a topic? An author's publications? Open access PDFs? Full text? This determines which database(s) to hit.
