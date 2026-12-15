@@ -1,5 +1,10 @@
 # 变更记录
 
+## 8.1 — 2026-12
+
+- **开源复用与跨平台本地化指引重构（`README.md`、`scripts/README.md`、`.github/CONTRIBUTING.md`）**：将「直接复用单个技能文件 / 让本地 Agent 学习架构并跨平台（含 Windows）本地化」前置为主路径，将 `scripts/` 明确为可选的 macOS/Linux 维护脚本。
+- **轻量化 CI（`.github/workflows/ci.yml`）**：日常 `push` 仅保留单机 Ubuntu + Python 3.12 核心门禁（`verify_skills.py`、`audit.py --check`、`prepublish_scan.py --check`），文档与生成物一致性改为非阻塞提示，`unittest` 仅在改动 `scripts/`/`tests/`/`templates/` 或手动触发时运行，macOS ZIP 校验改为按需手动触发。
+
 ## 8.0 — 2026-12
 
 - **全量加载瘦身与无损同对象收口（108 → 63 技能，客户端目录字符降幅 ~68%）**：

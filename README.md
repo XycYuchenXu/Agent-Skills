@@ -52,6 +52,18 @@
 
 ## <a id="quickstart"></a>🚀 快速开始
 
+### 方式一：直接复用技能或作为本地化参考（推荐 · 全平台 Windows / macOS / Linux，零脚本依赖）
+
+本仓库中的所有技能均采用跨客户端自包含的纯文本 + 配套资源目录组织，**不要求执行任何安装脚本**：
+
+1. **按需直接复用单个技能**：浏览 [`categories/`](categories)（按作用对象分 10 类）或 [`meta/skill-library-architecture/`](meta/skill-library-architecture)，将需要的技能文件夹复制到你所用 Agent 客户端（Codex / Claude Code / Antigravity / Cursor / Qoder 等）的技能目录即可使用。
+2. **让本机 AI Agent 学习架构并本地化**：直接让你的 Agent 阅读 [README.md](README.md)、[meta/skill-library-architecture/SKILL.md](meta/skill-library-architecture/SKILL.md) 与 [templates/AGENTS.md](templates/AGENTS.md)，结合你的操作系统（含 Windows）和实际工作流，参考本库的正交切分原则与路由结构生成适合自己的本地技能体系。
+
+### 方式二：可选的整库软链挂载脚本（仅 macOS / Linux 多客户端维护用）
+
+<details>
+<summary><b>展开可选的软链挂载命令</b>（不运行也不影响直接使用仓库内全部技能文件）</summary>
+
 ```bash
 git clone https://github.com/XycYuchenXu/Agent-Skills.git "Agent Skills"
 cd "Agent Skills"
@@ -65,23 +77,15 @@ python scripts/link_all_agents.py --target shared --dry-run
 python scripts/link_all_agents.py --target shared
 ```
 
-以上命令适用于支持目录软链的 macOS / Linux 环境。下载源码 ZIP 后解压并进入仓库根，从创建虚拟环境开始即可。Python 依赖用于技能库管理，具体技能的 R、TeX、模型或服务依赖见各自说明。
+以上命令适用于支持目录软链的 macOS / Linux 环境。`shared` 挂到 `~/.agents/skills`，供 Codex 等读取；全局协议单独选装，先阅读 [模板](templates/AGENTS.md) 和 [规则说明](docs/GLOBAL-RULES.md)，按需运行 `python scripts/link_global_rules.py --dry-run`。
 
-`shared` 挂到 `~/.agents/skills`，供 Codex 等读取。安装后新开会话，检查技能列表中是否有 `skill-library-architecture` 和 `claim-source-verification`。已有实体目录时逐项建链，遇到同名冲突保留原文件并停止，先核对来源。仓库需保留在原位置，移动前先核对并解除指向旧位置的挂载。更新后重新运行重建、校验和所选挂载命令。
+- Python 3.9+，严格校验依赖 `PyYAML`；挂载只创建**软链**，不复制内容，删除软链即可卸载。
+- 保留 `all_skills/.system/` 及未知条目，禁止清空目录。
 
-可重复指定 `--target`，可选值见 `--help`。省略时按兼容模式配置六个挂载点。全局协议单独选装，先阅读 [模板](templates/AGENTS.md) 和 [规则说明](docs/GLOBAL-RULES.md)，按需运行 `python scripts/link_global_rules.py --dry-run`。
+</details>
 
 > [!IMPORTANT]
-> 部分客户端会静默跳过 frontmatter 无法解析的技能。
-> 重复键、双引号内裸引号、`\C` 这类非法转义都会让技能消失——提交前务必跑 `verify_skills.py`。
-
-<details>
-<summary><b>依赖与环境</b></summary>
-
-- Python 3.9+。严格校验依赖 `PyYAML`，缺失时先安装。
-- 挂载只创建**软链**，不复制内容；删除软链即可卸载，技能本体不受影响。
-- 共享技能链接由脚本生成。保留 `all_skills/.system/` 及未知条目，禁止清空目录。索引新鲜度由 CI 校验。
-</details>
+> 若你手动修改了 `SKILL.md` 的 YAML frontmatter，注意部分客户端会静默跳过解析失败的技能（重复键、双引号内裸引号、`\C` 等非法转义）。可用 `verify_skills.py` 自检，或让本机 Agent 核对 YAML 语法。
 
 ## <a id="arch"></a>🏗 架构：一份手写源，两种挂载方式
 
@@ -253,9 +257,11 @@ categories/07_Statistical_Computing_and_ML/statsmodels/
 └── LICENSE / NOTICE  # 可选：上游许可
 ```
 
-## <a id="verify"></a>🔍 校验与维护
+## <a id="verify"></a>🔍 校验与维护（可选 · 仓库维护者用）
 
-改完技能，按顺序跑这四条即可覆盖全部门禁（详细参数见 [scripts/README.md](scripts/README.md)）：
+日常仅修改技能内容时，只需保证 YAML frontmatter 与资源链接有效；云端 CI 每次 `push` 仅运行单机轻量检查（`verify_skills.py` + `audit.py --check` + `prepublish_scan.py --check`），文档与索引漂移为非阻塞提示，脚本单测仅在改动 `scripts/`、`tests/` 或 `templates/` 时触发。
+
+完整维护命令（详细参数见 [scripts/README.md](scripts/README.md)）：
 
 ```bash
 python3 scripts/rebuild_all_skills_and_index.py   # 增删技能后重建软链池与索引

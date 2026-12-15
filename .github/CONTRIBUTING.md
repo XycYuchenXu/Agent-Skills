@@ -48,21 +48,19 @@ tags: "tag1, tag2"
 
 ## 4. 提交前自检
 
-按 [快速开始](../README.md#quickstart) 准备虚拟环境和依赖。贡献者无需挂载到个人目录。文件名宜使用 ASCII 字符，避免部分 ZIP 工具解压失败。
+按 [快速开始](../README.md#quickstart) 准备可选的 Python 维护环境。日常只修改技能文本时，重点保证 `verify_skills.py` 与 `prepublish_scan.py --check` 通过（云端 CI 每次 `push` 的阻塞门禁仅检查这两项与 `audit.py --check`）；增删技能、改动 `scripts/`/`tests/` 或发版时再跑完整维护命令：
 
 ```bash
-python3 -m unittest discover -s tests
 python3 scripts/rebuild_all_skills_and_index.py        # 重建软链池与索引
 python3 scripts/verify_skills.py                       # 必须全量通过
 python3 scripts/audit.py --json > licenses.json
 python3 scripts/audit.py --markdown > docs/license-matrix.md
 python3 scripts/check_docs.py                          # 锚点/链接/表格/计数
-python3 scripts/prepublish_scan.py                     # 个人信息、专有许可、疑似密钥
+python3 scripts/prepublish_scan.py --check             # 个人信息、专有许可、疑似密钥
+python3 -m unittest discover -s tests                  # 改动 scripts/ 或 tests/ 时运行
 ```
 
-若新增/删除技能，同时更新受影响技能的指针，并在 `docs/CHANGELOG.md` 记一行。
-CI 会重跑上面全部步骤，并校验 `docs/SKILLS_INDEX.md`、`licenses.json`、`docs/license-matrix.md`
-与仓库一致（有漂移即失败）。
+若新增/删除技能，建议同步更新 `docs/CHANGELOG.md` 与受影响指针；云端 CI 中文档计数与生成物一致性检查已设为非阻塞提示，脚本单测仅在改动 `scripts/`/`tests/`/`templates/` 或手动触发时运行。
 
 池里不得出现 `xxx 2` 这类同名副本（macOS 在目标已存在时会自动加数字后缀）：
 `rebuild_all_skills_and_index.py` 现在会对「名字与链接目标不一致」或「含空格」的条目直接报错退出，
