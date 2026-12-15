@@ -73,4 +73,4 @@ The counterweight to everything above. "Incremental" is a conclusion about scope
 
 This skill decides **how much** verification to do and **when**. It is not a testing or QA discipline: it does not tell you what to assert, how to design a test, or how to judge a scientific gate. It tells you which existing checks the current change touched.
 
-For the mechanics of capturing a baseline and proving a removal safe, see `safe-destructive-changes`. For how to report the result at handoff, see `task-closeout`.
+For the mechanics of capturing a baseline and proving a removal safe, see `safe-destructive-changes`. For how to report the result at handoff, see `project-organization`.

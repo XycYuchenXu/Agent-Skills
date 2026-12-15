@@ -3,7 +3,7 @@
 ## 8.0 — 2026-12
 
 - **全量加载瘦身与无损同对象收口（108 → 63 技能，客户端目录字符降幅 ~68%）**：
-  - **移除 4 项与已装插件重名且无独有内容的本地镜像**：比对后删除 `credentials`、`uv`、`literature-search-arxiv`、`literature-search-openalex`，相关引用改指 `paper-lookup` 与已装插件。
+  - **移除 4 项与常见插件重名且无独有内容的本地镜像**：比对后删除 `credentials`、`uv`、`literature-search-arxiv`、`literature-search-openalex`，相关引用统一收口至 `paper-lookup`（原生覆盖 arXiv/OpenAlex 等 10 个学术 REST API）及其 `references/source-access-protocol.md`（内置自包含 `uv` 安装核查与 `.env`/API key 安全规范，零外部客户端插件依赖）。
   - **15 项同对象、同许可无损合并（保留 100% 功能并集与 `MIT`/`CC-BY-NC-SA-4.0` 隔离）**：
     - 第 1 类（14→6）：`de-ai-tone`（MIT）收口 7 项 `stephenturner/skill-deslop` 表层原语至 `references/primitives/`；`academic-writing-standards` 收口 `text-edit-contract`。
     - 第 2 类（10→6）：`latex-source-editing` 收口数学符号/表格/数学写作；`manuscript-optimizer` 收口 `draft-marker-discipline`。

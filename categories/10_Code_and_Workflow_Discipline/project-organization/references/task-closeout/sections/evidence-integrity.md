@@ -21,7 +21,7 @@ A green check is valid **for the state it ran against**. Any subsequent change t
 
 That produces two opposite failure modes: **citing a stale green**, and over-correcting into a **blanket re-execution** that spends real time to re-learn information you already had while burying which check caught what.
 
-The response to expiry is neither. Determine what the change invalidated, re-run that subset, and confirm the primary deliverable at the level of its content. `incremental-verification` owns that procedure — use it rather than re-deriving the scope.
+The response to expiry is neither. Determine what the change invalidated, re-run that subset, and confirm the primary deliverable at the level of its content. `verification-discipline` owns that procedure — use it rather than re-deriving the scope.
 
 At handoff specifically:
 

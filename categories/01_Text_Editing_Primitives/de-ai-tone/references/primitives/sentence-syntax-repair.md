@@ -1,7 +1,7 @@
 <!-- Source: stephenturner/skill-deslop (MIT) -->
 # sentence-syntax-repair — 句内句法：从句结构与动词还原
 
-本技能只处理**一个句子内部**的结构：修饰语堆在名词前面、时间从句顶在句首、话题壳套在句首、连接词当路标、结论另起一句复述、动作被装进名词、被动藏起施事。它不处理句子之间怎么排（那是 `sentence-chain-repair`），也不处理段首（那是 `paragraph-opening-repair`）。
+本技能只处理**一个句子内部**的结构：修饰语堆在名词前面、时间从句顶在句首、话题壳套在句首、连接词当路标、结论另起一句复述、动作被装进名词、被动藏起施事。它不处理句子之间怎么排（那是 [sentence-chain-repair.md](sentence-chain-repair.md)），也不处理段首（那是 [paragraph-opening-repair.md](paragraph-opening-repair.md)）。
 
 ## 拥有 / 不拥有
 
@@ -13,15 +13,15 @@
 - 一句一意：一句里塞进两个以上互不依赖的判断时拆句（可读性偏好）
 
 **不拥有**
-- 相邻句同构、同头排比、句长节奏 → `sentence-chain-repair`
-- `不是…而是`、假范围、设问自答等句式框架 → `rhetoric-repair`
-- AI 词与搭配、宣传形容词、清嗓、起手式 → `lexicon-deflation`；破折号、冒号、顿号 → `punctuation-discipline`
+- 相邻句同构、同头排比、句长节奏 → [sentence-chain-repair.md](sentence-chain-repair.md)
+- `不是…而是`、假范围、设问自答等句式框架 → [rhetoric-repair.md](rhetoric-repair.md)
+- AI 词与搭配、宣传形容词、清嗓、起手式 → [lexicon-deflation.md](lexicon-deflation.md)；破折号、冒号、顿号 → [punctuation-discipline.md](punctuation-discipline.md)
 - 概括词盖住同段已有数字 → `claim-calibration`
-- 段首缺回指、连接词起段 → `paragraph-opening-repair`
+- 段首缺回指、连接词起段 → [paragraph-opening-repair.md](paragraph-opening-repair.md)
 
 ## 契约
 
-先加载 `text-edit-contract`。本技能在它的六条硬约束内工作，另加四条局部约束：
+先加载 `academic-writing-standards` (`references/text-edit-contract.md`)。本技能在它的六条硬约束内工作，另加四条局部约束：
 
 1. **触发标记优先于语感。** 只有下文的触发标记能启动改写。“读着别扭”“不像中文”“太欧化”不是理由；标记之外即使生硬也逐字保留。
 2. **只动句子内部。** 除规则 5 允许并入前一句外，不跨句合并，不跨段移动，不改段落与标题。
@@ -69,7 +69,7 @@
 
 - **触发**：**段内**句子以“然而”“因此”“此外”“与此同时”“换言之”“总而言之”开头，尤其相邻几句连续这样开头。实测 0.18/千字，人类 0.03/千字，覆盖 102/300 篇。
 - **改法**：把连接词移到主语后面，或换成“不过”“其实”“也”这类更轻的说法。逻辑关系必须保持：转折仍是转折，因果仍是因果。
-- **不改**：段落转折处确实需要显式路标时。**段首连接词不在本条**：那是 `paragraph-opening-repair` 的规则 2；同一处不要改两遍。
+- **不改**：段落转折处确实需要显式路标时。**段首连接词不在本条**：那是 [paragraph-opening-repair.md](paragraph-opening-repair.md) 的规则 2；同一处不要改两遍。
 - 句首连接词的总量与人类接近（15.1% vs 14.4%），问题不在“有没有连接词”，而在它被放在句首领起全句。
 
 > ❌ 然而，这次改版并没有缩短加载时间。
@@ -137,7 +137,7 @@
 
 - **触发**：一句里三个以上由逗号、破折号或分号连接的独立小句，各自都能独立成句；或一句同时给出两个互不依赖的判断。
 - **改法**：在原有连接处拆成两句；拆点不加过渡语，不删限定词，不把长句改短句。
-- **不改**：句长本身不是问题（句长均匀度 0.87×、相邻句长差 1.00×）；长句是正常书面语。为“参差”拆句属于 `sentence-chain-repair` 明确禁止的动作。拆开会切断限定关系时保留。
+- **不改**：句长本身不是问题（句长均匀度 0.87×、相邻句长差 1.00×）；长句是正常书面语。为“参差”拆句属于 [sentence-chain-repair.md](sentence-chain-repair.md) 明确禁止的动作。拆开会切断限定关系时保留。
 
 > ❌ 这个方案把成本压低了三成，把交付周期从六周缩到四周，同时把返工率降到 5%，团队因此拿到了续约。
 >
@@ -154,20 +154,20 @@
 
 - 每处改动能否指到一条编号规则和它的触发标记？指不到就撤销。
 - 拆前置定语后，有没有信息被挪到别处或补出原文没有的词？删掉“当 / 时”后，时间关系还清楚吗？
-- 删掉话题壳后，句子有没有从限定断言变成全局断言？句首连接词是否在**段内**（段首的留给 `paragraph-opening-repair`）？
+- 删掉话题壳后，句子有没有从限定断言变成全局断言？句首连接词是否在**段内**（段首的留给 [paragraph-opening-repair.md](paragraph-opening-repair.md)）？
 - “这意味着”并句时有没有丢掉新结论？有没有把名词化、被动、`使得…能够`、长句本身当作翻译腔改掉？一句一意的拆分是否保留了全部限定与证据？
 
 ## 相邻技能
 
-- `text-edit-contract`：白名单、信息守恒、结构冻结，先读。
-- `sentence-chain-repair`：相邻句同构、同头排比、案例堆砌、句长节奏；`paragraph-opening-repair`：段首连接词、段首零回指、主题句位置。
-- `rhetoric-repair`：`不是…而是`、假范围、设问自答等框架。
-- `lexicon-deflation`：词与搭配；`punctuation-discipline`：破折号、冒号、顿号。
+- `academic-writing-standards` (`references/text-edit-contract.md`)：白名单、信息守恒、结构冻结，先读。
+- [sentence-chain-repair.md](sentence-chain-repair.md)：相邻句同构、同头排比、案例堆砌、句长节奏；[paragraph-opening-repair.md](paragraph-opening-repair.md)：段首连接词、段首零回指、主题句位置。
+- [rhetoric-repair.md](rhetoric-repair.md)：`不是…而是`、假范围、设问自答等框架。
+- [lexicon-deflation.md](lexicon-deflation.md)：词与搭配；[punctuation-discipline.md](punctuation-discipline.md)：破折号、冒号、顿号。
 - `claim-calibration`：概括词盖住已有数字、主张强度；`register-conversion`：整体换语体。
 - `de-ai-tone`：判断该调用哪些基元、按什么顺序、如何验收。
 
 ## 来源
 
 - 中文规则正文（规则 1–5 的触发与豁免）逐字取自 `de-ai-tone/references/rules-zh.md` 第 10 条，上游为 [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)（MIT，Copyright (c) 2026 shiujan）；逐条倍率与“低于门槛”的判断见 `de-ai-tone/references/research-method.md` §5 第 10 行（五项合计 2.6–5.3×，0.15–0.42/千字）。规则 6–10 的“名词化 0.52×、抽象被动 0.09/千字、`以一种…方式` 0.01、`使得…能够` 0.03”取自同一研究的被拒表；这些数字只用于划边界：名词化与被动本身不构成改写许可，规则 6–8 的动词还原是可读性偏好。语料为 629 篇 / 283 万字中文对照研究。
-- 一句一意与长短句的英文可读性口径吸收自 `scientific-prose-style`（Apache-2.0，Claude Science），本技能只取“一句一意”的拆句测试；节奏一半归 `sentence-chain-repair`。
+- 一句一意与长短句的英文可读性口径吸收自 `scientific-prose-style`（Apache-2.0，Claude Science），本技能只取“一句一意”的拆句测试；节奏一半归 [sentence-chain-repair.md](sentence-chain-repair.md)。
 - 英文触发词与被动语域测试的素材合并自原 `writing-anti-ai`：Wikipedia《Signs of AI writing》（CC BY-SA 4.0）、skill-deslop（MIT）、stop-slop 与 tropes.fyi（署名）；完整清单见 `de-ai-tone/NOTICE.md`。中文部分不含 humanize-chinese 材料，故不适用其 MIT Non-Commercial 限制。

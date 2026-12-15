@@ -15,16 +15,16 @@
 
 **不拥有**
 - 章节顺序、论证顺序、段落重排 → 结构层；本技能明确拒绝，必要时交 `manuscript-optimizer`
-- 相邻句同构、同头排比、案例堆砌 → `sentence-chain-repair`
-- 首句内部句法、段内句首连接词、一句一意 → `sentence-syntax-repair`
-- 标题、列表、空转句引列表 → `heading-and-list-hygiene`
-- 提示语冒号、破折号 → `punctuation-discipline`
+- 相邻句同构、同头排比、案例堆砌 → [sentence-chain-repair.md](sentence-chain-repair.md)
+- 首句内部句法、段内句首连接词、一句一意 → [sentence-syntax-repair.md](sentence-syntax-repair.md)
+- 标题、列表、空转句引列表 → [heading-and-list-hygiene.md](heading-and-list-hygiene.md)
+- 提示语冒号、破折号 → [punctuation-discipline.md](punctuation-discipline.md)
 - 防御腔、审计腔开段 → `stance-and-posture-repair`
 - 段落主张本身是否成立 → `claim-calibration`
 
 ## 契约
 
-先加载 `text-edit-contract`。除六条硬约束外，本技能另有五条局部约束：
+先加载 `academic-writing-standards` (`references/text-edit-contract.md`)。除六条硬约束外，本技能另有五条局部约束：
 
 1. **只动段首与段落单位。** 段内非首句、非主题句的文字逐字保留；不顺手润色。
 2. **段落数量与顺序冻结。** 不拆段、不并段、不跨段搬句子。主题句只在同一段内移动，且原句逐字。
@@ -39,7 +39,7 @@
 - **触发**：非首段以“听起来 / 看起来 / 值得注意的是 / 更重要的是 / 关键在于 / 问题在于 / 意味着 / 不难看出”等评论语开头，且整句没有“这 / 那 / 其 / 此 / 上面”等回指上文的成分。实测 AI 占非首段的 0.61%，人类 0.14%，四倍多，人类侧稳定。
 - **改法**：补一个回指词，或点明评论对象。多数情况加一个“这”字就够；不改段落顺序，不动段内其他文字。
 - **不改**：首段（没有上文可指）；原文已有回指成分；对话与引语内部。
-- **边界**：段首衔接词总量人类与 AI 差不多（15.1% vs 14.4%），问题不在“不用衔接词”，而在评论句省掉了回指成分。段首的“值得注意的是”若缺回指，由本条补“这”；真正的禁用起手式（说白了、说穿了）与句中纯清嗓归 `lexicon-deflation`。两处只做一次，不重复改。比喻独立成段不属于本条：人类用比喻起段比 AI 多（0.21% vs 0.03%），不能删比喻，缺回指时补“这”。
+- **边界**：段首衔接词总量人类与 AI 差不多（15.1% vs 14.4%），问题不在“不用衔接词”，而在评论句省掉了回指成分。段首的“值得注意的是”若缺回指，由本条补“这”；真正的禁用起手式（说白了、说穿了）与句中纯清嗓归 [lexicon-deflation.md](lexicon-deflation.md)。两处只做一次，不重复改。比喻独立成段不属于本条：人类用比喻起段比 AI 多（0.21% vs 0.03%），不能删比喻，缺回指时补“这”。
 
 > ❌ 听起来像一条功能描述，其实底下换掉了一样更根本的东西。
 >
@@ -54,7 +54,7 @@
 - **触发**：段落第一句以“然而 / 因此 / 此外 / 与此同时 / 换言之 / 总而言之”开头，尤其相邻几段连续这样开头。实测 AI 0.18/千字、人类 0.03/千字，人类侧稳定偏低。
 - **改法**：把连接词移到首句主语后面；或换成“不过 / 其实 / 也”这类更轻的说法；逻辑关系显而易见时删掉。关系必须保持。
 - **不改**：论证确实需要在段落转折处立一个显式路标；并列条款的列举。
-- **边界**：**段内**句首连接词归 `sentence-syntax-repair` 规则 4；同一处不重复改。
+- **边界**：**段内**句首连接词归 [sentence-syntax-repair.md](sentence-syntax-repair.md) 规则 4；同一处不重复改。
 
 > ❌ 因此，我们把发布推迟了一周。
 >
@@ -118,11 +118,11 @@
 
 ## 相邻技能
 
-- `text-edit-contract`：白名单、信息守恒、结构冻结，先读。
-- `sentence-chain-repair`：相邻句同构、同头排比、案例堆砌；句间关系由它处理。
-- `sentence-syntax-repair`：首句内部句法、段内句首连接词、一句一意。
-- `heading-and-list-hygiene`：标题、列表、空转句引列表。
-- `punctuation-discipline`：冒号与破折号；`lexicon-deflation`：清嗓与起手式。
+- `academic-writing-standards` (`references/text-edit-contract.md`)：白名单、信息守恒、结构冻结，先读。
+- [sentence-chain-repair.md](sentence-chain-repair.md)：相邻句同构、同头排比、案例堆砌；句间关系由它处理。
+- [sentence-syntax-repair.md](sentence-syntax-repair.md)：首句内部句法、段内句首连接词、一句一意。
+- [heading-and-list-hygiene.md](heading-and-list-hygiene.md)：标题、列表、空转句引列表。
+- [punctuation-discipline.md](punctuation-discipline.md)：冒号与破折号；[lexicon-deflation.md](lexicon-deflation.md)：清嗓与起手式。
 - `stance-and-posture-repair`：防御腔、审计腔开段；本技能只补回指，不改姿态。
 - `claim-calibration`：段落主张的强度与证据。
 - `manuscript-optimizer`：章节与论证顺序（本技能拒绝处理）。

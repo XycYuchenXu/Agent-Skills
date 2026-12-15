@@ -1,6 +1,6 @@
 # Honest reporting
 
-Operational detail for [../guide.md](../guide.md). The four-question handoff format lives in `task-closeout`; this file covers what makes the *content* of those answers trustworthy.
+Operational detail for [../guide.md](../guide.md). The four-question handoff format lives in `project-organization`; this file covers what makes the *content* of those answers trustworthy.
 
 ## The baseline that makes "nothing was lost" checkable
 

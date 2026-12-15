@@ -4,7 +4,7 @@
 
 Use this skill when the bottleneck is no longer sentence writing but figure logic. The goal is to make each figure carry a defensible scientific job, keep the panel set coherent, and ensure that the legend and Results text tell the same story.
 
-This skill is narrower than `manuscript-optimizer`. Use `manuscript-optimizer` when the whole paper structure is unstable. Use `figure-planning` when the central issue is what each figure should prove and how each panel should function.
+This skill is narrower than `manuscript-optimizer`. Use `manuscript-optimizer` when the whole paper structure is unstable. Use `figure-pipeline` (planning module) when the central issue is what each figure should prove and how each panel should function.
 
 ## When To Use
 

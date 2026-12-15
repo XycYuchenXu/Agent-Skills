@@ -241,9 +241,9 @@ NSFC文献综述遵循"研究内容→文献主题→子主题→文献群→评
 
 ## 十一、与已有技能的协同边界
 
-- `fund-background-writer`：负责立项依据的 **1.1 研究意义** 部分
+- `nsfc-write` (`references/fund-background-writer/guide.md`)：负责立项依据的 **1.1 研究意义** 部分
 - **本技能**：负责立项依据的 **1.2 国内外研究现状及发展动态分析 + 文献评述** 部分
-- `fund-research-content-writer`：负责「研究目标—研究内容—关键科学问题」
-- `fund-technical-route-writer`：负责「研究方法—技术路线—创新和特色」
+- `nsfc-write` (`references/fund-research-content-writer/guide.md`)：负责「研究目标—研究内容—关键科学问题」
+- `nsfc-write` (`references/fund-technical-route-writer/guide.md`)：负责「研究方法—技术路线—创新和特色」
 
 本技能不覆盖其他技能的职责范围，但需读取用户研究构想（研究目标、研究内容、关键科学问题、研究方法、创新特色）以确保文献服务研究论证。

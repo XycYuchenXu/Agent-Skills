@@ -26,7 +26,7 @@ Use when the user is:
 - IV/2SLS, RDD, panel FE/GMM, synthetic control: [references/iv-estimation/guide.md](references/iv-estimation/guide.md), [references/rdd-analysis/guide.md](references/rdd-analysis/guide.md), [references/panel-data/guide.md](references/panel-data/guide.md), [references/synthetic-control/guide.md](references/synthetic-control/guide.md)
 - End-to-end empirical pipelines: `empirical-analysis-workflows`
 - The task is pure prediction/ML (no causal question)
-- The user needs simulation design (use `numerical-auditor` agent)
+- The user needs Monte Carlo simulation design (use `statistical-methodology-study`)
 
 ## Where to Start
 - **Choosing a method?** Jump to [Method Selection Guide](#method-selection-guide) at the end

@@ -13,7 +13,7 @@ metadata:
 
 Conduct systematic, comprehensive literature reviews following rigorous academic methodology. Search multiple literature databases, synthesize findings thematically, verify all citations for accuracy, and generate professional output documents in markdown and PDF formats.
 
-This skill uses `paper-lookup` (plus installed arXiv/OpenAlex plugins) and `pyzotero` for academic literature discovery and retrieval, plus specialized tools for citation verification, result aggregation, and document generation. For broad multi-phase research inquiry and Socratic dialogue beyond literature synthesis, use `deep-research`.
+This skill uses `paper-lookup` and `pyzotero` for academic literature discovery and retrieval, plus specialized tools for citation verification, result aggregation, and document generation. For broad multi-phase research inquiry and Socratic dialogue beyond literature synthesis, use `deep-research`.
 
 ## When to Use This Skill
 
@@ -65,7 +65,7 @@ Literature reviews follow a structured, multi-phase workflow:
    related terms per concept; Boolean combination; inclusion/exclusion criteria fixed before searching;
    minimum three complementary databases; document the date, range, string and hit count for each.
 2. **Execute the searches (delegated).** Query routing is `paper-lookup`; each database's API and
-   syntax belong to its adapter — `paper-lookup` (and installed arXiv/OpenAlex plugins) for full text. Do not restate their query syntax here.
+   syntax belong to its adapter — `paper-lookup` (covering arXiv, OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall, bioRxiv/medRxiv, and PubMed/PMC) for retrieval and full text. Do not restate their query syntax here.
 3. **Aggregate and de-duplicate.** Export JSON per database, merge, then run
    `scripts/search_databases.py --deduplicate` (DOI first, title fallback) and record how many
    duplicates were removed.
@@ -215,10 +215,10 @@ Each database is an adapter; this skill does not repeat their syntax:
 | Source | Adapter |
 |---|---|
 | PubMed / PMC | `paper-lookup`, `paper-lookup` |
-| arXiv | `paper-lookup` / arXiv plugin |
+| arXiv | `paper-lookup` (arXiv adapter) |
 | bioRxiv / medRxiv | `paper-lookup` |
 | Europe PMC | `paper-lookup` |
-| OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall | `paper-lookup` / OpenAlex plugin |
+| OpenAlex, Crossref, Semantic Scholar, CORE, Unpaywall | `paper-lookup` (OpenAlex, Crossref, S2, CORE, Unpaywall adapters) |
 | Full-text PDF retrieval | `paper-lookup` |
 
 **Citation chaining** is part of the protocol, not of any adapter: take the included studies'

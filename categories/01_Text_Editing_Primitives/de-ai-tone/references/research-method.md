@@ -247,9 +247,9 @@ have drifted apart, fix the operator, not the number.
   added to or removed from its eleven rules. This file is the evidence record, not
   an execution checklist.
 - The execution rules were split by **text object** into sibling skills
-  (`lexicon-deflation`, `rhetoric-repair`, `sentence-syntax-repair`,
-  `sentence-chain-repair`, `punctuation-discipline`,
-  `paragraph-opening-repair`, `heading-and-list-hygiene`,
+  (`de-ai-tone` (`references/primitives/lexicon-deflation.md`), `de-ai-tone` (`references/primitives/rhetoric-repair.md`), `de-ai-tone` (`references/primitives/sentence-syntax-repair.md`),
+  `de-ai-tone` (`references/primitives/sentence-chain-repair.md`), `de-ai-tone` (`references/primitives/punctuation-discipline.md`),
+  `de-ai-tone` (`references/primitives/paragraph-opening-repair.md`), `de-ai-tone` (`references/primitives/heading-and-list-hygiene.md`),
   `stance-and-posture-repair`, `claim-calibration`). Each states which rule it
   owns and links back here for the ratio.
 - The upstream corpus study is Chinese-only. Nothing here establishes English
@@ -258,7 +258,7 @@ have drifted apart, fix the operator, not the number.
   are never imported into English rules.
 - The upstream genre note ("read the style reference first; it overrides the
   rules") and the precedence order across this library's writing skills are owned
-  by `text-edit-contract`.
+  by `academic-writing-standards` (`references/text-edit-contract.md`).
 - Former library material that contradicted these ratios was reclassified or
   removed at the object level; the per-item decisions are recorded in
   `analysis/atomic-rule-inventory.md` in the workspace.

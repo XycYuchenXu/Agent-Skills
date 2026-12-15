@@ -98,9 +98,9 @@ Record what you did not back up.
 
 Only the part specific to staged execution is repeated here; the rest is in [verification-trust](../../verification-discipline/references/verification-trust/guide.md).
 
-- **A check has a scope and an expiry.** Passing before a structural change says nothing after it. Re-run rather than reusing — scoped per `incremental-verification`.
+- **A check has a scope and an expiry.** Passing before a structural change says nothing after it. Re-run rather than reusing — scoped per `verification-discipline`.
 - **Re-run between stages, and do not cite a result from before the stage.** Record the command, exit code, and observed counts.
-- Do not edit a failing check to make it pass without inspecting the flagged items independently; see `verification-trust`.
+- Do not edit a failing check to make it pass without inspecting the flagged items independently; see `verification-discipline`.
 
 ## Reporting limits
 

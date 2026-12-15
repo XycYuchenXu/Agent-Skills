@@ -30,13 +30,13 @@
 
 | 对象 | 基元技能 | 同一个对象在别处长什么样 |
 |---|---|---|
-| 词与搭配 | `lexicon-deflation` | 论文里的"赋能"、周报里的"闭环"、代码注释里的"obviously" |
-| 句式框架与修辞 | `rhetoric-repair` | 论文的"不是 A 而是 B"、PR 评论的"这不是 bug，而是设计"、博客的"你以为…其实…" |
-| 句内句法 | `sentence-syntax-repair` | 摘要里的过长前置定语、注释里的"当…时"、公文里的名词化 |
-| 句间关系 | `sentence-chain-repair` | 连续同构的汇报句、评审意见里三条同款建议 |
-| 标点与排版 | `punctuation-discipline` | 论文的破折号、审稿意见的提示性冒号、issue 里的粗体滥用 |
-| 段首与段落 | `paragraph-opening-repair` | 论文章节首句、博客段首、README 段落 |
-| 标题与列表 | `heading-and-list-hygiene` | 论文的"一、二、三"小标题、文档的列表外套、release note 的空转句 |
+| 词与搭配 | `de-ai-tone` (`references/primitives/lexicon-deflation.md`) | 论文里的"赋能"、周报里的"闭环"、代码注释里的"obviously" |
+| 句式框架与修辞 | `de-ai-tone` (`references/primitives/rhetoric-repair.md`) | 论文的"不是 A 而是 B"、PR 评论的"这不是 bug，而是设计"、博客的"你以为…其实…" |
+| 句内句法 | `de-ai-tone` (`references/primitives/sentence-syntax-repair.md`) | 摘要里的过长前置定语、注释里的"当…时"、公文里的名词化 |
+| 句间关系 | `de-ai-tone` (`references/primitives/sentence-chain-repair.md`) | 连续同构的汇报句、评审意见里三条同款建议 |
+| 标点与排版 | `de-ai-tone` (`references/primitives/punctuation-discipline.md`) | 论文的破折号、审稿意见的提示性冒号、issue 里的粗体滥用 |
+| 段首与段落 | `de-ai-tone` (`references/primitives/paragraph-opening-repair.md`) | 论文章节首句、博客段首、README 段落 |
+| 标题与列表 | `de-ai-tone` (`references/primitives/heading-and-list-hygiene.md`) | 论文的"一、二、三"小标题、文档的列表外套、release note 的空转句 |
 | 作者姿态 | `stance-and-posture-repair` | 论文的防御腔、评审回复的审计腔、代码注释的开发者腔 |
 | 主张与证据 | `claim-calibration` | 论文的 SOTA 声称、审稿意见的"显然"、提案的"必然" |
 | 语域 | `register-conversion` | 同一段内容写成学术体、公众号体或口语 |
@@ -75,7 +75,7 @@
 | 句内同构排比 | 0.61–0.84× | 只处理句间 |
 | 比喻本身 / 比喻起段 | 0.42× / 0.13× | 只处理理想化职业喻体 |
 | 抽象名词配具体动词 | 0.70× | 不改 |
-| 动词名词化（单独出现） | 0.52× | 只按 `sentence-syntax-repair` 的具体结构处理 |
+| 动词名词化（单独出现） | 0.52× | 只按 `de-ai-tone` (`references/primitives/sentence-syntax-repair.md`) 的具体结构处理 |
 | 正文序数词（首先…） | 绝对量过低 | 不是标记 |
 | 句中总说/分说冒号 | 人类内部方差 6.6–6.8× | 无法归因，不改 |
 | 三段式（句内） | 0.61× | 偏好，不是判别 |
@@ -102,7 +102,7 @@
 
 1. **论证与主张层级** — `manuscript-optimizer` / `academic-writing-standards`
 2. **作者姿态** — `stance-and-posture-repair`
-3. **段落逻辑与衔接** — `write-scientific-manuscript` / `paragraph-opening-repair`
+3. **段落逻辑与衔接** — `write-scientific-manuscript` / `de-ai-tone` (`references/primitives/paragraph-opening-repair.md`)
 4. **对象层基元** — 词 / 修辞 / 句法 / 句间 / 标点 / 标题（按命中调用）
 5. **主张强度** — `claim-calibration`
 6. **语域** — `register-conversion`（仅当用户要求换语体）

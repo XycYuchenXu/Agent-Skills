@@ -1,7 +1,7 @@
 # Multi-source reference verification (method reference)
 
 Absorbed from `nature-ref-verifier` on 2026-10-20. The verification *action* is owned by
-`citation-verifier`; this file keeps the cross-source field-comparison method, so nothing is lost.
+`claim-source-verification` (citation-verifier module); this file keeps the cross-source field-comparison method, so nothing is lost.
 Load it only for a batch bibliography pass or when a field-level mismatch needs adjudication.
 
 ## Step 0 — cheat first: DOI resolvability

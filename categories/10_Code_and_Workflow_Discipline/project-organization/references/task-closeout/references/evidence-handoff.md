@@ -31,7 +31,7 @@ Ten lines is usually enough. The shape matters more than the length:
 
 ## What each answer must satisfy
 
-- **"Verified" means the conditions in `verification-trust` hold.** Do not restate a result obtained earlier; do not report counts you did not reconcile.
+- **"Verified" means the conditions in `verification-discipline` hold.** Do not restate a result obtained earlier; do not report counts you did not reconcile.
 - **Absences are itemised, each with its reason.** Anything absent and not on the list is a real loss.
 - **Changes are enumerated exhaustively, not sampled.** "Nine files differ, all by design" with a table is a verification; "the important files are unchanged" is not.
 - **Counts reconcile old → new**, per destination, summing to the original total.

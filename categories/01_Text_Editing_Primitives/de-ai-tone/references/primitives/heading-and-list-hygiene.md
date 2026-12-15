@@ -22,18 +22,18 @@
 
 | 对象 | 归谁 |
 |---|---|
-| 冒号字符、粗体记号、引号、空格、破折号 | `punctuation-discipline` |
-| 列表项里的词与搭配 | `lexicon-deflation` |
-| 列表项内部的句内句法 | `sentence-syntax-repair` |
-| 相邻句结构同款 | `sentence-chain-repair` |
-| 段首回指、一点稀释 | `paragraph-opening-repair` |
-| 章节顺序重排、标题层级调整 | 结构变更，需用户明确要求（`text-edit-contract`） |
+| 冒号字符、粗体记号、引号、空格、破折号 | [punctuation-discipline.md](punctuation-discipline.md) |
+| 列表项里的词与搭配 | [lexicon-deflation.md](lexicon-deflation.md) |
+| 列表项内部的句内句法 | [sentence-syntax-repair.md](sentence-syntax-repair.md) |
+| 相邻句结构同款 | [sentence-chain-repair.md](sentence-chain-repair.md) |
+| 段首回指、一点稀释 | [paragraph-opening-repair.md](paragraph-opening-repair.md) |
+| 章节顺序重排、标题层级调整 | 结构变更，需用户明确要求（`academic-writing-standards` (`references/text-edit-contract.md`)） |
 | 标题措辞的学术准确性 | `manuscript-optimizer` |
 | 表格、图表内部结构 | 不在本技能 |
 
 ## 契约
 
-先加载 `text-edit-contract`。本技能只补块结构层的边界：
+先加载 `academic-writing-standards` (`references/text-edit-contract.md`)。本技能只补块结构层的边界：
 
 1. **结构冻结优先。** 只在块形态本身是缺陷时动；章节顺序、条目顺序、标题层级、列表边界都不改。
 2. **改形态，不改内容。** 删编号、删粗体、删空转句时，条目文字逐字保留，一字不增。
@@ -76,7 +76,7 @@
 
 - **触发**：正文一行以冒号收尾，紧跟列表或编号，该行删掉后信息不减（"我见过的几种典型场景：" / "一套基础检查通常包括："）。AI 0.29/千字 对 0.03（9.4×）。
 - **改法**：删掉这句，让列表直接接上文；或把它写成有内容的判断（"这几种场景我都见过。"）。列表项一条不动。
-- **边界**：行内有提示语（"一句话总结""原因如下"）时，删除词面属 `punctuation-discipline` 的 R3/R4；本技能管"整句只起宣布作用"的句子。同句两处命中时，先删提示语，再看剩下的句子是否仍为空转。
+- **边界**：行内有提示语（"一句话总结""原因如下"）时，删除词面属 [punctuation-discipline.md](punctuation-discipline.md) 的 R3/R4；本技能管"整句只起宣布作用"的句子。同句两处命中时，先删提示语，再看剩下的句子是否仍为空转。
 - **不改**：句子本身承载内容时（"检查分三类，第三类最容易漏："有信息，保留）；引出人物原话；小标题冒号。
 - **证据**：9.4×（空转句引出列表的实测倍率）；句子层修复由本条负责。
 
@@ -85,14 +85,14 @@
 - **触发**：每个 bullet 都以 `**词**` 开头，而粗体词不是术语定义。
 - **改法**：去掉粗体，保留文字；要强调就用句子结构，不靠粗体。
 - **不改**：术语首次定义（只加粗一次）；真正的字段名；数学粗体；代码与公式里的粗体。
-- **证据**：`[consensus]`（原英文目录 §5.3）。**边界**：正文内散落的粗体强调 → `punctuation-discipline` R10。
+- **证据**：`[consensus]`（原英文目录 §5.3）。**边界**：正文内散落的粗体强调 → [punctuation-discipline.md](punctuation-discipline.md) R10。
 
 ### H7 标题复述自身 [consensus]
 
 - **触发**：小节第一句逐字重复标题（`## 数据质量` 下面写"数据质量很重要。"）；"本节将说明……"式预告与结尾复述并存（fractal summary 的块级形态）。
 - **改法**：删掉复述句，正文直接从内容开始；**不删标题**——标题文字属结构，除 H1 的编号外不动。
 - **不改**：标题与首句是"提问—回答"关系；引言/摘要里的路线图句子（有导航功能，不属本条）；标题下真正的定义句（不是复述）。
-- **证据**：`[consensus]`（原英文目录 §5.3）。**边界**：段落层面的"一点稀释" → `paragraph-opening-repair`。
+- **证据**：`[consensus]`（原英文目录 §5.3）。**边界**：段落层面的"一点稀释" → [paragraph-opening-repair.md](paragraph-opening-repair.md)。
 
 ### H8 列表嵌套深度 [preference]
 
@@ -113,7 +113,7 @@
 - **触发**：正文出现"见第 3 条""步骤 2""算法 1""式 (3)""§3.2"等交叉指代。
 - **改法**：保留编号与层级，不得因 H1 删编号；若确需去编号，必须先改所有引用点——那是结构变更，需用户明确要求。
 - **不改**：法规/标准/合同的条款号、实验步骤号、题目编号、图表编号、章节号、参考文献序号。
-- **证据**：`[do-not-touch]`；来自 rules-zh 规则 6 的豁免与 `text-edit-contract` 的结构冻结。
+- **证据**：`[do-not-touch]`；来自 rules-zh 规则 6 的豁免与 `academic-writing-standards` (`references/text-edit-contract.md`) 的结构冻结。
 
 ## 流程
 
@@ -139,11 +139,11 @@
 
 ## 相邻技能
 
-- 冒号、粗体记号、引号、空格、破折号 → `punctuation-discipline`
-- 列表项里的词与搭配 → `lexicon-deflation`
-- 句内句法 → `sentence-syntax-repair`；相邻句同构 → `sentence-chain-repair`
-- 段首回指、一点稀释 → `paragraph-opening-repair`
-- 编辑边界与结构冻结 → `text-edit-contract`；完整编排 → `de-ai-tone`
+- 冒号、粗体记号、引号、空格、破折号 → [punctuation-discipline.md](punctuation-discipline.md)
+- 列表项里的词与搭配 → [lexicon-deflation.md](lexicon-deflation.md)
+- 句内句法 → [sentence-syntax-repair.md](sentence-syntax-repair.md)；相邻句同构 → [sentence-chain-repair.md](sentence-chain-repair.md)
+- 段首回指、一点稀释 → [paragraph-opening-repair.md](paragraph-opening-repair.md)
+- 编辑边界与结构冻结 → `academic-writing-standards` (`references/text-edit-contract.md`)；完整编排 → `de-ai-tone`
 - 期刊章节编号与版式体例 → `academic-writing-standards` / `latex-source-editing`
 
 ## 来源
@@ -151,5 +151,5 @@
 - `de-ai-tone/references/rules-zh.md`（上游 lieflat-less-ai-tone，MIT）：规则 6 序数小标题的触发范围与四条豁免；问句小标题与正文问句的倍率来自同库 `de-ai-tone/references/research-method.md`。
 - `原 writing-anti-ai 英文目录（已按对象拆分；许可见 de-ai-tone/NOTICE.md §2）` §4.10、§5.3：列表外套、粗体首词、内联标题、预告与复述。英文素材合并自 writing-anti-ai：Wikipedia "Signs of AI writing"（CC BY-SA 4.0）、skill-deslop（MIT）、stop-slop、tropes.fyi；完整 NOTICE 见 `de-ai-tone/NOTICE.md`。
 - `pre-submission-reviewer/references/forbidden-patterns.md`（CC-BY-4.0）：块级结构缺陷按 MINOR/MAJOR 记，不进 CRITICAL。
-- `text-edit-contract` 与 `academic-writing-standards`：结构冻结、编号承担指代功能的边界。
+- `academic-writing-standards` (`references/text-edit-contract.md`) 与 `academic-writing-standards`：结构冻结、编号承担指代功能的边界。
 - 倍率：`de-ai-tone/references/research-method.md`（629 篇 / 2,826,972 字 / 95,551 句 / 45,721 段）。

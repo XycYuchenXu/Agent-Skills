@@ -1,6 +1,6 @@
 # Math Writing Practice
 
-Standards for mathematical prose in LaTeX manuscripts: `\Cref`/`\eqref` cross-referencing, selective equation numbering/labelling, `$...$` inline delimiters, and theorem/proof discourse structure. For visual symbol/matrix typography and inline vertical-height hygiene, see `latex-math-notation-standards`.
+Standards for mathematical prose in LaTeX manuscripts: `\Cref`/`\eqref` cross-referencing, selective equation numbering/labelling, `$...$` inline delimiters, and theorem/proof discourse structure. For visual symbol/matrix typography and inline vertical-height hygiene, see [math-notation-standards.md](math-notation-standards.md).
 
 ## Reference Rules
 

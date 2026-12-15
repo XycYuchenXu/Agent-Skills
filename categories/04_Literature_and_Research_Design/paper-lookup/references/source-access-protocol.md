@@ -1,13 +1,11 @@
 # 外部数据源的容器级访问协议
 
-这是**唯一一份**完整流程。各数据源技能（`clinvar-database`、`pubmed-database`、`literature-search-*` 等 17 个）
-只保留两行本地规则和它们自己的参数——许可证文件路径、条款 URL、额外 API key 要求；流程本身不再各写一遍。
+各外部文献与数据检索流程（如 `paper-lookup` 及各 REST API 检索脚本）共享此容器级访问协议，具体端点参数与限速见各数据库参考文件。
 
 ## 1. 环境前置
 
-- 需要 `uv` 时，确保 `uv` 已安装且在 PATH 上（可运行 `uv --version` 核查，或按已装 `uv` 插件指引安装），不要自己发明安装方式。
-- 需要 API key、`.env` 或机构网络时，按该数据源技能自己列出的字段检查；
-  **不要**在输出里回显 key 值，也不要把 key 写进技能目录。
+- 需要 `uv` 时，先运行 `uv --version` 检查；如未安装，按官方方式安装（macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`；Windows PowerShell: `irm https://astral.sh/uv/install.ps1 | iex`），并将 `~/.local/bin` 加入 PATH 后复查 `uv --version`。
+- 需要 API key 或 `.env` 时，先检查环境变量或工作区/家目录 `.env` 是否已存在；若缺失，告知用户变量名与申请地址并请用户自行写入 `.env`，禁止要求用户在对话中粘贴明文密钥，禁止在输出里回显 key 值，也不要把 key 写进技能目录。
 
 ## 2. 许可证告知（每个数据源一次）
 
@@ -37,5 +35,5 @@
 ## 5. 不要做的事
 
 - 不绕过条款（爬取登录页、伪造 UA、并行绕限速）。
-- 不把检索结果说成"已验证"——检索到 ≠ 内容正确；需要核验时走 `citation-verifier` 或 `claim-source-verification`。
+- 不把检索结果说成"已验证"——检索到 ≠ 内容正确；需要核验时走 `claim-source-verification`。
 - 不在没有告知用户的情况下把查询内容发往第三方服务。

@@ -3,8 +3,8 @@
 ## 专项 Skill 路由
 
 - 只做文献检索、DOI/PMID/arXiv 标识符引用生成、BibTeX/纯文本参考文献输出时，使用本 skill。
-- 撰写或重构 NSFC 申请书的“国内外研究现状及发展动态分析”“文献综述”“文献评述”“立项依据 1.2”时，使用 `fund-literature-review-writer`。
-- 当文献综述需要与研究内容、研究方法、创新点形成闭环时，先使用 `fund-literature-review-writer` 的文献映射和验证流程，再回到本 skill 生成或补全文献条目。
+- 撰写或重构 NSFC 申请书的“国内外研究现状及发展动态分析”“文献综述”“文献评述”“立项依据 1.2”时，使用 `nsfc-write` (`references/fund-literature-review-writer/guide.md`)。
+- 当文献综述需要与研究内容、研究方法、创新点形成闭环时，先使用 `nsfc-write` (`references/fund-literature-review-writer/guide.md`) 的文献映射和验证流程，再回到本 skill 生成或补全文献条目。
 
 ## 文献在申请书中的要求
 

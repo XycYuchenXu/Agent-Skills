@@ -240,16 +240,16 @@ Write:
   - theorem-level claim without enough conditions
 - what extra assumption, reframe, or intermediate derivation would be needed
 
-## Relationship to `proof-writer`
+## Relationship to [proof-writer.md](proof-writer.md)
 
-Use `formula-derivation` when the user says things like:
+Use this derivation module (`proof-architect`) when the user says things like:
 - “我不知道怎么起这条推导主线”
 - “这个公式到底该从哪个量出发”
 - “帮我把理论搭顺”
 - “把说明文档变成可写进论文的公式文档”
 - “这几段公式之间逻辑不通”
 
-Use `proof-writer` only after:
+Use [proof-writer.md](proof-writer.md) only after:
 - the exact claim is fixed
 - the assumptions are stable
 - the notation is settled

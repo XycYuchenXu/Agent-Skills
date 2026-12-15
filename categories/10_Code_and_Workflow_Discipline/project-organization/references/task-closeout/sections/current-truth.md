@@ -6,7 +6,7 @@ Closeout's first job is that the **authoritative files describe the state as it 
 
 Update the existing authoritative document rather than adding a new one. Merge and shorten obsolete or duplicate text as you go. Do not create a fresh findings, progress, or round report per session — that is how a project accumulates six documents that each describe a different week.
 
-Where two documents overlap, consolidate. Where a document has become a superseded restatement of another, merge forward and record the correction reason. For how to do that without losing claims, precision, or caveats, see `content-consolidation`.
+Where two documents overlap, consolidate. Where a document has become a superseded restatement of another, merge forward and record the correction reason. For how to do that without losing claims, precision, or caveats, see `project-organization`.
 
 ## Update only what the work changed
 

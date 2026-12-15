@@ -18,7 +18,7 @@ restate their rules here; load the one that owns the object being edited.
   voice, self-critical voice, commentary, developer voice, commitment voice.
 - **`claim-calibration`** — claim strength against evidence: hedge once,
   overclaim, scope and limitation placement.
-- **`de-ai-tone`** (surface primitives: `punctuation-discipline`, `sentence-chain-repair`, `paragraph-opening-repair`, etc.) — punctuation, sentence flow, paragraph openers, lexicon, syntax, rhetoric, and headings/lists.
+- **`de-ai-tone`** (surface primitives in its `references/primitives/`: punctuation, sentence chain, paragraph opening, lexicon, syntax, rhetoric, and headings/lists).
 - **[references/text-edit-contract.md](references/text-edit-contract.md)** — what any edit may and may not change.
 
 Order for a full revision pass: structure (`manuscript-optimizer`) → prose

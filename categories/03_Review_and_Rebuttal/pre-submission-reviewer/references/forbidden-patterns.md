@@ -13,10 +13,10 @@
 
 Em-dashes used as sentence connectors are the most common
 punctuation tic in generated prose. The binding rule is the
-**em-dash budget** owned by `punctuation-discipline`: at most one
+**em-dash budget** owned by `de-ai-tone` (`references/primitives/punctuation-discipline.md`): at most one
 per paragraph, none in the abstract, and never a bracketing pair.
 This supersedes any blanket ban — some journals permit em-dashes,
-and `punctuation-discipline` R1 carries the venue exception.
+and `de-ai-tone` (`references/primitives/punctuation-discipline.md`) R1 carries the venue exception.
 
 Two misuse patterns to flag at MAJOR severity:
 
@@ -51,7 +51,7 @@ paragraph.
 
 ## 2. Banned AI-tone vocabulary
 
-Canonical owner: `lexicon-deflation`. The list below is this reviewer's local
+Canonical owner: `de-ai-tone` (`references/primitives/lexicon-deflation.md`). The list below is this reviewer's local
 scan view.
 
 The following vocabulary signals AI-authored or AI-assisted prose

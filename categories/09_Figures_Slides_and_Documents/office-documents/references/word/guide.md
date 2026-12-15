@@ -98,4 +98,4 @@ soffice --headless --convert-to pdf out.docx     # 能打开即基本通过
 
 - 任意格式转文本：`document-to-markdown`
 - 数据图：`plot-specs` / `figure-pipeline`
-- PDF 操作：`pdf-documents`
+- PDF 操作：[../pdf/guide.md](../pdf/guide.md)

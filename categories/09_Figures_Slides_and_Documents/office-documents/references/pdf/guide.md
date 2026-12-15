@@ -91,4 +91,4 @@ python3 scripts/pdf_forms.py fill form.pdf --data data.json --flatten -o filled.
 ## 与其他技能的关系
 
 - 转 Markdown：`document-to-markdown`
-- Word 生成后转 PDF：`word-documents`
+- Word 生成后转 PDF：[../word/guide.md](../word/guide.md)

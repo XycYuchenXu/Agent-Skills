@@ -42,7 +42,7 @@ Citation management follows a systematic process:
 
 Discovery is delegated: route the query with `paper-lookup` (see
 `research-lookup/references/database-selection.md`), then call the database adapter —
-`paper-lookup` (or the installed arXiv/OpenAlex plugins). The helper scripts
+`paper-lookup`. The helper scripts
 in this skill (`search_google_scholar.py`, `search_pubmed.py`) are legacy convenience wrappers for the
 same APIs; prefer the adapters when they are installed.
 

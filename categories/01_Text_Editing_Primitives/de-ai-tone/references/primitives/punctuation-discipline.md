@@ -23,23 +23,23 @@
 
 | 对象 | 归谁 |
 |---|---|
-| 只宣布列表的空转句（删句保列表） | `heading-and-list-hygiene` |
-| 粗体首词列表、内联标题竖列表、列表嵌套、列表项平行 | `heading-and-list-hygiene` |
-| 标题编号（一、二、三 与 3.1） | `heading-and-list-hygiene` |
-| 提示语词面是否属于 AI 词 | `lexicon-deflation` |
-| 句内句法、过长前置定语 | `sentence-syntax-repair` |
-| 相邻句结构同款 | `sentence-chain-repair` |
-| 引用文本、代码、公式内部的记号 | `text-edit-contract`（不动） |
-| 列表项内部的词 | `lexicon-deflation` |
+| 只宣布列表的空转句（删句保列表） | [heading-and-list-hygiene.md](heading-and-list-hygiene.md) |
+| 粗体首词列表、内联标题竖列表、列表嵌套、列表项平行 | [heading-and-list-hygiene.md](heading-and-list-hygiene.md) |
+| 标题编号（一、二、三 与 3.1） | [heading-and-list-hygiene.md](heading-and-list-hygiene.md) |
+| 提示语词面是否属于 AI 词 | [lexicon-deflation.md](lexicon-deflation.md) |
+| 句内句法、过长前置定语 | [sentence-syntax-repair.md](sentence-syntax-repair.md) |
+| 相邻句结构同款 | [sentence-chain-repair.md](sentence-chain-repair.md) |
+| 引用文本、代码、公式内部的记号 | `academic-writing-standards` (`references/text-edit-contract.md`)（不动） |
+| 列表项内部的词 | [lexicon-deflation.md](lexicon-deflation.md) |
 
 ## 契约
 
-先加载 `text-edit-contract`。本技能只补它没有规定的记号层边界：
+先加载 `academic-writing-standards` (`references/text-edit-contract.md`)。本技能只补它没有规定的记号层边界：
 
 1. **只改命中的记号。** 未命中的记号逐字保留；禁止"统一体例"式的全篇正则替换——每一处都必须作语义判断（academic-writing-standards：No Regex Replacement）。
 2. **最小改动。** 能换一个记号就不改句子；换完后从句关系、指代、限定词不变。
 3. **删标记前确认信息。** 删提示语或删空转冒号前，必须确认这半句不承担承接或信息；删冒号不得连带删内容。
-4. **结构冻结。** 标题、列表、引用块、代码块、表格内部不属本技能；换行与空行是块结构，归 `heading-and-list-hygiene`。
+4. **结构冻结。** 标题、列表、引用块、代码块、表格内部不属本技能；换行与空行是块结构，归 [heading-and-list-hygiene.md](heading-and-list-hygiene.md)。
 5. **语言边界。** 中文倍率只描述中文语料；英文只用 `[consensus]` / `[preference]`，不得引用 3.0×、3.8×、1.8×。
 6. **场地与既有风格优先。** 期刊体例、模板、house style 或作者风格文档（`语言DNA.md` 一类）允许的记号，优先于本技能预算；文学体裁按作者原有标点习惯判断。
 7. **范围是稿件，不是对话。** 本预算管摘要、正文、海报、审稿回复、正式交付物；对话与状态消息里的"不要破折号"是另一条 tone 规则，与本预算不冲突（scientific-prose-style 的范围说明已并入本条）。
@@ -77,7 +77,7 @@
 
 ### R4 空转冒号（字符层） [validated 9.4×]
 - **触发**：一行以冒号收尾，紧接着是列表或编号，而这一行去掉后信息不减。中文 0.29/千字 对 0.03（9.4×）。
-- **改法/边界**：这里只管**冒号这个记号**与其中的提示语。若行内有提示语，按 R3 删提示语；若整句只起"宣布下面有列表"的作用，冒号只报告，**句子的删改归** `heading-and-list-hygiene`。同句两处命中时，先删提示语，再看剩下的句子是否仍为空转。
+- **改法/边界**：这里只管**冒号这个记号**与其中的提示语。若行内有提示语，按 R3 删提示语；若整句只起"宣布下面有列表"的作用，冒号只报告，**句子的删改归** [heading-and-list-hygiene.md](heading-and-list-hygiene.md)。同句两处命中时，先删提示语，再看剩下的句子是否仍为空转。
 - **不改**：列表项；小标题冒号；R6 登记表内的一切。
 - **证据**：9.4×（句级特征的倍率；句子层修复见相邻技能）。
 
@@ -114,7 +114,7 @@
 ### R10 正文内的粗体强调 [consensus]
 - **触发**：句子中间把普通词加粗；一段内三个以上粗体；术语首次出现后仍反复加粗。
 - **改法**：删粗体，保留文字；只在术语首次定义处保留一次。
-- **不改**：粗体作为列表项的结构性引导（→ `heading-and-list-hygiene`）；数学粗体（向量/矩阵）；代码与公式内的粗体；真正的术语首次定义。
+- **不改**：粗体作为列表项的结构性引导（→ [heading-and-list-hygiene.md](heading-and-list-hygiene.md)）；数学粗体（向量/矩阵）；代码与公式内的粗体；真正的术语首次定义。
 - **证据**：`[consensus]`（原英文目录 §5.3）。
 
 ### R11 引号体例 [consensus / register-dependent]
@@ -154,7 +154,7 @@
 - 破折号是否 ≤1/段、摘要为 0、无成对？范围符是否仍是 en-dash？
 - 改掉的是超预算的那一个，还是把所有破折号都清了？
 - 提示语删得对吗？有没有删到承接上文的半句？
-- 有没有把空转句的**句子**也改了（越界到 `heading-and-list-hygiene`）？
+- 有没有把空转句的**句子**也改了（越界到 [heading-and-list-hygiene.md](heading-and-list-hygiene.md)）？
 - 句中总说/分说冒号有没有被误删？
 - 顿号三连：有没有删掉必须完整列出的清单项？
 - 分号：有没有把合法列举分号改成逗号？
@@ -165,10 +165,10 @@
 
 ## 相邻技能
 
-- 空转句、列表外套、粗体首词、内联标题列表、标题编号 → `heading-and-list-hygiene`
-- 提示语词面、AI 词 → `lexicon-deflation`
-- 句内句法 → `sentence-syntax-repair`；相邻句同构 → `sentence-chain-repair`
-- 编辑边界 → `text-edit-contract`；完整编排 → `de-ai-tone`
+- 空转句、列表外套、粗体首词、内联标题列表、标题编号 → [heading-and-list-hygiene.md](heading-and-list-hygiene.md)
+- 提示语词面、AI 词 → [lexicon-deflation.md](lexicon-deflation.md)
+- 句内句法 → [sentence-syntax-repair.md](sentence-syntax-repair.md)；相邻句同构 → [sentence-chain-repair.md](sentence-chain-repair.md)
+- 编辑边界 → `academic-writing-standards` (`references/text-edit-contract.md`)；完整编排 → `de-ai-tone`
 - 学术体例与合法冒号 → `academic-writing-standards`；投稿审查严重度 → `pre-submission-reviewer`
 
 ## 来源

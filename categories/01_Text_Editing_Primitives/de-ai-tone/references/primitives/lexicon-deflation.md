@@ -21,11 +21,11 @@
 
 | 对象 | 去哪里 |
 |---|---|
-| 句式框架、修辞格（不是…而是、假范围、喻体） | `rhetoric-repair` |
-| 句内句法（名词化、轻动词、被动、翻译腔五种） | `sentence-syntax-repair` |
-| 相邻句同构、同头排比 | `sentence-chain-repair` |
-| 冒号、破折号、粗体等字符层 | `punctuation-discipline` |
-| 段首零回指（含段首的"值得注意的是"） | `paragraph-opening-repair` |
+| 句式框架、修辞格（不是…而是、假范围、喻体） | [rhetoric-repair.md](rhetoric-repair.md) |
+| 句内句法（名词化、轻动词、被动、翻译腔五种） | [sentence-syntax-repair.md](sentence-syntax-repair.md) |
+| 相邻句同构、同头排比 | [sentence-chain-repair.md](sentence-chain-repair.md) |
+| 冒号、破折号、粗体等字符层 | [punctuation-discipline.md](punctuation-discipline.md) |
+| 段首零回指（含段首的"值得注意的是"） | [paragraph-opening-repair.md](paragraph-opening-repair.md) |
 | 主张强度：first / SOTA / proves 是否成立、hedge 叠几层 | `claim-calibration` |
 | 聊天痕迹、防御腔、自我批评 | `stance-and-posture-repair` |
 | 语体与词汇场 | `register-conversion` |
@@ -37,8 +37,8 @@
 
 ## 契约
 
-- 先加载 `text-edit-contract`。白名单、信息守恒、结构冻结、最小改动、不确定则保留、不虚构声音这六条逐条照办。
-- 只替换词与最小搭配，不动语序、句界、主被动、从句结构。需要动结构时停下，交 `sentence-syntax-repair`。
+- 先加载 `academic-writing-standards` (`references/text-edit-contract.md`)。白名单、信息守恒、结构冻结、最小改动、不确定则保留、不虚构声音这六条逐条照办。
+- 只替换词与最小搭配，不动语序、句界、主被动、从句结构。需要动结构时停下，交 [sentence-syntax-repair.md](sentence-syntax-repair.md)。
 - 删形容词不补事实：删掉"卓越的"之后，不得顺手补一句具体成绩或数字。
 - 词是否合法先看语域：术语、法规固定表达、引文、文学体裁里的同一个词可能不改（`[register-dependent]`）。
 - 一处命中只改该词；同句有多个候选词时逐条处理，不合并成一次"整体润色"。
@@ -89,9 +89,9 @@
 
 **改法**：删提示语，把内容直接写成主句；in order to → to；due to the fact that → because；it is important to note that → 删，直接给发现。
 
-**边界**：段首的"值得注意的是"若同时缺回指，归 `paragraph-opening-repair`（那里补"这"）；本技能只删句中或句首**不丢信息**的纯填充语。两处只做一次。
+**边界**：段首的"值得注意的是"若同时缺回指，归 [paragraph-opening-repair.md](paragraph-opening-repair.md)（那里补"这"）；本技能只删句中或句首**不丢信息**的纯填充语。两处只做一次。
 
-**不改**：引文与公文套语里的同类表达；句首连接词作路标的问题归 `sentence-syntax-repair`，本技能不处理。
+**不改**：引文与公文套语里的同类表达；句首连接词作路标的问题归 [sentence-syntax-repair.md](sentence-syntax-repair.md)，本技能不处理。
 
 ### 6. 起手式 [validated 3.2×]
 
@@ -135,7 +135,7 @@
 
 **改法**：把**原文已有**的具体值提到概括词的位置。原文没有具体值，只恢复动词，不编数字。
 
-**不改**：原文确实只有概括、没有材料时（不能补，也不能因"太抽象"删句）；"完成了对…的优化"这类名词化壳归 `sentence-syntax-repair`，本技能只管概括词本身。
+**不改**：原文确实只有概括、没有材料时（不能补，也不能因"太抽象"删句）；"完成了对…的优化"这类名词化壳归 [sentence-syntax-repair.md](sentence-syntax-repair.md)，本技能只管概括词本身。
 
 > ❌ 新系统实现了效率的提升。处理时间从两小时缩短到四十分钟。
 > ✅ 新系统把处理时间从两小时缩短到四十分钟。
@@ -170,13 +170,13 @@
 - [ ] 是否因为"像 AI"删了清单外的词（白名单）？
 - [ ] 原文已有的具体数字是否还被"显著提升"盖着（规则 9）？
 - [ ] 有没有为了"更像人"补口语词、虚词或细节？
-- [ ] 段首的"值得注意的是"是否与 `paragraph-opening-repair` 重复处理？
+- [ ] 段首的"值得注意的是"是否与 [paragraph-opening-repair.md](paragraph-opening-repair.md) 重复处理？
 
 ## 相邻技能
 
-- 先读 `text-edit-contract`；任务级编排与证据在 `de-ai-tone`。
-- 框架与修辞：`rhetoric-repair`；句内句法：`sentence-syntax-repair`；相邻句：`sentence-chain-repair`。
-- 标点：`punctuation-discipline`；段首：`paragraph-opening-repair`；标题与列表：`heading-and-list-hygiene`。
+- 先读 `academic-writing-standards` (`references/text-edit-contract.md`)；任务级编排与证据在 `de-ai-tone`。
+- 框架与修辞：[rhetoric-repair.md](rhetoric-repair.md)；句内句法：[sentence-syntax-repair.md](sentence-syntax-repair.md)；相邻句：[sentence-chain-repair.md](sentence-chain-repair.md)。
+- 标点：[punctuation-discipline.md](punctuation-discipline.md)；段首：[paragraph-opening-repair.md](paragraph-opening-repair.md)；标题与列表：[heading-and-list-hygiene.md](heading-and-list-hygiene.md)。
 - 主张强度：`claim-calibration`；姿态：`stance-and-posture-repair`；语体：`register-conversion`。
 - 词表的上游：`pre-submission-reviewer`（投稿前审查）、`academic-writing-standards`（润色）。
 
@@ -185,5 +185,5 @@
 - 中文倍率与触发措辞：`de-ai-tone/references/rules-zh.md`（上游 lieflat-less-ai-tone，MIT；629 篇 / 283 万字语料）。起手式 3.2×、概括词 2.8× 反向、重复全称 0.50×、"扮演…角色" 0.02/千字均出自同一份语料研究（`de-ai-tone/references/research-method.md`）。
 - 英文词表与短语清单：`原 writing-anti-ai 英文目录（已按对象拆分；许可见 de-ai-tone/NOTICE.md §2）` §2、§3、§7。该文件合并自已归档的 `writing-anti-ai`，其英文材料来自 Wikipedia《Signs of AI writing》（CC BY-SA 4.0）、skill-deslop（MIT）、stop-slop、tropes.fyi（署名）；衍生文本沿用 CC BY-SA 4.0。
 - 夸张词表：`pre-submission-reviewer/references/forbidden-patterns.md` §2（CC-BY-4.0）；`paper-polish/references/ai-tone-guardrails.md` 的 inflated-claim wordlist 词面部分（CC-BY-NC-SA-4.0）。只取词表，未取这两份文件的改写规则。
-- 并行条款、不改清单与拒绝判断：`text-edit-contract`（MIT）。
+- 并行条款、不改清单与拒绝判断：`academic-writing-standards` (`references/text-edit-contract.md`)（MIT）。
 - 正文为重新撰写；例子沿用 `de-ai-tone/references/rules-zh.md` 的示范或按其形态改写，未逐字复制来源段落。

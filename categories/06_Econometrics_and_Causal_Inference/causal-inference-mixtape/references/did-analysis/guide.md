@@ -1,6 +1,6 @@
 # Difference-in-Differences (DID) Skill
 
-This skill guides complete DID identification and estimation: parallel trends, 2×2 TWFE, and staggered DID estimators (Callaway-Sant'Anna, Sun-Abraham, Bacon decomposition). For dynamic lead/lag event-study plotting and finance CAR, see `event-studies`.
+This skill guides complete DID identification and estimation: parallel trends, 2×2 TWFE, and staggered DID estimators (Callaway-Sant'Anna, Sun-Abraham, Bacon decomposition). For dynamic lead/lag event-study plotting and finance CAR, see [../event-studies/guide.md](../event-studies/guide.md).
 
 ## Core DID Logic
 

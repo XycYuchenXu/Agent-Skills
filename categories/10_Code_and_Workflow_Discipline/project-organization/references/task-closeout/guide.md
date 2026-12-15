@@ -20,7 +20,7 @@ Three things must be true before you hand back.
 
 ## Non-negotiables
 
-1. **Re-run whatever the last change invalidated** — not necessarily everything. A green result from before that change is not evidence about the state you are returning, and re-running everything for reassurance is not verification either. See `incremental-verification`.
+1. **Re-run whatever the last change invalidated** — not necessarily everything. A green result from before that change is not evidence about the state you are returning, and re-running everything for reassurance is not verification either. See `verification-discipline`.
 2. **If checks fail, hand back with the failure stated.** Do not report a clean state while the harness reports otherwise.
 3. **Never mark a gate passed because parsing or numerical checks passed.** A file parsing, a schema validating, and the underlying claim holding are three different conclusions.
 4. **State what was not verified, the pre-existing defects, and whether the verification was independent.**

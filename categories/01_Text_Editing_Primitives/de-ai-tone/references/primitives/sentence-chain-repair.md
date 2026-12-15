@@ -12,16 +12,16 @@
 - 句长参差与节奏：只作为**不改**的依据（0.87×）
 
 **不拥有**
-- 段首、段长、主题句位置 → `paragraph-opening-repair`
-- 句内句法、一句一意、句首连接词 → `sentence-syntax-repair`
-- 句内排比、三段式（偏好，实测 0.61–0.84×，人类更多）→ `rhetoric-repair`
-- 标点 → `punctuation-discipline`；词与搭配 → `lexicon-deflation`
+- 段首、段长、主题句位置 → [paragraph-opening-repair.md](paragraph-opening-repair.md)
+- 句内句法、一句一意、句首连接词 → [sentence-syntax-repair.md](sentence-syntax-repair.md)
+- 句内排比、三段式（偏好，实测 0.61–0.84×，人类更多）→ [rhetoric-repair.md](rhetoric-repair.md)
+- 标点 → [punctuation-discipline.md](punctuation-discipline.md)；词与搭配 → [lexicon-deflation.md](lexicon-deflation.md)
 
 ## 契约
 
-先加载 `text-edit-contract`。除六条硬约束外，本技能另有四条局部约束：
+先加载 `academic-writing-standards` (`references/text-edit-contract.md`)。除六条硬约束外，本技能另有四条局部约束：
 
-1. **只改关系，不改单句。** 一处改动必须能指到“连续两句以上”的同一个骨架或同一个开头；单句内部的毛病归 `sentence-syntax-repair`。
+1. **只改关系，不改单句。** 一处改动必须能指到“连续两句以上”的同一个骨架或同一个开头；单句内部的毛病归 [sentence-syntax-repair.md](sentence-syntax-repair.md)。
 2. **一段最多改一处。** 同一个 run 只打散一次；连续打散会制造新的同构，也会把段落改得比原文更碎。
 3. **边界冻结。** 合并、拆分只发生在相邻句之间；不跨段，不动段落数量与顺序，不动列表与引语。
 4. **案例只改主次。** 压缩案例时信息不删：每个案例的事实都要在改后文本里找得到，改变的是谁在主句、谁在半句。
@@ -65,8 +65,8 @@
 ### 4. 句长与节奏 [do-not-touch 0.87×]
 
 - **触发**：文本“读起来太匀”“句子都差不多长”，或想靠拆句、并句、补短句制造节奏。
-- **裁决**：**不改。** 句长均匀度 0.87×（CV 0.58 / 0.67），相邻句长差 1.00×；不拆、不并、不补短句、不删短句。段落长度 0.94× 同样不动，段长归 `paragraph-opening-repair`。
-- **英文手稿**：长句后接短句是可读性偏好 [preference]，只在英文写作或润色时按内容需要执行，不能作为“去 AI 味”的证据。一句一意的拆句测试在 `sentence-syntax-repair` 规则 11，不在本技能。
+- **裁决**：**不改。** 句长均匀度 0.87×（CV 0.58 / 0.67），相邻句长差 1.00×；不拆、不并、不补短句、不删短句。段落长度 0.94× 同样不动，段长归 [paragraph-opening-repair.md](paragraph-opening-repair.md)。
+- **英文手稿**：长句后接短句是可读性偏好 [preference]，只在英文写作或润色时按内容需要执行，不能作为“去 AI 味”的证据。一句一意的拆句测试在 [sentence-syntax-repair.md](sentence-syntax-repair.md) 规则 11，不在本技能。
 
 ## 流程
 
@@ -90,11 +90,11 @@
 
 ## 相邻技能
 
-- `text-edit-contract`：白名单、信息守恒、结构冻结，先读。
-- `sentence-syntax-repair`：句内句法、一句一意、句首连接词。
-- `paragraph-opening-repair`：段首零回指、连接词起段、主题句、段长。
-- `rhetoric-repair`：句内排比与三段式（偏好，不在这里处理）。
-- `punctuation-discipline`：标点；`lexicon-deflation`：词与搭配。
+- `academic-writing-standards` (`references/text-edit-contract.md`)：白名单、信息守恒、结构冻结，先读。
+- [sentence-syntax-repair.md](sentence-syntax-repair.md)：句内句法、一句一意、句首连接词。
+- [paragraph-opening-repair.md](paragraph-opening-repair.md)：段首零回指、连接词起段、主题句、段长。
+- [rhetoric-repair.md](rhetoric-repair.md)：句内排比与三段式（偏好，不在这里处理）。
+- [punctuation-discipline.md](punctuation-discipline.md)：标点；[lexicon-deflation.md](lexicon-deflation.md)：词与搭配。
 - `de-ai-tone`：判断该调用哪些基元、按什么顺序、如何验收。
 
 ## 来源

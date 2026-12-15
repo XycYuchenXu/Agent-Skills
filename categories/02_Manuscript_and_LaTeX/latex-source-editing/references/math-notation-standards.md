@@ -1,6 +1,6 @@
 # LaTeX Math and Notation Standards
 
-Use this skill for **visual math typography, symbol/matrix notation, and inline vertical-height hygiene** in LaTeX manuscripts. Equation numbering, `\Cref`/`\eqref` cross-referencing, `$...$` inline delimiters, and theorem/proof discourse structure are owned by `math-writing-practice`.
+Use this skill for **visual math typography, symbol/matrix notation, and inline vertical-height hygiene** in LaTeX manuscripts. Equation numbering, `\Cref`/`\eqref` cross-referencing, `$...$` inline delimiters, and theorem/proof discourse structure are owned by [math-writing-practice.md](math-writing-practice.md).
 
 ---
 
