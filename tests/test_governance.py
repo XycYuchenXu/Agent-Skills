@@ -35,6 +35,7 @@ class Governance(unittest.TestCase):
     def call(self, script, *args, fails=False):
         p = subprocess.run([sys.executable, str(self.root / 'scripts' / (script + '.py')), *args],
                            cwd=self.root, env=dict(os.environ, HOME=str(self.home),
+                           PYTHONDONTWRITEBYTECODE='1',
                            PYTHONPATH=str(Path(yaml.__file__).resolve().parents[1])),
                            capture_output=True, text=True)
         self.assertEqual(p.returncode != 0, fails, p.stdout + p.stderr)
@@ -137,7 +138,7 @@ class Governance(unittest.TestCase):
         self.assertEqual(state, self.snapshot())
 
     def test_figure_labels(self):
-        script = next(ROOT.glob('categories/*/submission-audit/scripts/check_figure_refs.py'))
+        script = next(ROOT.glob('categories/**/submission-audit/scripts/check_figure_refs.py'))
         sample = self.root / 'sample.md'
         sample.write_text('Figure 2a and Fig. 2b. Supplementary Figure 1A-C. Config. 9')
         report = subprocess.check_output([sys.executable, str(script), str(sample)], text=True)
