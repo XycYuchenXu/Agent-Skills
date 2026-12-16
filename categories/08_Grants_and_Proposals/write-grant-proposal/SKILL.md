@@ -1,13 +1,13 @@
 ---
 name: write-grant-proposal
-description: '重点研发计划/省基金/揭榜挂帅 Non-NSFC grants, provincial funds · 验收指标/进度安排'
+description: '重点研发计划/省基金/揭榜挂帅 Non-NSFC grants, provincial funds · 验收指标/进度安排/需求分析'
 license: CC-BY-NC-SA-4.0
 ---
 # 写本子技能
 
 **适用范围** 非 NSFC 重大专项、省市基金、重点研发与揭榜挂帅申报书撰写总控。
 
-细分任务按需选读（下文的适用条件优先）　[验收指标/进度安排](references/schedule-and-acceptance.md)
+细分任务按需选读（下文的适用条件优先）　[验收指标/进度安排](references/schedule-and-acceptance.md) · [需求分析](references/needs-and-content.md)
 
 适用：非 NSFC 重大专项、省市基金、产学研基金、企业揭榜方案、专项申报书、技术实施方案。
 

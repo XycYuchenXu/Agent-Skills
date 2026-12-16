@@ -1,13 +1,13 @@
 ---
 name: latex-posters
-description: '学术海报/展板 LaTeX conference posters, beamerposter, baposter, tikzposter · 海报分栏/海报内容精简'
+description: '学术海报/展板 LaTeX conference posters, beamerposter, baposter, tikzposter · 海报分栏/海报内容精简/海报验收/无障碍配色'
 license: CC-BY-NC-SA-4.0
 ---
 # 学术海报（LaTeX）
 
 **适用范围** 学术海报 会议海报 海报排版 展板
 
-细分任务按需选读（下文的适用条件优先）　[海报分栏](references/poster_layout_design.md) · [海报内容精简](references/poster_content_guide.md)
+细分任务按需选读（下文的适用条件优先）　[海报验收](assets/poster_quality_checklist.md) · [海报内容精简](references/poster_content_guide.md) · [海报分栏](references/poster_layout_design.md) · [无障碍配色](references/poster_design_principles.md)
 
 选择海报方案时先读 `references/README.md`，再按版式、内容或宏包问题选择对应指南。
 

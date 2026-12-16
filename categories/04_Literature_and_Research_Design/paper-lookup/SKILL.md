@@ -1,6 +1,6 @@
 ---
 name: paper-lookup
-description: '论文查询/下载渠道 API接入 DOI, arXiv, OpenAlex, Crossref, S2, Unpaywall · uv环境/文献API密钥/bioRxiv/medRxiv/PMC/Semantic Scholar'
+description: '论文查询/下载渠道 API接入 DOI, arXiv, OpenAlex, Crossref, S2, Unpaywall · uv环境/文献API密钥/bioRxiv/medRxiv/PMC/Semantic Scholar/CORE/PubMed'
 metadata:
   skill-author: K-Dense Inc.
 ---
@@ -8,7 +8,7 @@ metadata:
 
 **适用范围** 论文元数据与全文多源快速检索：根据 DOI、arXiv ID 或标题秒级定位论文信息与下载渠道。 适用场景与触发词：论文快速查找, doi查询, 获取论文全文, 论文下载链接, 论文元数据。
 
-细分任务按需选读（下文的适用条件优先）　[uv环境/文献API密钥](references/source-access-protocol.md) · [bioRxiv](references/biorxiv.md) · [medRxiv](references/medrxiv.md) · [PMC](references/pmc.md) · [Semantic Scholar](references/semantic-scholar.md)
+细分任务按需选读（下文的适用条件优先）　[uv环境/文献API密钥](references/source-access-protocol.md) · [bioRxiv](references/biorxiv.md) · [medRxiv](references/medrxiv.md) · [PMC](references/pmc.md) · [Semantic Scholar](references/semantic-scholar.md) · [CORE](references/core.md) · [PubMed](references/pubmed.md)
 
 You have access to 10 academic paper databases through their REST APIs. Your job is to figure out which database(s) best serve the user's query, call them, and return the results.
 

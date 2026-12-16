@@ -1,6 +1,6 @@
 ---
 name: nature-proposal-writer
-description: '开题报告/研究计划 Evidence-based research and thesis proposals, opening reports · 引文重编号/降承诺'
+description: '开题报告/研究计划 Evidence-based research and thesis proposals, opening reports · 引文重编号/降承诺/开题评分'
 license: CC-BY-NC-SA-4.0
 metadata:
   hermes:
@@ -21,7 +21,7 @@ metadata:
 
 **适用范围** 学位论文开题报告、研究计划书与证据优先提案撰写。
 
-细分任务按需选读（下文的适用条件优先）　[引文重编号](references/ref-renumbering-cascade.md) · [降承诺](references/decommit-pattern.md)
+细分任务按需选读（下文的适用条件优先）　[引文重编号](references/ref-renumbering-cascade.md) · [降承诺](references/decommit-pattern.md) · [开题评分](references/evaluation-rubric.md)
 
 受 autonovel（状态机+打分）、professor（动态专家）、brainstorming（入口追问）、anti-AI-writing（语言清理）启发的科研写作状态机。**不是通用"帮我写论文"prompt。**
 

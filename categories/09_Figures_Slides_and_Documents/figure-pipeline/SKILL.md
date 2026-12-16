@@ -1,13 +1,13 @@
 ---
 name: figure-pipeline
-description: '论文配图/规划/多面板主图 Plot panels, sync claims and legends · 参考图复刻/图件目检'
+description: '论文配图/规划/多面板主图 Plot panels, sync claims and legends · 参考图复刻/图件目检/多面板布局'
 license: CC-BY-NC-SA-4.0
 ---
 # paperFig
 
 **适用范围** 从数据与参考图到可复现成图的管线：清单、渲染、目检验收。触发词：论文配图, 科研配图, 多面板主图, 参考图复刻.
 
-细分任务按需选读（下文的适用条件优先）　[参考图复刻](references/reference-deconstruction.md) · [图件目检](references/scientific-visual-qa.md)
+细分任务按需选读（下文的适用条件优先）　[参考图复刻](references/reference-deconstruction.md) · [图件目检](references/scientific-visual-qa.md) · [多面板布局](references/architecture-and-multipanel-design.md)
 
 Create scientifically faithful, publication-quality figures through a
 repeatable process from evidence inventory to final render QA.

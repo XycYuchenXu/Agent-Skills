@@ -1,6 +1,6 @@
 ---
 name: de-ai-tone
-description: '去AI味/降AI率/白名单 Remove AI flavor, 7 primitives prose, diction, syntax, punctuation · AI痕迹评分/句链/标题与列表/段首'
+description: '去AI味/降AI率/白名单 Remove AI flavor, 7 primitives prose, diction, syntax, punctuation · AI痕迹评分/句链/标题与列表/段首/翻译腔/名词化/AIGC/标点滥用/空洞套话'
 license: MIT
 tags:
 - TextEditing
@@ -13,7 +13,7 @@ tags:
 
 **适用范围** 去 AI 味的编排层与证据库：判断命中哪个文本基元、按什么顺序执行、如何验收。持有 629 篇 / 283 万字中文对照语料、逐字白名单、三个计量脚本与能力边界；不承诺任何 AIGC 检测分数。规则本身分散在十个基元技能里，本技能只做路由、编排与证据。触发词：去AI味, 降AI率, 降低AIGC, 降AIGC, 去除AI痕迹, 改成人话, 去机器味, AI味, 模板感, 翻译腔, 翻案腔, 破折号滥用, 冒号滥用, 句句同构, 段...
 
-细分任务按需选读（下文的适用条件优先）　[AI痕迹评分](references/detection-scoring-zh.md) · [句链](references/primitives/sentence-chain-repair.md) · [标题与列表](references/primitives/heading-and-list-hygiene.md) · [段首](references/primitives/paragraph-opening-repair.md)
+细分任务按需选读（下文的适用条件优先）　[AI痕迹评分/AIGC](references/detection-scoring-zh.md) · [标题与列表](references/primitives/heading-and-list-hygiene.md) · [段首](references/primitives/paragraph-opening-repair.md) · [句链](references/primitives/sentence-chain-repair.md) · [名词化](references/primitives/sentence-syntax-repair.md) · [翻译腔](references/rules-zh.md) · [标点滥用](references/primitives/punctuation-discipline.md) · [空洞套话](references/primitives/lexicon-deflation.md)
 
 本技能不定义改写规则。规则按**文本对象**拆在十个基元技能里；本技能负责四件事：**判断该调用哪些基元、以什么顺序、怎样验收、证据是什么**。
 

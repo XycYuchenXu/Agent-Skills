@@ -1,6 +1,6 @@
 ---
 name: parallel-computing
-description: '并行/GPU加速 R/Python/C++, RNG, joblib, MPI, CUDA/CuPy/PyTorch · cuDF/cuML/cuGraph/Numba/cuCIM/cuSpatial/cuVS/cuxfilter/KvikIO/RAFT/Warp'
+description: '并行/GPU加速 R/Python/C++, RNG, joblib, MPI, CUDA/CuPy/PyTorch · cuDF/cuML/cuGraph/Numba/cuCIM/cuSpatial/cuVS/cuxfilter/KvikIO/RAFT/Warp/RAPIDS'
 allowed-tools: Read Write Edit Grep Glob Bash
 license: CC-BY-NC-SA-4.0
 ---
@@ -8,7 +8,7 @@ license: CC-BY-NC-SA-4.0
 
 **适用范围** 多核 CPU 与集群多进程并行计算加速：利用 multiprocessing、joblib 与 MPI 实现任务的高效并行加速。 适用场景与触发词：并行计算, 多进程加速, joblib多核, 批量任务并行, 计算吞吐优化。
 
-细分任务按需选读（下文的适用条件优先）　[cuDF](references/optimize-for-gpu/references/cudf.md) · [cuML](references/optimize-for-gpu/references/cuml.md) · [cuGraph](references/optimize-for-gpu/references/cugraph.md) · [Numba](references/optimize-for-gpu/references/numba.md) · [cuCIM](references/optimize-for-gpu/references/cucim.md) · [cuSpatial](references/optimize-for-gpu/references/cuspatial.md) · [cuVS](references/optimize-for-gpu/references/cuvs.md) · [cuxfilter](references/optimize-for-gpu/references/cuxfilter.md) · [KvikIO](references/optimize-for-gpu/references/kvikio.md) · [RAFT](references/optimize-for-gpu/references/raft.md) · [Warp](references/optimize-for-gpu/references/warp.md)
+细分任务按需选读（下文的适用条件优先）　[cuDF](references/optimize-for-gpu/references/cudf.md) · [cuML/RAPIDS](references/optimize-for-gpu/references/cuml.md) · [cuGraph](references/optimize-for-gpu/references/cugraph.md) · [Numba](references/optimize-for-gpu/references/numba.md) · [cuCIM](references/optimize-for-gpu/references/cucim.md) · [cuSpatial](references/optimize-for-gpu/references/cuspatial.md) · [cuVS](references/optimize-for-gpu/references/cuvs.md) · [cuxfilter](references/optimize-for-gpu/references/cuxfilter.md) · [KvikIO](references/optimize-for-gpu/references/kvikio.md) · [RAFT](references/optimize-for-gpu/references/raft.md) · [Warp](references/optimize-for-gpu/references/warp.md)
 
 正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 

@@ -1,6 +1,6 @@
 ---
 name: causal-inference-mixtape
-description: '因果推断/潜在结果 DAG, matching, DID, event study, panel, IV, RDD, SCM · 交错DID/TWFE/Callaway/双重差分/合成控制/断点回归/工具变量/事件研究'
+description: '因果推断/潜在结果 DAG, matching, DID, event study, panel, IV, RDD, SCM · 交错DID/TWFE/Callaway/双重差分/合成控制/断点回归/工具变量/事件研究/McCrary/PSM/2SLS/倾向得分匹配/HonestDiD/GMM/DDD/三重差分/DIDmultiplegt/SDID/合成双重差分'
 argument-hint: <method or identification strategy>
 license: CC-BY-NC-SA-4.0
 ---
@@ -8,7 +8,7 @@ license: CC-BY-NC-SA-4.0
 
 **适用范围** 因果推断 潜在结果框架 因果图 混杂控制
 
-细分任务按需选读（下文的适用条件优先）　[交错DID/TWFE/Callaway](references/staggered-did.md) · [双重差分](references/did-analysis/guide.md) · [合成控制](references/synthetic-control/guide.md) · [断点回归](references/rdd-analysis/guide.md) · [工具变量](references/iv-estimation/guide.md) · [事件研究](references/event-studies/guide.md)
+细分任务按需选读（下文的适用条件优先）　[双重差分](references/did-analysis/guide.md) · [HonestDiD](references/event-studies/diagnostics-and-testing.md) · [事件研究](references/event-studies/guide.md) · [工具变量/PSM/2SLS/倾向得分匹配](references/iv-estimation/guide.md) · [GMM](references/panel-data/references/panel-reference.md) · [断点回归/McCrary](references/rdd-analysis/guide.md) · [交错DID/TWFE/Callaway](references/staggered-did.md) · [合成控制](references/synthetic-control/guide.md) · [DDD/三重差分](references/did-analysis/references/did-reference.md) · [DIDmultiplegt](references/event-studies/modern-extensions.md) · [SDID/合成双重差分](references/synthetic-control/references/synthetic-control-reference.md)
 
 正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 

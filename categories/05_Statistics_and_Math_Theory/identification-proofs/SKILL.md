@@ -1,6 +1,6 @@
 ---
 name: identification-proofs
-description: '识别证明/点识别 Causal/econometric identification, bounds, rank, exclusion · 部分识别/正则条件'
+description: '识别证明/点识别 Causal/econometric identification, bounds, rank, exclusion · 部分识别/正则条件/LATE/BLP/ATT'
 argument-hint: <target parameter or identification result>
 license: CC-BY-NC-SA-4.0
 ---
@@ -8,7 +8,7 @@ license: CC-BY-NC-SA-4.0
 
 **适用范围** 识别证明 因果识别证明 点识别与边界推导
 
-细分任务按需选读（下文的适用条件优先）　[部分识别/正则条件](references/regularity-and-partial-id.md)
+细分任务按需选读（下文的适用条件优先）　[部分识别/正则条件](references/regularity-and-partial-id.md) · [LATE/BLP/ATT](references/derivation-tools.md)
 
 Reference for writing formal and informal identification arguments: from stating the target parameter precisely, through deriving the identification result, to connecting it to a feasible estimator.
 

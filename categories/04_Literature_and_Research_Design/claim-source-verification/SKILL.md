@@ -1,13 +1,13 @@
 ---
 name: claim-source-verification
-description: '引文核验/强主张溯源/合作者引文 Check claims against sources, grant locators · 对抗核验/BibTeX工具链'
+description: '引文核验/强主张溯源/合作者引文 Check claims against sources, grant locators · 对抗核验/BibTeX工具链/CNKI'
 license: CC-BY-NC-SA-4.0
 ---
 # Claim-Source Verification
 
 **适用范围** 核对稿件中的主张与其所引来源是否相符，在文献检索结果进入草稿前先行验证，并检查代理或合作者提议但缺乏依据的参考文献。附带对抗性验证协议与拒稿分类参考。适用于防止引用幻觉与来源误引。触发词：主张核验, 来源核对, 引用真实性, 文献核验, 防止幻觉引用, 证据对应, 引文支撑.
 
-细分任务按需选读（下文的适用条件优先）　[对抗核验](references/adversarial-protocol.md) · [BibTeX工具链](references/citation-verifier/references/bibtex-toolchain.md)
+细分任务按需选读（下文的适用条件优先）　[对抗核验](references/adversarial-protocol.md) · [BibTeX工具链](references/citation-verifier/references/bibtex-toolchain.md) · [CNKI](references/citation-verifier/references/multisource-verification.md)
 
 正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 

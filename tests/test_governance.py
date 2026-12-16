@@ -22,6 +22,11 @@ class ChildLookup(unittest.TestCase):
             ('TWFE为什么出现负权重', 'causal-inference-mixtape/SKILL.md -> references/staggered-did.md'),
             ('如何用cuDF提速', 'parallel-computing/SKILL.md -> references/optimize-for-gpu/references/cudf.md'),
             ('帮我画技术路线图', 'nsfc-write/SKILL.md -> references/nsfc-figure/guide.md'),
+            ('报告排练超时怎么办', 'talk-decks/SKILL.md -> assets/timing_guidelines.md'),
+            ('用三重差分', 'causal-inference-mixtape/SKILL.md -> references/did-analysis/references/did-reference.md'),
+            ('整理文献矩阵', 'deep-research/SKILL.md -> templates/literature_matrix_template.md'),
+            ('useEffect 依赖有问题', 'code-review/SKILL.md -> checklist.md'),
+            ('扫描版论文怎么读', 'nature-reader/SKILL.md -> static/fragments/source/scanned-pdf.md'),
             ('Gelman-Rubin', 'pymc/SKILL.md -> references/sampling_inference.md'),
         ]:
             with self.subTest(prompt=prompt):

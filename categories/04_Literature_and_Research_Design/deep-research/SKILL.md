@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: '深度研究/元分析/事实查核 Systematic research, evidence checks · IRB/伦理审批/预注册/文献监测/苏格拉底式追问'
+description: '深度研究/元分析/事实查核 Systematic research, evidence checks · IRB/伦理审批/预注册/文献监测/苏格拉底式追问/GRADE/ROBINS-I/PROSPERO/FINER/文献矩阵/PICOS/PRISMA-P'
 metadata:
   version: 2.9.3
   last_updated: '2026-04-30'
@@ -16,7 +16,7 @@ license: CC-BY-NC-SA-4.0
 
 **适用范围** 研究 深度研究 文獻回顧 文献综述 系统性文献综述 元分析 事实查核 引导研究 梳理前沿
 
-细分任务按需选读（下文的适用条件优先）　[IRB/伦理审批](references/irb_decision_tree.md) · [预注册](references/preregistration_guide.md) · [文献监测](references/literature_monitoring_strategies.md) · [苏格拉底式追问](references/socratic_questioning_framework.md)
+细分任务按需选读（下文的适用条件优先）　[FINER](agents/research_question_agent.md) · [IRB/伦理审批](references/irb_decision_tree.md) · [文献监测](references/literature_monitoring_strategies.md) · [预注册](references/preregistration_guide.md) · [苏格拉底式追问](references/socratic_questioning_framework.md) · [GRADE/ROBINS-I/PROSPERO/PICOS](references/systematic_review_toolkit.md) · [文献矩阵](templates/literature_matrix_template.md) · [PRISMA-P](templates/prisma_protocol_template.md)
 
 正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 

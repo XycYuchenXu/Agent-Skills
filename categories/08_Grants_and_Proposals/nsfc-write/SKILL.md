@@ -1,6 +1,6 @@
 ---
 name: nsfc-write
-description: '国自然标书/限项/青年/面上/重点 NSFC grant outline, sections, figures · 立项依据/关键科学问题/技术路线/创新点/技术路线图'
+description: '国自然标书/限项/青年/面上/重点 NSFC grant outline, sections, figures · 立项依据/关键科学问题/技术路线/创新点/技术路线图/科学假设/研究基础/JCR/期刊分级'
 version: 0.1.0
 license: CC-BY-NC-SA-4.0
 ---
@@ -8,7 +8,7 @@ license: CC-BY-NC-SA-4.0
 
 **适用范围** 国家自然科学基金项目类档案（青年/面上/重点/区域联合）：官方提纲结构约束、合规与限项核查、写作范式及专项章节路由。
 
-细分任务按需选读（下文的适用条件优先）　[立项依据](references/fund-background-writer/guide.md) · [关键科学问题](references/fund-research-content-writer/guide.md) · [技术路线](references/fund-technical-route-writer/guide.md) · [创新点](references/fund-technical-route-writer/knowledge_base/innovation_patterns.md) · [技术路线图](references/nsfc-figure/guide.md) · [限项](references/policy-and-compliance.md)
+细分任务按需选读（下文的适用条件优先）　[立项依据](references/fund-background-writer/guide.md) · [科学假设](references/fund-background-writer/references/scientific_hypothesis_guidelines.md) · [关键科学问题](references/fund-research-content-writer/guide.md) · [技术路线](references/fund-technical-route-writer/guide.md) · [创新点](references/fund-technical-route-writer/knowledge_base/innovation_patterns.md) · [技术路线图](references/nsfc-figure/guide.md) · [限项](references/policy-and-compliance.md) · [研究基础](references/project-sections.md) · [JCR/期刊分级](references/fund-literature-review-writer/search/references/journal-tiers.md)
 
 正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 

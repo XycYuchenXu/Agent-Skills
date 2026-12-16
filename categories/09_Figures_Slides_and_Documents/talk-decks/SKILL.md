@@ -1,13 +1,13 @@
 ---
 name: talk-decks
-description: '学术汇报/会议报告/答辩PPT Talks, talent defence, Beamer, slide budget, Q&A · 演讲节奏/幻灯片布局/报告类型/幻灯片图表/放映目检'
+description: '学术汇报/会议报告/答辩PPT Talks, talent defence, Beamer, slide budget, Q&A · 演讲节奏/幻灯片布局/报告类型/幻灯片图表/放映目检/时间分配/排练超时/PowerPoint设计'
 license: MIT
 ---
 # 学术报告幻灯片
 
 **适用范围** 学术汇报 答辩 组会 幻灯片 会议报告
 
-细分任务按需选读（下文的适用条件优先）　[演讲节奏](references/presentation_structure.md) · [幻灯片布局](references/slide_design_principles.md) · [报告类型](references/talk_types_guide.md) · [Beamer](references/beamer_guide.md) · [幻灯片图表](references/data_visualization_slides.md) · [放映目检](references/visual_review_workflow.md)
+细分任务按需选读（下文的适用条件优先）　[演讲节奏](references/presentation_structure.md) · [幻灯片布局](references/slide_design_principles.md) · [报告类型](references/talk_types_guide.md) · [Beamer](references/beamer_guide.md) · [幻灯片图表](references/data_visualization_slides.md) · [放映目检](references/visual_review_workflow.md) · [时间分配/排练超时](assets/timing_guidelines.md) · [PowerPoint设计](assets/powerpoint_design_guide.md)
 
 对象是**一场报告**：叙事、每页一个观点、节奏、讲稿和验收。文件级 PPTX 读写归
 `office-documents`，生成式插图归 `ai-visual-assets`，海报归 `latex-posters`。

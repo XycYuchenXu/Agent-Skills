@@ -1,6 +1,6 @@
 ---
 name: timesfm-forecasting
-description: '零样本时序预测/能耗 Zero-shot univariate forecasting with TimesFM · 时序缺失值'
+description: '零样本时序预测/能耗 Zero-shot univariate forecasting with TimesFM · 时序缺失值/XReg/OOM'
 allowed-tools: Read Write Edit Bash
 license: Apache-2.0 license
 metadata:
@@ -11,7 +11,7 @@ metadata:
 
 **适用范围** Google TimesFM 零样本时间序列预测大模型：无需训练微调，直接对销售、传感器、能耗等单变量时序进行高精度外推。 适用场景与触发词：timesfm, 零样本时序预测, 时序大模型, 趋势外推, 销量传感器预测。
 
-细分任务按需选读（下文的适用条件优先）　[时序缺失值](references/data_preparation.md)
+细分任务按需选读（下文的适用条件优先）　[时序缺失值/XReg](references/data_preparation.md) · [OOM](references/system_requirements.md)
 
 ## Overview
 

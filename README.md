@@ -9,7 +9,7 @@
 [![Categories](https://img.shields.io/badge/categories-10%2Bmeta-7c5cff?style=flat-square)](#categories)
 [![Verified](https://img.shields.io/badge/frontmatter-63%2F63%20passing-2ecc71?style=flat-square)](#verify)
 [![Mounts](https://img.shields.io/badge/mount_points-6-ff9f43?style=flat-square)](#mounts)
-[![Metadata](https://img.shields.io/badge/metadata-~8.3%20KiB-e67e22?style=flat-square)](#why)
+[![Metadata](https://img.shields.io/badge/metadata-~9.3%20KiB-e67e22?style=flat-square)](#why)
 [![Python](https://img.shields.io/badge/python-3.9%E2%80%943.13-3776ab?style=flat-square&logo=python&logoColor=white)](#quickstart)
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-published-2ea44f?style=flat-square)](#readiness)
@@ -36,7 +36,7 @@
 文本 → 稿件与 LaTeX → 审稿与回复 → 文献与研究设计 → 统计与数学理论 → 计量因果推断 →
 统计计算与机器学习 → 基金申报 → 交付件与视觉产物 → 代码与工作流纪律，外加专用于治理技能库自身文档的独立元技能。
 
-63 个技能的 `name` 与双语 `description` 合计 **8,481 字节**（约 8.3 KiB）。完整说明放在各技能正文开头，详细资料按任务读取。查看[发现机制、预算及验收方法](docs/DISCOVERY.md)与[完整技能索引](docs/SKILLS_INDEX.md)。实际可见范围还取决于客户端、路径和其他插件。
+63 个技能的 `name` 与双语 `description` 合计 **9,556 字节**（约 9.3 KiB）。完整说明放在各技能正文开头，详细资料按任务读取。查看[发现机制、预算及验收方法](docs/DISCOVERY.md)、[完整技能索引](docs/SKILLS_INDEX.md)和[子文档主题与入口对照](docs/CHILD_TOPICS.md)。实际可见范围还取决于客户端、路径和其他插件。
 
 ## <a id="quickstart"></a>🚀 快速开始
 
@@ -253,6 +253,7 @@ categories/07_Statistical_Computing_and_ML/statsmodels/
 
 ```bash
 python3 scripts/rebuild_all_skills_and_index.py   # 增删技能后重建软链池与索引
+python3 scripts/child_topics.py --write          # 刷新子文档主题与词例对照
 python3 scripts/discovery.py                     # 词例与参考目录
 python3 scripts/verify_skills.py                  # 必须 63/63 通过
 python3 scripts/audit.py                          # 许可摘要；--json/--markdown 出产物，--check 做门禁

@@ -1,13 +1,13 @@
 ---
 name: torch-geometric
-description: '图神经网络/节点分类 PyG message passing, GCN/GAT/GraphSAGE · 异构图/GNNExplainer/链接预测'
+description: '图神经网络/节点分类 PyG message passing, GCN/GAT/GraphSAGE · 异构图/GNNExplainer/链接预测/HeteroData/NeighborLoader'
 license: CC-BY-NC-SA-4.0
 ---
 # PyTorch Geometric (PyG)
 
 **适用范围** PyTorch Geometric (PyG) 工业级图神经网络库：构建节点分类、边预测、图分类及大规模分子拓扑网络深度模型。 适用场景与触发词：torch-geometric, pyg, 图神经网络, gnn模型开发, 图卷积网络, 拓扑图深度学习。
 
-细分任务按需选读（下文的适用条件优先）　[异构图](references/heterogeneous.md) · [GNNExplainer](references/explainability.md) · [链接预测](references/link_prediction.md)
+细分任务按需选读（下文的适用条件优先）　[异构图/HeteroData](references/heterogeneous.md) · [GNNExplainer](references/explainability.md) · [链接预测](references/link_prediction.md) · [NeighborLoader](references/scaling.md)
 
 PyG is the standard library for Graph Neural Networks built on PyTorch. It provides data structures for graphs, 60+ GNN layer implementations, scalable mini-batch training, and support for heterogeneous graphs.
 

@@ -1,6 +1,6 @@
 ---
 name: document-to-markdown
-description: '文档转Markdown/表格保真 PDF/DOCX/PPTX/XLSX/HTML/OCR/audio · MarkItDown'
+description: '文档转Markdown/表格保真 PDF/DOCX/PPTX/XLSX/HTML/OCR/audio · MarkItDown/EPUB/YouTube'
 allowed-tools: Read Write Edit Bash
 license: MIT
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 **适用范围** 任意格式转结构化 Markdown：格式覆盖、表格保真、OCR 回退、有损时拒绝。触发词：转Markdown, PDF转MD, 文档解析.
 
-细分任务按需选读（下文的适用条件优先）　[MarkItDown](references/api_reference.md)
+细分任务按需选读（下文的适用条件优先）　[MarkItDown](references/api_reference.md) · [EPUB/YouTube](references/file_formats.md)
 
 Default to local extraction for transcription. Use remote services only when the user has authorized sending the specific material to that provider. A stored key alone grants no permission. The optional OpenRouter script requires `--allow-remote` (Python API `allow_remote=True`). Preserve uncertainty and separate visible text from interpretations.
 

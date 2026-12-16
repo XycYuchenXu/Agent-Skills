@@ -1,13 +1,13 @@
 ---
 name: skill-library-architecture
-description: '技能库重构/软链/触发词 Skill discovery, orthogonality, split/merge, budget, CI · 原子化拆分/跨端挂载'
+description: '技能库重构/软链/触发词 Skill discovery, orthogonality, split/merge, budget, CI · 原子化拆分/跨端挂载/渐进披露'
 license: CC-BY-NC-SA-4.0
 ---
 # Skill Library Architecture & Refactoring
 
 **适用范围** 独立于全部领域分类的技能库元技能，专用于处理技能相关文档（SKILL.md、references/、分类体系、索引、许可矩阵与跨端软链）：作用对象正交切分、原子化拆分重组（功能并集守恒）、客户端注入预算与仓库 CI 治理。
 
-细分任务按需选读（下文的适用条件优先）　[原子化拆分](references/atomic-refactoring-playbook.md) · [跨端挂载](references/multi-agent-and-governance-checklist.md)
+细分任务按需选读（下文的适用条件优先）　[原子化拆分/渐进披露](references/atomic-refactoring-playbook.md) · [跨端挂载](references/multi-agent-and-governance-checklist.md)
 
 本技能**独立于全部 10 个领域分类之外**（位于顶层 `meta/skill-library-architecture/`），专用于处理**技能相关文档与技能库治理产物**（`SKILL.md`、`references/`、`categories/` 与 `meta/` 分类体系、`all_skills/`、`docs/SKILLS_INDEX.md`、`licenses.json`、`docs/license-matrix.md`、`docs/THIRD_PARTY_NOTICES.md`、`README.md` 及跨端软链）。核心公理：**一条规则只有一个主人；一个技能只拥有一个「作用对象」上的动作。**
 
@@ -62,7 +62,7 @@ license: CC-BY-NC-SA-4.0
 ### 5. 双语触发与客户端注入预算工程
 - **预算核验**：分别统计名称与描述的字符及字节、实际发现清单和命中后读取量。历史客户端约 44 KB 的估计只供参考。按当前版本核实截断策略。
 - **单条描述上限**：每条 `description` 控制在 **≤ 230–250 字符**，单行输出，包含核心适用条件 + 中英双语高频触发词；本库将完整中文说明放在正文开头的 `**适用范围**` 单行，由脚本与短描述合并生成全文索引。
-- **技能独立可用**：用户无需点名。用任务对象和动作选择短描述词例，在 `tests/discovery.tsv` 保留每技能一条无技能名的任务短语。从子文档反查只说具体方法、工具或症状的请求。将难以从父技能名推断的词放入短描述，并在正文用同一词链接目标文件，按 `tests/child_routes.tsv` 检验两处。优先覆盖专名、常见译名和歧义较少的短语。正文按条件指向详细资料，间接入口多时链接技能内的 `REFERENCE_INDEX.md`。不要依赖全局规则或假定客户端预读仓库索引。
+- **技能独立可用**：用户无需点名。用任务对象和动作选择短描述词例，在 `tests/discovery.tsv` 保留每技能一条无技能名的任务短语。用 `scripts/child_topics.py` 盘点所有 Markdown 子文档，包括模板、示例和静态片段。排除只出现在案例数据中的术语和内部状态。从子文档反查只说具体方法、工具或症状的请求。将难以从父技能名推断的词放入短描述，并在正文用同一词链接目标文件，按 `tests/child_routes.tsv` 检验两处。优先覆盖专名、常见译名和歧义较少的短语。正文按条件指向详细资料，间接入口多时链接技能内的 `REFERENCE_INDEX.md`。不要依赖全局规则或假定客户端预读仓库索引。
 - **回归检查**：按[发现与预算设计](../../docs/DISCOVERY.md)验证目录体积、词例与资源路径。静态命中只能证明词和路径存在，真实选择与读取需另测。
 - **去厂商锁定**：清除提示词正文与元数据中的 `Ask Claude to`、`Codex only` 等特定客户端硬编码，统一使用中立表述（`Agent` / `Terminal`）。
 - **宿主能力按关键词探测 + 仓内自包含兜底**：涉及可能由宿主客户端或插件提供的通用能力（如 `arXiv`/`OpenAlex` 检索、`uv`、`credentials`、PDF 下载或引文审计等）时，严禁硬编码特定客户端插件名；应指引 Agent 先按能力关键词在当前运行环境可读的技能/工具中检索可触发能力，命中则优先复用，未命中则直接落回本仓内的自包含兜底方案，确保所有客户端与开源独立部署零断链可用。

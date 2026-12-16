@@ -1,13 +1,13 @@
 ---
 name: manuscript-optimizer
-description: '论文重构/证据链/草稿标记 Draft markers, structure, claims, figures · 批量改稿'
+description: '论文重构/证据链/草稿标记 Draft markers, structure, claims, figures · 批量改稿/TODO'
 license: CC-BY-NC-SA-4.0
 ---
 # Manuscript Optimizer
 
 **适用范围** 稿件结构与论证的审计与重构：科学问题、主张层级、证据链、章节逻辑、图表、术语、行文是否清晰或彼此脱节。用于句级润色之前。适用于论证不稳定、主张与证据不匹配、章节顺序混乱、术语漂移。触发词：稿件优化, 论证结构, 主张层级, 证据链, 章节逻辑, 术语漂移, 结构审计, 论文重构.
 
-细分任务按需选读（下文的适用条件优先）　[批量改稿](references/draft-marker-discipline/references/scripted-edit-safety.md)
+细分任务按需选读（下文的适用条件优先）　[批量改稿](references/draft-marker-discipline/references/scripted-edit-safety.md) · [TODO](references/draft-marker-discipline/guide.md)
 
 正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 

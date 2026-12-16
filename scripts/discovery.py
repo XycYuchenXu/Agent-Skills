@@ -16,6 +16,16 @@ def scope(body):
                  if line.startswith(SCOPE)), '')
 
 
+def children(directory):
+    """Include templates, examples, assets and fragments as well as references."""
+    for path in sorted(directory.rglob('*.md')):
+        if path.name in ('SKILL.md', CATALOG):
+            continue
+        if not path.resolve().is_relative_to(directory):
+            raise ValueError(f'External child: {path}')
+        yield path
+
+
 def catalog(directory):
     lines = [HEADER]
     for path in sorted((directory / 'references').rglob('*.md')):
@@ -60,10 +70,11 @@ def child_routes():
 def check_children(skills):
     covered = set()
     rows = set()
+    allowed = {name: set(children(directory)) for name, directory in skills.items()}
     for name, labels, target in child_routes():
         directory = skills[name]
         path = directory / target
-        if not path.resolve().is_relative_to(directory / 'references') or not path.is_file():
+        if path not in allowed[name]:
             yield f'{name}: missing child {target}'
             continue
         if (name, target) in rows:
@@ -72,6 +83,9 @@ def check_children(skills):
         covered.add(name)
         _, header, body = (directory / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)
         desc = yaml.safe_load(header)['description'].casefold()
+        terms = labels.casefold().split('/')
+        if len(set(terms)) != len(terms):
+            yield f'{name}: duplicate phrase in {labels}'
         for term in labels.split('/'):
             if not term or term.casefold() not in desc:
                 yield f'{name}: child phrase {term} missing from parent description'
@@ -91,7 +105,10 @@ def find(query, skills):
     hits = {}
     for name, directory in skills.items():
         body = (directory / 'SKILL.md').read_text(encoding='utf-8').split('---', 2)[2]
-        for labels, target in re.findall(r'\[([^\]\n]+)\]\((references/[^)]+\.md)\)', body):
+        paths = {p.relative_to(directory).as_posix(): p for p in children(directory)}
+        for labels, target in re.findall(r'\[([^\]\n]+)\]\(([^)]+\.md)\)', body):
+            if target not in paths:
+                continue
             labels = re.sub(r' \((Python|R)\)$', '', labels)
             for term in labels.casefold().split('/'):
                 if not term or term.endswith('.md'):
@@ -102,10 +119,7 @@ def find(query, skills):
                 if re.search(pattern, query):
                     key = (name, target)
                     hits[key] = max(hits.get(key, 0), 100 + len(term))
-        for path in (directory / 'references').rglob('*.md'):
-            if not path.resolve().is_relative_to(directory):
-                continue
-            target = path.relative_to(directory).as_posix()
+        for target, path in paths.items():
             text = path.read_text(encoding='utf-8').casefold()
             if query in target.casefold() or any(query in h for h in re.findall(r'^#+ .+$', text, re.M)):
                 hits.setdefault((name, target), 2)

@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: '代码审查/极简代码/内存泄漏 PR/diff bugs, edge cases, Karpathy minimal edits · 过度工程'
+description: '代码审查/极简代码/内存泄漏 PR/diff bugs, edge cases, Karpathy minimal edits · 过度工程/越界错误/useEffect'
 triggers:
 - review (my |the |this )?code
 - code review
@@ -13,7 +13,7 @@ license: CC-BY-NC-SA-4.0
 
 **适用范围** 资深工程师级代码审查与架构重构建议：针对代码可读性、边界异常处理、内存泄漏与安全漏洞提供落地改进方案。 适用场景与触发词：代码审查, code review, 代码异味排查, 架构设计评审, 潜在bug审查。
 
-细分任务按需选读（下文的适用条件优先）　[Karpathy/过度工程](references/karpathy-guidelines.md)
+细分任务按需选读（下文的适用条件优先）　[Karpathy/过度工程](references/karpathy-guidelines.md) · [越界错误/useEffect](checklist.md)
 
 Perform a technical code review focused on finding real bugs and issues. For minimal-diff, anti-overengineering discipline when writing or refactoring code, see [references/karpathy-guidelines.md](references/karpathy-guidelines.md).
 

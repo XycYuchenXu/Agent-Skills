@@ -1,13 +1,13 @@
 ---
 name: aer-replication
-description: 'AER复现包/计量复现 Assemble or audit AEA replication packages · 数据可用性声明'
+description: 'AER复现包/计量复现 Assemble or audit AEA replication packages · 数据可用性声明/openICPSR'
 license: CC-BY-NC-SA-4.0
 ---
 # AER Replication
 
 **适用范围** 可重复性 实证代码复现 计量复现检验
 
-细分任务按需选读（下文的适用条件优先）　[数据可用性声明](references/aea-package-checklist.md)
+细分任务按需选读（下文的适用条件优先）　[数据可用性声明/openICPSR](references/aea-package-checklist.md)
 
 ## Overview
 

@@ -1,6 +1,6 @@
 ---
 name: academic-writing-standards
-description: '论文润色/论文降重/改写边界 Manuscript drafting, tone, editing contract, academic writing · 编辑契约/最小改写'
+description: '论文润色/论文降重/改写边界 Manuscript drafting, tone, editing contract, academic writing · 编辑契约/最小改写/信息守恒/证据分级'
 allowed-tools: Read Write Edit Grep Glob Bash
 license: CC-BY-NC-SA-4.0
 ---
@@ -8,7 +8,7 @@ license: CC-BY-NC-SA-4.0
 
 **适用范围** 论文撰写 论文修改 文稿评价 论文润色 学术写作规范 批改论文 审阅文稿 措辞优化 降重改写 论文降重 论文评估 评审意见修改
 
-细分任务按需选读（下文的适用条件优先）　[编辑契约/最小改写](references/text-edit-contract.md)
+细分任务按需选读（下文的适用条件优先）　[编辑契约/最小改写/信息守恒/证据分级](references/text-edit-contract.md)
 
 General standards for academic and scientific prose. These rules apply to any output format (LaTeX, Markdown, Word, plain text) and concern wording, structure, and argumentation rather than source-specific mechanics.
 

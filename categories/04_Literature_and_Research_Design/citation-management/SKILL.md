@@ -1,6 +1,6 @@
 ---
 name: citation-management
-description: '参考文献/补全文献 Verify BibTeX, APA/IEEE/ACM/Nature citations · PubMed检索/谷歌学术'
+description: '参考文献/补全文献 Verify BibTeX, APA/IEEE/ACM/Nature citations · PubMed检索/谷歌学术/MeSH/PMID/PMCID/DataCite'
 allowed-tools: Read Write Edit Bash
 license: MIT License
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 **适用范围** 参考文献 引文格式 补全文献 整理文献 格式 文献引用
 
-细分任务按需选读（下文的适用条件优先）　[PubMed检索](references/pubmed_search.md) · [谷歌学术](references/google_scholar_search.md)
+细分任务按需选读（下文的适用条件优先）　[PubMed检索/MeSH](references/pubmed_search.md) · [谷歌学术](references/google_scholar_search.md) · [PMID/PMCID/DataCite](references/metadata_extraction.md)
 
 正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 

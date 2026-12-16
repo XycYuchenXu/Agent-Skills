@@ -1,6 +1,6 @@
 ---
 name: literature-review
-description: '文献综述/空白分析 Systematic multi-database review, synthesis · 数据库检索式'
+description: '文献综述/空白分析 Systematic multi-database review, synthesis · 数据库检索式/PICO'
 allowed-tools: Read Write Edit Bash
 license: MIT license
 metadata:
@@ -10,7 +10,7 @@ metadata:
 
 **适用范围** 系统性学术文献综述：跨多个核心数据库执行文献收集、证据综合、研究脉络梳理与空白分析。 适用场景与触发词：文献综述, 系统性文献回顾, 研究现状梳理, 文献脉络分析, 领域进展综述。
 
-细分任务按需选读（下文的适用条件优先）　[数据库检索式](references/database_strategies.md)
+细分任务按需选读（下文的适用条件优先）　[数据库检索式/PICO](references/database_strategies.md)
 
 ## Overview
 

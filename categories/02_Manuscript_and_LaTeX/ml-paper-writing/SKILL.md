@@ -1,6 +1,6 @@
 ---
 name: ml-paper-writing
-description: '顶会论文/消融实验 ML papers, baselines, NeurIPS/ICML/ICLR · 投稿清单'
+description: '顶会论文/消融实验 ML papers, baselines, NeurIPS/ICML/ICLR · 投稿清单/ACL/OpenReview/AAAI/EMNLP'
 version: 1.2.0
 author: Orchestra Research
 license: CC-BY-NC-SA-4.0
@@ -26,7 +26,7 @@ dependencies:
 
 **适用范围** 机器学习论文写作 顶会 消融实验设计
 
-细分任务按需选读（下文的适用条件优先）　[投稿清单](references/checklists.md)
+细分任务按需选读（下文的适用条件优先）　[投稿清单/ACL](references/checklists.md) · [OpenReview](references/reviewer-guidelines.md) · [AAAI/EMNLP](references/workflows-and-templates.md)
 
 Expert-level guidance for writing publication-ready papers targeting **NeurIPS, ICML, ICLR, ACL, AAAI, COLM**. This skill combines writing philosophy from top researchers (Nanda, Farquhar, Karpathy, Lipton, Steinhardt) with practical tools: LaTeX templates, citation verification APIs, and conference checklists.
 

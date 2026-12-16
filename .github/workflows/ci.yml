@@ -37,6 +37,7 @@ jobs:
           python scripts/rebuild_all_skills_and_index.py
           python scripts/verify_skills.py
           python scripts/discovery.py
+          python scripts/child_topics.py
           git diff --exit-code -- docs/SKILLS_INDEX.md
       - name: license & privacy gates
         run: |

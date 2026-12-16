@@ -1,6 +1,6 @@
 ---
 name: statsmodels
-description: '统计建模/回归诊断 OLS, GLM, mixed effects, ARIMA/VAR in Python · Logit/Probit/异方差/VIF'
+description: '统计建模/回归诊断 OLS, GLM, mixed effects, ARIMA/VAR in Python · Logit/Probit/异方差/VIF/HAC/SARIMAX/AIC/GLS/WLS'
 license: BSD-3-Clause license
 metadata:
   skill-author: K-Dense Inc.
@@ -9,7 +9,7 @@ metadata:
 
 **适用范围** 经典统计与计量经济学推断建模：提供详尽的 OLS 回归诊断、GLM 广义线性模型、ARIMA 时间序列分析与参数检验表。 适用场景与触发词：statsmodels, 经典统计建模, ols线性回归, 计量经济学回归, 时间序列arima, 回归诊断。
 
-细分任务按需选读（下文的适用条件优先）　[Logit/Probit](references/discrete_choice.md) · [异方差/VIF](references/stats_diagnostics.md)
+细分任务按需选读（下文的适用条件优先）　[Logit/Probit](references/discrete_choice.md) · [异方差/VIF/HAC](references/stats_diagnostics.md) · [SARIMAX/AIC](references/time_series.md) · [GLS/WLS](references/linear_models.md)
 
 ## Overview
 
