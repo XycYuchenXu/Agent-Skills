@@ -1,11 +1,14 @@
 ---
 name: latex-source-editing
-description: 'LaTeX .tex editing, debugging, math notation/writing, booktabs tables. LaTeX排版/公式表格'
-description_zh: 排版 修改 编写 报错 编译错误 交叉引用 论文排版 宏包
+description: 'LaTeX排版/编译错误/交叉引用/公式表格 .tex debugging, math, booktabs · 数学符号/向量粗体/三线表'
 allowed-tools: Read Write Edit Grep Glob Bash
 license: CC-BY-NC-SA-4.0
 ---
 # LaTeX Source Editing
+
+**适用范围** 排版 修改 编写 报错 编译错误 交叉引用 论文排版 宏包
+
+细分任务按需选读（下文的适用条件优先）　[数学符号/向量粗体](references/math-notation-standards.md) · [三线表](references/table-formatting.md)
 
 Mechanics for editing `.tex` source files. This skill covers source-level discipline that does not belong to content standards (math or prose) but to the LaTeX format itself.
 

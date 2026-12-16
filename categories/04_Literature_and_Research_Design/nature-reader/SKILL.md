@@ -1,12 +1,17 @@
 ---
 name: nature-reader
-description: 'Source-grounded bilingual (CN-EN) deep reading of scientific papers. 双语论文精读'
-description_zh: 双语论文精读 论文对照阅读               全文翻译、中英文对照、论文精读
+description: '双语论文精读/全文翻译 Source-grounded bilingual paper reading · 图表裁切/公式转录'
 metadata:
   version: 2.1.1
   author: Community contribution, refactored into static/dynamic layers
 ---
 # Full-Paper Markdown Reader — Router
+
+**适用范围** 双语论文精读 论文对照阅读               全文翻译、中英文对照、论文精读
+
+细分任务按需选读（下文的适用条件优先）　[图表裁切](references/figure-extraction.md) · [公式转录](references/equation-handling.md)
+
+正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 
 ## Routing protocol
 

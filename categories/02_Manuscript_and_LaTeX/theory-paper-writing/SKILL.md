@@ -1,7 +1,6 @@
 ---
 name: theory-paper-writing
-description: 'Theoretical ML/Stats papers (COLT/Annals): def-thm pipelines, bounds. 理论论文'
-description_zh: 理论论文写作 理论推导 泛化误差界 收敛性证明 样本复杂度 极小极大下界
+description: '理论论文/样本复杂度/收敛性 ML/stats theorems, bounds, COLT/Annals · 泛化误差界/极小极大下界'
 tags:
 - Theoretical CS
 - Machine Learning Theory
@@ -14,6 +13,8 @@ version: 1.0.0
 license: CC-BY-NC-SA-4.0
 ---
 # Theoretical ML & Computer Science Paper Writing Guide (COLT / ALT / STOC)
+
+**适用范围** 理论论文写作 理论推导 泛化误差界 收敛性证明 样本复杂度 极小极大下界
 
 Structural blueprint and mathematical rigor standards for papers in learning theory and theoretical computer science.
 

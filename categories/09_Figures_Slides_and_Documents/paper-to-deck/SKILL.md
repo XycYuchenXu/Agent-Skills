@@ -1,10 +1,13 @@
 ---
 name: paper-to-deck
-description: 'Turn a scientific paper or notes into an editable Chinese seminar PPTX. 论文转组会PPT'
-description_zh: 论文→中文组会 deck 管线：论文类型识别、弧线、术语账本、成稿审计。触发词：论文转PPT, 组会PPT, 文献汇报.
+description: '论文转组会PPT/术语账本 Paper or notes to editable Chinese seminar slides · 组会原图提取'
 license: MIT
 ---
 # Paper-to-PPTX — Router
+
+**适用范围** 论文→中文组会 deck 管线：论文类型识别、弧线、术语账本、成稿审计。触发词：论文转PPT, 组会PPT, 文献汇报.
+
+细分任务按需选读（下文的适用条件优先）　[组会原图提取](references/figure-assets.md)
 
 ## Routing protocol
 

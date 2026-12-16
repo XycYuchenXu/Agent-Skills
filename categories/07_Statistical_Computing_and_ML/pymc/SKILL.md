@@ -1,12 +1,17 @@
 ---
 name: pymc
-description: 'Bayesian modeling with PyMC: hierarchical models, NUTS MCMC, VI, LOO/WAIC. 贝叶斯建模'
-description_zh: 现代贝叶斯统计建模与概率编程：构建层次贝叶斯模型、执行 NUTS MCMC 采样与模型比较 (WAIC/LOO)。 适用场景与触发词：pymc, 贝叶斯建模, mcmc采样, 层次模型, 概率编程, 后验分布分析。
+description: '贝叶斯建模/后验分布 Hierarchical models, NUTS MCMC, VI, LOO/WAIC · 采样发散/R-hat/先验分布'
 license: Apache License, Version 2.0
 metadata:
   skill-author: K-Dense Inc.
 ---
 # PyMC Bayesian Modeling
+
+**适用范围** 现代贝叶斯统计建模与概率编程：构建层次贝叶斯模型、执行 NUTS MCMC 采样与模型比较 (WAIC/LOO)。 适用场景与触发词：pymc, 贝叶斯建模, mcmc采样, 层次模型, 概率编程, 后验分布分析。
+
+细分任务按需选读（下文的适用条件优先）　[采样发散/R-hat](references/sampling_inference.md) · [先验分布](references/distributions.md)
+
+正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 
 ## Overview
 

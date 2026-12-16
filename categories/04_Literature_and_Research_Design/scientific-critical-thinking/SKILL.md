@@ -1,13 +1,16 @@
 ---
 name: scientific-critical-thinking
-description: 'Audit experimental validity, confounders, bias, competing hypotheses. 批判性思维/假说'
-description_zh: 批判性思维 科学质疑 论证严谨性 实验设计把关 识别偏倚
+description: '批判性思维/识别偏倚/假说 Audit validity, confounders, competing hypotheses · 逻辑谬误/证据等级'
 allowed-tools: Read Write Edit Bash
 license: MIT license
 metadata:
   skill-author: K-Dense Inc.
 ---
 # Scientific Critical Thinking
+
+**适用范围** 批判性思维 科学质疑 论证严谨性 实验设计把关 识别偏倚
+
+细分任务按需选读（下文的适用条件优先）　[逻辑谬误](references/logical_fallacies.md) · [证据等级](references/evidence_hierarchy.md)
 
 ## Overview
 

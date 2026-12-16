@@ -1,12 +1,15 @@
 ---
 name: plot-specs
-description: 'Publication figure specs: journal widths, DPI/vector, colorblind palettes. 期刊配图规范'
-description_zh: 期刊配图规格、配色、字号、多面板、绘图库配方。触发词：科学可视化, 论文配图, 统计图表, 多面板.
+description: '期刊配图规范/字号 Figure widths, DPI, vector, colorblind palettes · 色盲友好配色/Matplotlib'
 license: MIT
 metadata:
   skill-author: K-Dense Inc.
 ---
 # Scientific Visualization
+
+**适用范围** 期刊配图规格、配色、字号、多面板、绘图库配方。触发词：科学可视化, 论文配图, 统计图表, 多面板.
+
+细分任务按需选读（下文的适用条件优先）　[色盲友好配色](references/color_palettes.md) · [Matplotlib](references/matplotlib_examples.md)
 
 ## Overview
 

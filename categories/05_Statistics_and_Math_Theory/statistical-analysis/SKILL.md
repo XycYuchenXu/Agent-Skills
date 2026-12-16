@@ -1,12 +1,15 @@
 ---
 name: statistical-analysis
-description: 'Test selection, assumption checks, power, effect sizes, APA reporting. 假设检验/统计报告'
-description_zh: 向导式统计检验方法选择与规范报告：针对数据分布特征选择正确检验方法，并生成符合 APA 标准的报告。 适用场景与触发词：统计检验选型, 假设检验指南, 差异显著性检验, apa统计报告, 统计选型建议。
+description: '假设检验/数据分布/统计报告 Test choice, power, effect size, APA · 功效分析/样本量/方差齐性'
 license: MIT license
 metadata:
   skill-author: K-Dense Inc.
 ---
 # Statistical Analysis
+
+**适用范围** 向导式统计检验方法选择与规范报告：针对数据分布特征选择正确检验方法，并生成符合 APA 标准的报告。 适用场景与触发词：统计检验选型, 假设检验指南, 差异显著性检验, apa统计报告, 统计选型建议。
+
+细分任务按需选读（下文的适用条件优先）　[功效分析/样本量](references/effect_sizes_and_power.md) · [方差齐性](references/assumptions_and_diagnostics.md)
 
 ## Overview
 

@@ -97,7 +97,7 @@ def main():
         raise SystemExit("Strict verification requires PyYAML")
     skills = sources()
     errors = [f"Unexpected pool entry: {n}" for n in conflicts(skills)]
-    budget = 0
+    budget = characters = metadata = 0
     for name, directory in skills.items():
         link = POOL / name
         if not link.is_symlink() or os.path.realpath(link) != str(directory):
@@ -123,6 +123,14 @@ def main():
             errors.append(f"{name}: expected single-line description of 1–250 characters")
         else:
             budget += len((name + desc).encode())
+            characters += len(name + desc)
+            metadata += len(text.split("---", 2)[1].encode())
+    # Local regression bounds, not client context limits.
+    for label, value, limit in (("directory bytes", budget, int(os.getenv("SKILL_DIRECTORY_BYTES", "10240"))),
+                                ("directory characters", characters, 8000),
+                                ("frontmatter bytes", metadata, 22528)):
+        if value > limit:
+            errors.append(f"{label}: {value} exceeds {limit}")
     if errors:
         if "--fix-hint" in sys.argv:
             print("Inspect source YAML, duplicate names and pool targets before rebuilding.")
@@ -130,7 +138,7 @@ def main():
     collisions = normalize().intersection(skills)
     if collisions:
         print("Warning: native names also present:", sorted(collisions))
-    print(f"Verified {len(skills)} source entries and links. Directory fields: {budget} bytes.")
+    print(f"Verified {len(skills)} source entries and links. Directory fields: {budget} bytes, {characters} characters. Frontmatter: {metadata} bytes.")
 
 
 if __name__ == "__main__":

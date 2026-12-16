@@ -1,10 +1,13 @@
 ---
 name: ai-visual-assets
-description: 'Non-data scientific illustrations, concept schematics, style locks. AI科研示意图'
-description_zh: 生成 示意图 概念图 配图
+description: '科研示意图/概念图 Scientific concept schematics, non-data illustrations, style locks · 海报视觉元素'
 license: CC-BY-NC-SA-4.0
 ---
 # AI 视觉素材
+
+**适用范围** 生成 示意图 概念图 配图
+
+细分任务按需选读（下文的适用条件优先）　[海报视觉元素](references/legacy-workflows.md)
 
 对象是**一张被生成出来的视觉素材**（示意图、概念图、流程插画、抽象背景），不是数据图。
 数据图归 `plot-specs`（绘图规格）与 `figure-pipeline`（成图管线），排版归 `latex-posters` / `talk-decks`。

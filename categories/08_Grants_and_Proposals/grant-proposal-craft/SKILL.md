@@ -1,10 +1,13 @@
 ---
 name: grant-proposal-craft
-description: 'Universal grant/talent craft & router: triage, rubric, locators, narrative. 申报书通用工序'
-description_zh: 基金与人才类项目申报书通用工序与类型路由：申报前判断与赛道布局、评分表反推、三层读者与阅读成本、主张溯源与不自评、摘要结构、成果叙事、未来工作与会评答辩门禁。
+description: '申报书通用工序/评分表 Grant triage, locators, rubric, evidence, narrative · 模板映射/大纲冻结'
 license: CC-BY-NC-SA-4.0
 ---
 # 申报书通用工序与类型路由（Grant Proposal Craft）
+
+**适用范围** 基金与人才类项目申报书通用工序与类型路由：申报前判断与赛道布局、评分表反推、三层读者与阅读成本、主张溯源与不自评、摘要结构、成果叙事、未来工作与会评答辩门禁。
+
+细分任务按需选读（下文的适用条件优先）　[模板映射/大纲冻结](references/template-map.md)
 
 > **这是所有项目类、人才类、重点研发与开题报告共享的 Layer-1 基础工序。**
 > 类型/机构特有的提纲、分值、字段与材料清单，由下方 Layer-2 类型档案各自持有；各章节深度写作与绘图由 Layer-3 算子执行。

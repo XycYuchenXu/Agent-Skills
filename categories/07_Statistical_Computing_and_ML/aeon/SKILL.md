@@ -1,12 +1,15 @@
 ---
 name: aeon
-description: 'Time series ML with aeon: classification, regression, clustering, anomaly. 时序机器学习'
-description_zh: 时间序列机器学习与深度学习工具箱：专为时间序列分类、聚类、异常检测及早熟预测算法实现而设计。 适用场景与触发词：aeon, 时间序列机器学习, 时序分类, 时序聚类, 序列异常检测。
+description: '时序机器学习/异常检测 Time series classification, regression, clustering · DTW/时序分割/相似序列搜索/时间序列预测'
 license: BSD-3-Clause license
 metadata:
   skill-author: K-Dense Inc.
 ---
 # Aeon Time Series Machine Learning
+
+**适用范围** 时间序列机器学习与深度学习工具箱：专为时间序列分类、聚类、异常检测及早熟预测算法实现而设计。 适用场景与触发词：aeon, 时间序列机器学习, 时序分类, 时序聚类, 序列异常检测。
+
+细分任务按需选读（下文的适用条件优先）　[DTW](references/distances.md) · [时序分割](references/segmentation.md) · [相似序列搜索](references/similarity_search.md) · [时间序列预测](references/forecasting.md)
 
 ## Overview
 

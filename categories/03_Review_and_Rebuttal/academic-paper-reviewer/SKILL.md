@@ -1,7 +1,6 @@
 ---
 name: academic-paper-reviewer
-description: 'Adversarial/objective project & draft review + journal panel simulation. 论文审稿/科研推进'
-description_zh: 主稿能影响项目推进时，主 Agent 选择对抗评审或客观评审，核实并筛选影响下一步的意见。正式同行评审可模拟主编、三位领域审稿人和魔鬼代言人，形成编辑决定与修改路线图。评审标准与严重程度沿用 peer-review。
+description: '科研推进/论文审稿/魔鬼代言人 Adversarial/objective review, panel simulation · 复审/审稿校准/Sprint Contract'
 metadata:
   version: 1.10.1
   last_updated: '2026-12-14'
@@ -15,6 +14,12 @@ metadata:
 license: CC-BY-NC-SA-4.0
 ---
 # Academic Paper Reviewer
+
+**适用范围** 主稿能影响项目推进时，主 Agent 选择对抗评审或客观评审，核实并筛选影响下一步的意见。正式同行评审可模拟主编、三位领域审稿人和魔鬼代言人，形成编辑决定与修改路线图。评审标准与严重程度沿用 peer-review。
+
+细分任务按需选读（下文的适用条件优先）　[复审](references/re_review_mode_protocol.md) · [审稿校准](references/calibration_mode_protocol.md) · [Sprint Contract](references/sprint_contract_protocol.md)
+
+正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 
 ## Development review (optional)
 

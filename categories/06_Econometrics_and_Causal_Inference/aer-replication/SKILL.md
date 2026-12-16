@@ -1,10 +1,13 @@
 ---
 name: aer-replication
-description: 'Assemble/audit empirical replication packages under AEA/AER policy. AER复现包'
-description_zh: 可重复性 实证代码复现 计量复现检验
+description: 'AER复现包/计量复现 Assemble or audit AEA replication packages · 数据可用性声明'
 license: CC-BY-NC-SA-4.0
 ---
 # AER Replication
+
+**适用范围** 可重复性 实证代码复现 计量复现检验
+
+细分任务按需选读（下文的适用条件优先）　[数据可用性声明](references/aea-package-checklist.md)
 
 ## Overview
 

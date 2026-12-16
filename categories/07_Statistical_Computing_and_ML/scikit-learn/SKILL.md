@@ -1,12 +1,15 @@
 ---
 name: scikit-learn
-description: 'Classical ML in Python: pipelines, CV, clustering, PCA, tuning. 经典机器学习'
-description_zh: Python 经典机器学习核心算法库：监督与无监督学习、分类、回归、聚类、交叉验证及特征降维流水线。 适用场景与触发词：scikit-learn, 机器学习基础库, 随机森林, 交叉验证, 特征工程管道, 聚类回归。
+description: '经典机器学习/交叉验证 Python pipelines, CV, clustering, PCA, tuning · 标准化/独热编码/随机森林/SVM/KMeans/DBSCAN'
 license: BSD-3-Clause license
 metadata:
   skill-author: K-Dense Inc.
 ---
 # Scikit-learn
+
+**适用范围** Python 经典机器学习核心算法库：监督与无监督学习、分类、回归、聚类、交叉验证及特征降维流水线。 适用场景与触发词：scikit-learn, 机器学习基础库, 随机森林, 交叉验证, 特征工程管道, 聚类回归。
+
+细分任务按需选读（下文的适用条件优先）　[标准化/独热编码](references/preprocessing.md) · [随机森林/SVM](references/supervised_learning.md) · [KMeans/DBSCAN](references/unsupervised_learning.md)
 
 ## Overview
 

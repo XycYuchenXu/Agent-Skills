@@ -1,10 +1,13 @@
 ---
 name: proof-architect
-description: 'Math proofs & derivations: lemma DAG, theorem proofs, step-by-step algebra. 数学证明/推导'
-description_zh: 证明结构规划 引理分解 定理证明架构
+description: '数学证明/引理分解/推导 Proof DAG, theorems, stepwise algebra · 逐步代数'
 license: CC-BY-NC-SA-4.0
 ---
 # Proof Architect
+
+**适用范围** 证明结构规划 引理分解 定理证明架构
+
+细分任务按需选读（下文的适用条件优先）　[逐步代数](references/formula-derivation.md)
 
 **Structured methodology for constructing and verifying mathematical proofs in statistical research**
 

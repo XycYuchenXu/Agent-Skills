@@ -1,13 +1,16 @@
 ---
 name: peer-review
-description: 'Structured referee reports with CRITICAL/MAJOR/MINOR taxonomy. 同行评议/审稿意见'
-description_zh: 同行评议与稿件系统评审：依据 CONSORT/STROBE 等学术标准，对论文方法学、统计有效性与证据链条进行严格评估。 适用场景与触发词：同行评议, 论文审稿, 稿件评审, 审稿意见, 方法学评估, CONSORT, STROBE。
+description: '同行评议/审稿意见 Referee reports, CONSORT/STROBE, major/minor · 报告评审/PRISMA'
 allowed-tools: Read Write Edit Bash
 license: MIT license
 metadata:
   skill-author: K-Dense Inc.
 ---
 # Scientific Critical Evaluation and Peer Review
+
+**适用范围** 同行评议与稿件系统评审：依据 CONSORT/STROBE 等学术标准，对论文方法学、统计有效性与证据链条进行严格评估。 适用场景与触发词：同行评议, 论文审稿, 稿件评审, 审稿意见, 方法学评估, CONSORT, STROBE。
+
+细分任务按需选读（下文的适用条件优先）　[报告评审](references/presentation-review.md) · [PRISMA](references/reporting_standards.md)
 
 ## Overview
 

@@ -1,10 +1,13 @@
 ---
 name: intro-drafter
-description: 'Draft or restructure paper Introductions via 6-paragraph arc. 引言撰写'
-description_zh: 引言撰写 引言架构 论文第一节起草 导师级引言指导
+description: '引言撰写/论文第一节 Draft or restructure introductions, six paragraphs · 引言范例/贡献段/贯穿示例'
 license: CC-BY-NC-SA-4.0
 ---
 # Introduction Drafter
+
+**适用范围** 引言撰写 引言架构 论文第一节起草 导师级引言指导
+
+细分任务按需选读（下文的适用条件优先）　[引言范例](references/worked-examples.md) · [贡献段](references/contribution-patterns.md) · [贯穿示例](references/running-example.md)
 
 ## Overview
 

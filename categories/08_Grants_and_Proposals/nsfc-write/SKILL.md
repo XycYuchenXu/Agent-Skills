@@ -1,11 +1,16 @@
 ---
 name: nsfc-write
-description: 'NSFC project grants (青年/面上/重点): outline, compliance, all sections & figures. 国自然标书'
-description_zh: 国家自然科学基金项目类档案（青年/面上/重点/区域联合）：官方提纲结构约束、合规与限项核查、写作范式及专项章节路由。
+description: '国自然标书/限项/青年/面上/重点 NSFC grant outline, sections, figures · 立项依据/关键科学问题/技术路线/创新点/技术路线图'
 version: 0.1.0
 license: CC-BY-NC-SA-4.0
 ---
 # NSFC 申请书撰写指南
+
+**适用范围** 国家自然科学基金项目类档案（青年/面上/重点/区域联合）：官方提纲结构约束、合规与限项核查、写作范式及专项章节路由。
+
+细分任务按需选读（下文的适用条件优先）　[立项依据](references/fund-background-writer/guide.md) · [关键科学问题](references/fund-research-content-writer/guide.md) · [技术路线](references/fund-technical-route-writer/guide.md) · [创新点](references/fund-technical-route-writer/knowledge_base/innovation_patterns.md) · [技术路线图](references/nsfc-figure/guide.md) · [限项](references/policy-and-compliance.md)
+
+正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 
 ## 专项 Skill 路由
 

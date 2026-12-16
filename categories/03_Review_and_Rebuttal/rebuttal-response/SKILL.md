@@ -1,10 +1,15 @@
 ---
 name: rebuttal-response
-description: 'Rebuttal strategy, point-by-point response letters, resubmission audit. 审稿回复/返修'
-description_zh: 分析、起草、修改或审计科学同行评审回复信与逐条答辩：审稿意见、回复信、rebuttal、修改说明、引用的稿件改动，以及回复必须与稿件一致的情形。附带分诊与立场、回复模式、最终审计参考。触发词：审稿意见回复, 逐条答辩, rebuttal, 回复审稿人, 修改说明, 返修信, 审稿回复一致性.
+description: '审稿回复/修改说明/返修 Rebuttal strategy, letters, resubmission audit · 审稿人心态/意见分类'
 license: CC-BY-NC-SA-4.0
 ---
 # Revise Reviewer Responses
+
+**适用范围** 分析、起草、修改或审计科学同行评审回复信与逐条答辩：审稿意见、回复信、rebuttal、修改说明、引用的稿件改动，以及回复必须与稿件一致的情形。附带分诊与立场、回复模式、最终审计参考。触发词：审稿意见回复, 逐条答辩, rebuttal, 回复审稿人, 修改说明, 返修信, 审稿回复一致性.
+
+细分任务按需选读（下文的适用条件优先）　[审稿人心态](references/rebuttal-guidance/references/mindset-library.md) · [意见分类](references/rebuttal-guidance/references/concern-classification.md)
+
+正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 
 Build reviewer replies for a busy reader. Begin every formal response with a brief expression of thanks to the reviewer. Then make every answer immediately traceable to the reviewer's exact concern: lead with what was done and found, state what it means, and identify where the manuscript changed. Do not make the reviewer infer the mapping, search across paragraphs, or read defensive prose after the answer is already clear.
 

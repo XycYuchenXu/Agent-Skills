@@ -1,10 +1,13 @@
 ---
 name: statistical-methodology-study
-description: 'Statistical methodology (DGP/estimands/asymptotics) + Monte Carlo benchmarks. 统计方法/仿真'
-description_zh: 统计方法论全流程研究：问题形式化（DGP/目标参数）、估计量与算法设计、渐近理论分析（一致性/渐近正态/极小极大）及结果链条校验。
+description: '统计方法/仿真/渐近正态 DGP, estimands, asymptotics, Monte Carlo benchmarks · 仿真结果核验'
 license: CC-BY-NC-SA-4.0
 ---
 # Statistical Methodology Study
+
+**适用范围** 统计方法论全流程研究：问题形式化（DGP/目标参数）、估计量与算法设计、渐近理论分析（一致性/渐近正态/极小极大）及结果链条校验。
+
+细分任务按需选读（下文的适用条件优先）　[仿真结果核验](references/result-validation.md)
 
 Unified router for the four theoretical and methodological stages of a statistical research project, sharing one `topic_id: TXX` handoff schema (`progress/<TOPIC_ID>/step0..step6` and `experiments/<TOPIC_ID>/`).
 

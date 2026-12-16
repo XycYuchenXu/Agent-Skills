@@ -1,10 +1,15 @@
 ---
 name: paper-spine
-description: 'Evidence-bound papers: thesis spine tethered to verified files/runs. 论文骨架'
-description_zh: 论文骨架 证据锚定 论文立论基石 严密论文架构
+description: '论文骨架/证据锚定 Ground thesis in verified files and runs · 范文风格学习/转投/证据台账/图文映射/译稿交付'
 license: CC-BY-NC-SA-4.0
 ---
 # PaperSpine Orchestrator
+
+**适用范围** 论文骨架 证据锚定 论文立论基石 严密论文架构
+
+细分任务按需选读（下文的适用条件优先）　[范文风格学习](references/style-learning-workflow.md) · [转投](references/journal-transfer.md) · [证据台账](references/scientific-evidence-ledger.md) · [图文映射](references/figure-reference-mapping.md) · [译稿交付](references/translation-package.md)
+
+正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 
 A read-only explanation, audit or plan ends with the requested result. Updates, launch and configuration below apply to paper production, not Skill inspection or plans.
 

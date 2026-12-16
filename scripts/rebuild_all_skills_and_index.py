@@ -12,84 +12,17 @@ import sys
 sys.dont_write_bytecode = True
 from normalize_discovery import POOL, sources, target, conflicts
 
-try:
-    import yaml
-except ImportError:
-    yaml = None
-
+import yaml
+from discovery import scope
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATEGORIES_DIR = os.path.join(BASE_DIR, 'categories')
-META_DIR = os.path.join(BASE_DIR, 'meta')
-ALL_SKILLS_DIR = os.path.join(BASE_DIR, 'all_skills')
-
-
-def _frontmatter_text(path):
-    """返回 SKILL.md 的 frontmatter 文本（不含 --- 分隔行），失败返回 None。"""
-    try:
-        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
-            text = f.read()
-    except OSError:
-        return None
-    lines = text.split('\n')
-    if not lines or lines[0].strip() != '---':
-        return None
-    for i in range(1, len(lines)):
-        if lines[i].strip() == '---':
-            return '\n'.join(lines[1:i])
-    return None
-
-
-def _scalar_from_naive_scan(path):
-    """退回旧版逐行扫描逻辑（仅当 YAML 不可用时使用）。
-
-    保持与旧实现相同的优先级：description_zh 优先于 description。
-    该方式对多行双引号标量会截断，因此仅作降级兜底。
-    """
-    try:
-        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
-            content = f.read()
-    except OSError:
-        return None
-    desc = None
-    for line in content.split('\n'):
-        if line.startswith('description_zh:'):
-            return line.replace('description_zh:', '').strip().strip('"').strip("'")
-        if line.startswith('description:') and desc is None:
-            desc = line.replace('description:', '').strip().strip('"').strip("'")
-    return desc
 
 
 def read_skill_description(skill_md):
-    """提取用于索引展示的描述文本。
-
-    优先级与历史行为一致：description_zh 存在则优先，
-    否则用 description；两者都没有时返回 "No description"。
-
-    改用真正的 YAML 解析，以正确处理多行双引号标量、块标量（| 与 >）
-    以及内部转义，避免旧版逐行扫描造成的截断。
-    """
-    if not os.path.exists(skill_md):
-        return "No description"
-
-    fm = _frontmatter_text(skill_md)
-    if fm is None:
-        return _scalar_from_naive_scan(skill_md) or "No description"
-
-    if yaml is not None:
-        try:
-            data = yaml.safe_load(fm)
-        except Exception:
-            # frontmatter 无法解析时退回扫描，保证索引仍能生成
-            data = None
-        if isinstance(data, dict):
-            for key in ('description_zh', 'description'):
-                value = data.get(key)
-                if isinstance(value, str) and value.strip():
-                    return ' '.join(value.split())
-            return "No description"
-
-    return _scalar_from_naive_scan(skill_md) or "No description"
+    _, header, body = skill_md.read_text(encoding='utf-8').split('---', 2)
+    data = yaml.safe_load(header)
+    detail = scope(body) or data.get('description_zh', '')
+    return ' · '.join(' '.join(value.split()) for value in (data['description'], detail) if value)
 
 
 def main():
@@ -142,8 +75,8 @@ def main():
             f.write("| 技能名称 | 功能与触发范围描述 |\n")
             f.write("|---|---|\n")
             for s, desc in skills:
-                clean_desc = desc.replace('|', '\\|')[:140]
-                f.write(f"| **`{s}`** | {clean_desc}... |\n")
+                clean_desc = desc.replace('|', '\\|')
+                f.write(f"| **`{s}`** | {clean_desc} |\n")
             f.write("\n")
 
         if meta_skills:
@@ -152,8 +85,8 @@ def main():
             f.write("| 技能名称 | 功能与触发范围描述 |\n")
             f.write("|---|---|\n")
             for s, desc in meta_skills:
-                clean_desc = desc.replace('|', '\\|')[:140]
-                f.write(f"| **`{s}`** | {clean_desc}... |\n")
+                clean_desc = desc.replace('|', '\\|')
+                f.write(f"| **`{s}`** | {clean_desc} |\n")
             f.write("\n")
 
     print(f"SKILLS_INDEX.md generated successfully at {index_path}.")

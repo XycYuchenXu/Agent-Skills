@@ -1,7 +1,6 @@
 ---
 name: claim-calibration
-description: 'Calibrate claim strength to evidence: hedging, verb ladder, scope. 主张强度/防夸大'
-description_zh: 让主张强度等于证据强度：hedge 只留一层、过度声称集合（first / SOTA / solve / comprehensive / extensive）、强中弱动词阶梯、范围限定与局限落点、归属与作者判断之别、对先前工作的公道，以及材料稀薄时报告而非补写。目标是"证据允许的最强"，不是更强也不是更弱。触发词：主张强度, 过度声称, 说得太满, 说得太怂, hedge 叠加, 限定词, 适用范围, 局限, 归属, 研究表明, ...
+description: '主张强度/说得太满/防夸大/过度声称 Claim strength, verb ladder, hedging, evidence · 说得太怂/限定词/动词阶梯'
 license: MIT
 tags:
 - TextEditing
@@ -11,6 +10,8 @@ tags:
 - AntiAI
 ---
 # claim-calibration — 主张与证据的关系
+
+**适用范围** 让主张强度等于证据强度：hedge 只留一层、过度声称集合（first / SOTA / solve / comprehensive / extensive）、强中弱动词阶梯、范围限定与局限落点、归属与作者判断之别、对先前工作的公道，以及材料稀薄时报告而非补写。目标是"证据允许的最强"，不是更强也不是更弱。触发词：主张强度, 过度声称, 说得太满, 说得太怂, hedge 叠加, 限定词, 适用范围, 局限, 归属, 研究表明, ...
 
 本技能只看一件事：这句话的强度，文内给出的证据撑不撑得住。撑不住要降，撑得住却被削弱要升；升降都必须指得出文内依据。
 

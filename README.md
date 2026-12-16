@@ -9,7 +9,7 @@
 [![Categories](https://img.shields.io/badge/categories-10%2Bmeta-7c5cff?style=flat-square)](#categories)
 [![Verified](https://img.shields.io/badge/frontmatter-63%2F63%20passing-2ecc71?style=flat-square)](#verify)
 [![Mounts](https://img.shields.io/badge/mount_points-6-ff9f43?style=flat-square)](#mounts)
-[![Metadata](https://img.shields.io/badge/metadata-~6.6%20KB-e67e22?style=flat-square)](#why)
+[![Metadata](https://img.shields.io/badge/metadata-~8.3%20KiB-e67e22?style=flat-square)](#why)
 [![Python](https://img.shields.io/badge/python-3.9%E2%80%943.13-3776ab?style=flat-square&logo=python&logoColor=white)](#quickstart)
 [![License](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-published-2ea44f?style=flat-square)](#readiness)
@@ -36,19 +36,7 @@
 文本 → 稿件与 LaTeX → 审稿与回复 → 文献与研究设计 → 统计与数学理论 → 计量因果推断 →
 统计计算与机器学习 → 基金申报 → 交付件与视觉产物 → 代码与工作流纪律，外加专用于治理技能库自身文档的独立元技能。
 
-本库的 `name` + `description` 合计约 6.6 KB（客户端目录开销的主体），全量加载不会触发主流客户端的目录预算截断。
-
-<details>
-<summary><b>更细的预算口径</b>（点击展开）</summary>
-
-| 口径 | 实测 |
-|---|---|
-| `name` + `description` 文本 | ≈ 6.6 KB（客户端目录开销的主体） |
-| 完整 frontmatter（含 `license` / `tags` / `allowed-tools` / `description_zh`） | ≈ 30.2 KB |
-| 技能正文（63 个 `SKILL.md`） | ≈ 0.72 MB，全部按需加载、不进目录 |
-
-目录字段与命中后的读取成本分别计算。实际加载情况按客户端核对。
-</details>
+63 个技能的 `name` 与双语 `description` 合计 **8,481 字节**（约 8.3 KiB）。完整说明放在各技能正文开头，详细资料按任务读取。查看[发现机制、预算及验收方法](docs/DISCOVERY.md)与[完整技能索引](docs/SKILLS_INDEX.md)。实际可见范围还取决于客户端、路径和其他插件。
 
 ## <a id="quickstart"></a>🚀 快速开始
 
@@ -79,7 +67,7 @@ python scripts/link_all_agents.py --target shared
 
 以上命令适用于支持目录软链的 macOS / Linux 环境。`shared` 挂到 `~/.agents/skills`，供 Codex 等读取；全局协议单独选装，先阅读 [模板](templates/AGENTS.md) 和 [规则说明](docs/GLOBAL-RULES.md)，按需运行 `python scripts/link_global_rules.py --dry-run`。
 
-- Python 3.9+，严格校验依赖 `PyYAML`；挂载只创建**软链**，不复制内容，删除软链即可卸载。
+- Python 3.9+，索引生成和严格校验依赖 `PyYAML`；挂载只创建**软链**，不复制内容，删除软链即可卸载。
 - 保留 `all_skills/.system/` 及未知条目，禁止清空目录。
 
 </details>
@@ -259,12 +247,13 @@ categories/07_Statistical_Computing_and_ML/statsmodels/
 
 ## <a id="verify"></a>🔍 校验与维护（可选 · 仓库维护者用）
 
-日常仅修改技能内容时，只需保证 YAML frontmatter 与资源链接有效；云端 CI 每次 `push` 仅运行单机轻量检查（`verify_skills.py` + `audit.py --check` + `prepublish_scan.py --check`），文档与索引漂移为非阻塞提示，脚本单测仅在改动 `scripts/`、`tests/` 或 `templates/` 时触发。
+云端 CI 检查发现词例、预算、参考路径、技能索引新鲜度、许可与发布风险。其他文档检查为非阻塞提示，脚本单测仅在改动 `scripts/`、`tests/` 或 `templates/` 时触发。
 
 完整维护命令（详细参数见 [scripts/README.md](scripts/README.md)）：
 
 ```bash
 python3 scripts/rebuild_all_skills_and_index.py   # 增删技能后重建软链池与索引
+python3 scripts/discovery.py                     # 词例与参考目录
 python3 scripts/verify_skills.py                  # 必须 63/63 通过
 python3 scripts/audit.py                          # 许可摘要；--json/--markdown 出产物，--check 做门禁
 python3 scripts/check_docs.py                     # 锚点、相对链接、表格、计数

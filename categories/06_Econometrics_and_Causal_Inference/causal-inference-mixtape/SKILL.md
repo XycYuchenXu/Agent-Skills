@@ -1,11 +1,16 @@
 ---
 name: causal-inference-mixtape
-description: 'Causal inference router: DAG, matching, DID, event studies, IV, panel, RDD, SCM. 因果推断'
-description_zh: 因果推断 潜在结果框架 因果图 混杂控制
+description: '因果推断/潜在结果 DAG, matching, DID, event study, panel, IV, RDD, SCM · 交错DID/TWFE/Callaway/双重差分/合成控制/断点回归/工具变量/事件研究'
 argument-hint: <method or identification strategy>
 license: CC-BY-NC-SA-4.0
 ---
 # Causal Inference
+
+**适用范围** 因果推断 潜在结果框架 因果图 混杂控制
+
+细分任务按需选读（下文的适用条件优先）　[交错DID/TWFE/Callaway](references/staggered-did.md) · [双重差分](references/did-analysis/guide.md) · [合成控制](references/synthetic-control/guide.md) · [断点回归](references/rdd-analysis/guide.md) · [工具变量](references/iv-estimation/guide.md) · [事件研究](references/event-studies/guide.md)
+
+正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 
 Reference for implementing causal inference methods: from identification strategy to estimation to diagnostics and robustness. Covers the major quasi-experimental and observational methods used in applied economics and quantitative social science.
 

@@ -1,10 +1,11 @@
 ---
 name: talent-program-application
-description: 'Talent grants (海优/优青/青B/杰青/青A/长江): rubrics, papers, defence. 人才项目申报'
-description_zh: 人才项目类型档案（海外优青、优青/青B、杰青/青A、长江学者、万人/青拔）：评分构成、字段口径、代表作选择、附件清单与答辩要点。
+description: '人才项目申报/代表作/海优/优青/杰青/长江 Talent grants, rubrics, papers, defence · 青A/青B/青拔/万人'
 license: CC-BY-NC-SA-4.0
 ---
 # 人才类项目类型档案（海外优青 / 优青 / 杰青）
+
+**适用范围** 人才项目类型档案（海外优青、优青/青B、杰青/青A、长江学者、万人/青拔）：评分构成、字段口径、代表作选择、附件清单与答辩要点。
 
 > **这是"口径层"，不是"方法层"。** 人才类与项目类共享同一套写作工序——
 > 评分表反推、三层读者、主张溯源、摘要结构、答辩准备，都在 `grant-proposal-craft` 的通用工序里。

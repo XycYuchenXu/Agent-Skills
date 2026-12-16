@@ -1,10 +1,13 @@
 ---
 name: pre-submission-reviewer
-description: '5-dimension pre-submission audit (narrative, prose, evidence, math, LaTeX). 投稿前预审'
-description_zh: 投稿前预审 论文提交前全面审查 投递前自查
+description: '投稿前预审/投递前自查 Check narrative, prose, evidence, math, LaTeX · 破折号滥用'
 license: CC-BY-NC-SA-4.0
 ---
 # Pre-Submission Reviewer
+
+**适用范围** 投稿前预审 论文提交前全面审查 投递前自查
+
+细分任务按需选读（下文的适用条件优先）　[破折号滥用](references/forbidden-patterns.md)
 
 ## Companion audits (run these first)
 

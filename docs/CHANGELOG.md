@@ -1,5 +1,9 @@
 # 变更记录
 
+## 未发布
+
+- [技能发现与预算](DISCOVERY.md)整理了 63 个双语入口。原 `description_zh` 全文迁入正文，索引保留完整说明。从子文档反推 159 条短语直达路径，补充技能内参考目录和反查命令。CI 检查词例、目录预算和索引一致性。
+
 ## 8.1 — 2026-12
 
 - **开源复用与跨平台本地化指引重构（`README.md`、`scripts/README.md`、`.github/CONTRIBUTING.md`）**：将「直接复用单个技能文件 / 让本地 Agent 学习架构并跨平台（含 Windows）本地化」前置为主路径，将 `scripts/` 明确为可选的 macOS/Linux 维护脚本。

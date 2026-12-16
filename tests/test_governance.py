@@ -15,6 +15,21 @@ RULES = 'link_global_rules'
 VERIFY = 'verify_skills'
 
 
+class ChildLookup(unittest.TestCase):
+    def test_unnamed_requests(self):
+        for prompt, expected in [
+            ('请画一张桑基图', 'diagrams-as-code/SKILL.md -> references/diagrams/sankey.md'),
+            ('TWFE为什么出现负权重', 'causal-inference-mixtape/SKILL.md -> references/staggered-did.md'),
+            ('如何用cuDF提速', 'parallel-computing/SKILL.md -> references/optimize-for-gpu/references/cudf.md'),
+            ('帮我画技术路线图', 'nsfc-write/SKILL.md -> references/nsfc-figure/guide.md'),
+            ('Gelman-Rubin', 'pymc/SKILL.md -> references/sampling_inference.md'),
+        ]:
+            with self.subTest(prompt=prompt):
+                result = subprocess.check_output(
+                    [sys.executable, str(ROOT / 'scripts/discovery.py'), '--find', prompt], text=True)
+                self.assertEqual(result.splitlines()[0], expected)
+
+
 class Governance(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -85,6 +100,45 @@ class Governance(unittest.TestCase):
         (self.skill / 'references').mkdir()
         (self.skill / 'references/guide.md').write_text('# Example')
         self.call(VERIFY)
+
+    def test_discovery_routes_and_full_scope(self):
+        (self.root / 'tests').mkdir()
+        routes = self.root / 'tests/child_routes.tsv'
+        routes.write_text('')
+        (self.root / 'tests/discovery.tsv').write_text('demo\t任务词\n')
+        detail = '示例' * 100 + '任务词'
+        self.md.write_text(self.md.read_text().replace('A local', '任务词 A local') +
+                           '# Demo\n\n**适用范围** ' + detail + '\n')
+        self.call(BUILD)
+        self.assertIn(detail, (self.root / 'docs/SKILLS_INDEX.md').read_text())
+        self.call('discovery')
+        self.md.write_text(self.md.read_text().replace('任务词 A', 'A'))
+        self.assertIn('missing task phrase', self.call('discovery', fails=True))
+        self.md.write_text(self.md.read_text().replace('A local', '任务词 A local'))
+        ref = self.skill / 'references/topic.md'
+        ref.parent.mkdir()
+        ref.write_text('# Topic')
+        self.assertIn('reading condition', self.call('discovery', fails=True))
+        routes.write_text('demo\t细节词\treferences/topic.md\n')
+        self.md.write_text(self.md.read_text() + '[topics](REFERENCE_INDEX.md)\n'
+                           '[细节词](references/topic.md)')
+        self.assertIn('missing from parent', self.call('discovery', fails=True))
+        self.md.write_text(self.md.read_text().replace('任务词 A', '任务词 细节词 A'))
+        self.assertIn('demo/SKILL.md -> references/topic.md',
+                      self.call('discovery', '--find', '只说细节词'))
+        self.call('discovery', '--write')
+        self.call('discovery')
+        ref.write_text('# Changed')
+        self.assertIn('stale', self.call('discovery', fails=True))
+
+    def test_directory_budget(self):
+        for i in range(18):
+            folder = self.skill.parent / f'example-{i}'
+            folder.mkdir()
+            (folder / 'SKILL.md').write_text(
+                f'---\nname: example-{i}\ndescription: ' + '词' * 200 + '\n---\n')
+        self.call(BUILD)
+        self.assertIn('directory bytes', self.call(VERIFY, fails=True))
 
     def test_duplicate_keys_and_sources(self):
         self.md.write_text(self.md.read_text().replace('name: demo', 'name: demo\nmetadata: {a: 1, a: 2}'))

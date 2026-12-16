@@ -1,7 +1,6 @@
 ---
 name: ml-paper-writing
-description: 'ML/AI conference papers (NeurIPS/ICML/ICLR): framing, ablations, baselines. 顶会论文'
-description_zh: 机器学习论文写作 顶会 消融实验设计
+description: '顶会论文/消融实验 ML papers, baselines, NeurIPS/ICML/ICLR · 投稿清单'
 version: 1.2.0
 author: Orchestra Research
 license: CC-BY-NC-SA-4.0
@@ -24,6 +23,10 @@ dependencies:
 - requests
 ---
 # ML Paper Writing for Top AI Conferences
+
+**适用范围** 机器学习论文写作 顶会 消融实验设计
+
+细分任务按需选读（下文的适用条件优先）　[投稿清单](references/checklists.md)
 
 Expert-level guidance for writing publication-ready papers targeting **NeurIPS, ICML, ICLR, ACL, AAAI, COLM**. This skill combines writing philosophy from top researchers (Nanda, Farquhar, Karpathy, Lipton, Steinhardt) with practical tools: LaTeX templates, citation verification APIs, and conference checklists.
 

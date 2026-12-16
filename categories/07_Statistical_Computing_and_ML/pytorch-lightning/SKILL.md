@@ -1,12 +1,15 @@
 ---
 name: pytorch-lightning
-description: 'Structured PyTorch DL: LightningModules, DDP/FSDP multi-GPU, mixed precision. 深度学习'
-description_zh: 结构化 PyTorch 深度学习开发范式：将模型解耦为 LightningModule 与 Trainer，一键开启多卡 DDP 与混合精度。 适用场景与触发词：pytorch lightning, 深度学习工程化, 多卡ddp训练, 混合精度训练, 训练流水线。
+description: '深度学习/混合精度 PyTorch Trainer, LightningModule, DDP/FSDP · EarlyStopping/ModelCheckpoint/LightningDataModule'
 license: Apache-2.0 license
 metadata:
   skill-author: K-Dense Inc.
 ---
 # PyTorch Lightning
+
+**适用范围** 结构化 PyTorch 深度学习开发范式：将模型解耦为 LightningModule 与 Trainer，一键开启多卡 DDP 与混合精度。 适用场景与触发词：pytorch lightning, 深度学习工程化, 多卡ddp训练, 混合精度训练, 训练流水线。
+
+细分任务按需选读（下文的适用条件优先）　[EarlyStopping/ModelCheckpoint](references/callbacks.md) · [LightningDataModule](references/data_module.md)
 
 ## Overview
 

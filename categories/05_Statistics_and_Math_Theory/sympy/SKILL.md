@@ -1,12 +1,15 @@
 ---
 name: sympy
-description: 'Python symbolic math: exact algebra, calculus, matrices, equation solving. 符号计算'
-description_zh: Python 符号代数与符号数学计算库：支持精确微积分、矩阵代数、符号方程求解、泰勒级数展开及定理公式验证。 适用场景与触发词：sympy, 符号计算, 符号代数, 符号微积分, 符号求导, 方程求解, 矩阵化简, 理论推导计算。
+description: '符号计算/泰勒级数 Python exact algebra, calculus, matrices, solve · 力学/lambdify'
 license: https://github.com/sympy/sympy/blob/master/LICENSE
 metadata:
   skill-author: K-Dense Inc.
 ---
 # SymPy - Symbolic Mathematics in Python
+
+**适用范围** Python 符号代数与符号数学计算库：支持精确微积分、矩阵代数、符号方程求解、泰勒级数展开及定理公式验证。 适用场景与触发词：sympy, 符号计算, 符号代数, 符号微积分, 符号求导, 方程求解, 矩阵化简, 理论推导计算。
+
+细分任务按需选读（下文的适用条件优先）　[力学](references/physics-mechanics.md) · [lambdify](references/code-generation-printing.md)
 
 ## Overview
 

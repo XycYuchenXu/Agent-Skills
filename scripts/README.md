@@ -1,6 +1,6 @@
 # scripts/ —— 仓库工具说明
 
-> **可选维护工具**：本目录下的 8 个脚本主要用于 macOS / Linux 多客户端软链挂载与仓库发布前校验。如果只是直接复用单个技能文件，或让本机 Agent（含 Windows）学习本库架构并本地化，**无需运行这些脚本**。
+> **可选维护工具**：本目录下的 9 个脚本主要用于 macOS / Linux 多客户端软链挂载与仓库发布前校验。如果只是直接复用单个技能文件，或让本机 Agent（含 Windows）学习本库架构并本地化，**无需运行这些脚本**。
 > 所有脚本都以仓库根为基准（由 `__file__` 推两级），可从任意目录运行，均幂等。
 
 ## 1. 一览
@@ -8,6 +8,7 @@
 | 脚本 | 作用 | 何时跑 | CI |
 |---|---|---|:--:|
 | `rebuild_all_skills_and_index.py` | 按源码创建缺失的池链接并生成索引。对冲突和残留先报告，保留现场 | 增删或改名后 | 核心（临时建池） |
+| `discovery.py` | 检查父子词例和技能内参考路径，`--find 关键词` 从子文档反查入口，`--write` 更新已链接的本地目录 | 改说明或参考资料后 | 核心阻塞 |
 | `verify_skills.py` | 严格校验：frontmatter 严格 YAML、`name` kebab-case 且与目录同名、池与分类一致、无空格/异名条目 | 每次改动 | 核心阻塞 |
 | `audit.py` | 许可 + 来源 + 合规三合一（见 §2） | 改许可/来源/新增第三方内容后 | 核心阻塞（`--check`） |
 | `check_docs.py` | 文档一致性：锚点、相对链接、表格、分类计数、归属覆盖 | 改文档后 | 非阻塞提示 |
@@ -37,6 +38,7 @@ python3 scripts/audit.py --provenance --local  # 只列无上游声明的本地�
 
 ```bash
 # 改了技能内容
+python3 scripts/discovery.py --write
 python3 scripts/rebuild_all_skills_and_index.py && python3 scripts/verify_skills.py
 
 # 增删技能 / 改分类（顺带刷新两个生成物）

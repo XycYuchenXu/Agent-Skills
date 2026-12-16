@@ -1,7 +1,6 @@
 ---
 name: planning-with-files
-description: 'Disk-backed memory (task_plan/findings/progress.md) for 5+ step tasks. 文件化规划'
-description_zh: 任务规划 项目计划 制定计划 分解任务 多步骤规划 进度跟踪 文件规划 帮我规划 拆解项目
+description: '文件化规划/进度跟踪 Multi-step task_plan, findings, progress files · 拆解项目/多步骤规划'
 user-invocable: true
 allowed-tools: Read Write Edit Bash Glob Grep
 hooks:
@@ -33,6 +32,8 @@ metadata:
 license: CC-BY-NC-SA-4.0
 ---
 # Planning with Files
+
+**适用范围** 任务规划 项目计划 制定计划 分解任务 多步骤规划 进度跟踪 文件规划 帮我规划 拆解项目
 
 Use this workflow when the task calls for persistent planning files. A request for a plan alone, a read-only review or an output in a specified temporary folder does not authorize initializing project state. Respect the requested destination. Tool count alone does not require persistent planning.
 

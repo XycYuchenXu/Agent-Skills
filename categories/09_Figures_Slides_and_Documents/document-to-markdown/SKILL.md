@@ -1,13 +1,16 @@
 ---
 name: document-to-markdown
-description: 'Convert PDF/DOCX/PPTX/XLSX/HTML/OCR/audio to clean Markdown. 文档转Markdown'
-description_zh: 任意格式转结构化 Markdown：格式覆盖、表格保真、OCR 回退、有损时拒绝。触发词：转Markdown, PDF转MD, 文档解析.
+description: '文档转Markdown/表格保真 PDF/DOCX/PPTX/XLSX/HTML/OCR/audio · MarkItDown'
 allowed-tools: Read Write Edit Bash
 license: MIT
 metadata:
   skill-author: K-Dense Inc.
 ---
 # MarkItDown - File to Markdown Conversion
+
+**适用范围** 任意格式转结构化 Markdown：格式覆盖、表格保真、OCR 回退、有损时拒绝。触发词：转Markdown, PDF转MD, 文档解析.
+
+细分任务按需选读（下文的适用条件优先）　[MarkItDown](references/api_reference.md)
 
 Default to local extraction for transcription. Use remote services only when the user has authorized sending the specific material to that provider. A stored key alone grants no permission. The optional OpenRouter script requires `--allow-remote` (Python API `allow_remote=True`). Preserve uncertainty and separate visible text from interpretations.
 

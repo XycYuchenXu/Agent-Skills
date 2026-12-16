@@ -1,10 +1,13 @@
 ---
 name: idea-evaluator
-description: 'PI-level idea stress-test: 5-dimension scoring, lifecycle, fatal flaws. 课题评估/点子把关'
-description_zh: 课题评估 点子把关 导师级评估 研究可行性评估
+description: '课题评估/点子把关/研究可行性 Stress-test ideas, fatal flaws, Hamming, lifecycle · 课题评分示例/范式突破案例/汉明问题清单/第一性原理/技术周期/房间里的大象'
 license: CC-BY-NC-SA-4.0
 ---
 # Idea Evaluator
+
+**适用范围** 课题评估 点子把关 导师级评估 研究可行性评估
+
+细分任务按需选读（下文的适用条件优先）　[课题评分示例](references/worked-examples.md) · [范式突破案例](references/paradigm-examples.md) · [Hamming/汉明问题清单](references/paradigm-hamming.md) · [第一性原理](references/paradigm-first-principles.md) · [技术周期](references/paradigm-technology-cycle.md) · [房间里的大象](references/paradigm-elephant.md)
 
 ## Overview
 

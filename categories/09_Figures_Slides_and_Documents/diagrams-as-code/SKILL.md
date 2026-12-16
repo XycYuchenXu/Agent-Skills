@@ -1,7 +1,6 @@
 ---
 name: diagrams-as-code
-description: 'Text-defined diagrams: Mermaid flowcharts/sequence/ER/architecture, Graphviz. Mermaid图'
-description_zh: 用文本定义图表：Mermaid/Graphviz 的语法、主题、拆分与导出。触发词：mermaid, graphviz, 流程图, 架构图, 时序图.
+description: '流程图/架构图 Mermaid, Graphviz, sequence and ER diagrams · 象限图/XY图/饼图/Git分支图/时间线/ZenUML/块图/数据包图/需求图/桑基图/Sankey/甘特图/Gantt/思维导图/时序图/雷达图/看板/C4/矩形树图/状态图/类图/用户旅程'
 allowed-tools: Read Write Edit Bash
 license: Apache-2.0
 metadata:
@@ -17,6 +16,10 @@ metadata:
     role: Integration target and community feedback
 ---
 # Markdown and Mermaid Writing
+
+**适用范围** 用文本定义图表：Mermaid/Graphviz 的语法、主题、拆分与导出。触发词：mermaid, graphviz, 流程图, 架构图, 时序图.
+
+细分任务按需选读（下文的适用条件优先）　[象限图](references/diagrams/quadrant.md) · [XY图](references/diagrams/xy_chart.md) · [饼图](references/diagrams/pie.md) · [Git分支图](references/diagrams/git_graph.md) · [时间线](references/diagrams/timeline.md) · [ZenUML](references/diagrams/zenuml.md) · [块图](references/diagrams/block.md) · [数据包图](references/diagrams/packet.md) · [需求图](references/diagrams/requirement.md) · [桑基图/Sankey](references/diagrams/sankey.md) · [甘特图/Gantt](references/diagrams/gantt.md) · [思维导图](references/diagrams/mindmap.md) · [时序图](references/diagrams/sequence.md) · [雷达图](references/diagrams/radar.md) · [看板](references/diagrams/kanban.md) · [C4](references/diagrams/c4.md) · [矩形树图](references/diagrams/treemap.md) · [状态图](references/diagrams/state.md) · [类图](references/diagrams/class.md) · [用户旅程](references/diagrams/user_journey.md)
 
 ## Overview
 

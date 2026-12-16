@@ -1,7 +1,6 @@
 ---
 name: deep-research
-description: '13-agent systematic academic research pipeline with evidence verification. 深度研究'
-description_zh: 研究 深度研究 文獻回顧 文献综述 系统性文献综述 元分析 事实查核 引导研究 梳理前沿
+description: '深度研究/元分析/事实查核 Systematic research, evidence checks · IRB/伦理审批/预注册/文献监测/苏格拉底式追问'
 metadata:
   version: 2.9.3
   last_updated: '2026-04-30'
@@ -14,6 +13,12 @@ metadata:
 license: CC-BY-NC-SA-4.0
 ---
 # Deep Research — Universal Academic Research Agent Team
+
+**适用范围** 研究 深度研究 文獻回顧 文献综述 系统性文献综述 元分析 事实查核 引导研究 梳理前沿
+
+细分任务按需选读（下文的适用条件优先）　[IRB/伦理审批](references/irb_decision_tree.md) · [预注册](references/preregistration_guide.md) · [文献监测](references/literature_monitoring_strategies.md) · [苏格拉底式追问](references/socratic_questioning_framework.md)
+
+正文未列出具体入口时，按任务检索 [参考目录](REFERENCE_INDEX.md)，只读相关文件，遵守下文的必读条件与限制。
 
 Universal deep research tool — a domain-agnostic 13-agent team for rigorous academic research on any topic.
 

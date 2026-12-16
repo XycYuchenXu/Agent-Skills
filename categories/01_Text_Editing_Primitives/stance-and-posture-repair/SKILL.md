@@ -1,7 +1,6 @@
 ---
 name: stance-and-posture-repair
-description: 'Remove audit, defensive, self-critical, and commentary voices. 去审计味/防御写作'
-description_zh: 作者姿态层，适用于任何文本：去除审计腔、防御性写作、自我批评、评论腔、开发者腔与承诺腔，保留所有数字、定义、可复现事实、强制声明、零结果与设定报告值的范围条件。六种声音：审计腔（locked/frozen/hashed/verified/post hoc、门禁）、防御腔（does not establish/should not be read as/we do not claim/为完整起见）、自我批评（could not be...
+description: '去审计味/评论腔/防御写作 Remove defensive, audit, commentary voices · 承诺腔/自我批评'
 license: MIT
 tags:
 - TextEditing
@@ -10,6 +9,10 @@ tags:
 - Evidence
 ---
 # stance-and-posture-repair — 作者姿态层
+
+**适用范围** 作者姿态层，适用于任何文本：去除审计腔、防御性写作、自我批评、评论腔、开发者腔与承诺腔，保留所有数字、定义、可复现事实、强制声明、零结果与设定报告值的范围条件。六种声音：审计腔（locked/frozen/hashed/verified/post hoc、门禁）、防御腔（does not establish/should not be read as/we do not claim/为完整起见）、自我批评（could not be...
+
+细分任务按需选读（下文的适用条件优先）　[承诺腔/自我批评](references/worked-examples.md)
 
 本技能的对象是**作者姿态**：文本把自己放在什么位置——向读者报告，还是向想象中的审稿人辩护、替自己道歉、评判领域、替仓库导航、向未来许诺。
 

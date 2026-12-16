@@ -1,10 +1,11 @@
 ---
 name: p-hacking-immunization
-description: 'Pre-analysis design cards, specification curves, Romano-Wolf/multiverse. 防p-hacking'
-description_zh: 显著性钓鱼 值操纵防范 多元宇宙分析 稳健性曲线
+description: '防p-hacking/多元宇宙 Pre-analysis cards, specification curves, Romano-Wolf · 稳健性曲线/多重检验'
 license: CC-BY-NC-SA-4.0
 ---
 # Immunising an analysis
+
+**适用范围** 显著性钓鱼 值操纵防范 多元宇宙分析 稳健性曲线
 
 The `phack` commands, numbered guides and `scripts/phack_cli.py` examples refer to an external toolkit, not files shipped here. Verify its location and interface before use. Without it, document the design card, search protocol and required calibration, and distinguish proposed diagnostics from those actually computed.
 

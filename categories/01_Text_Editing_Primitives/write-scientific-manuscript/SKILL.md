@@ -1,10 +1,13 @@
 ---
 name: write-scientific-manuscript
-description: 'Repair paragraph clarity, topic sentences, and scientific logic flow. 论文逻辑清晰度'
-description_zh: 修复稿件行文的清晰度与逻辑（不限期刊）：先确定作者意图，面向广泛科学读者写作，把逻辑放在最前，使用最简单准确的语言，不随意发明术语，按证据校准主张强度，分轮次修改，按章节适配，并按要求的输出形式交付。附带语言指南与章节逻辑参考。适用于技术正确但难以跟读的段落——主题句被埋没、缺少逻辑衔接、指代含混、抽象名词堆砌。触发词：行文逻辑, 段落难读, 主题句, 逻辑衔接, 指代不清, 术语一致, 语言简化, 分轮修改.
+description: '论文逻辑清晰度/作者意图/段落衔接 Scientific clarity, topic sentences · 章节逻辑'
 license: CC-BY-NC-SA-4.0
 ---
 # Write Scientific Manuscripts
+
+**适用范围** 修复稿件行文的清晰度与逻辑（不限期刊）：先确定作者意图，面向广泛科学读者写作，把逻辑放在最前，使用最简单准确的语言，不随意发明术语，按证据校准主张强度，分轮次修改，按章节适配，并按要求的输出形式交付。附带语言指南与章节逻辑参考。适用于技术正确但难以跟读的段落——主题句被埋没、缺少逻辑衔接、指代含混、抽象名词堆砌。触发词：行文逻辑, 段落难读, 主题句, 逻辑衔接, 指代不清, 术语一致, 语言简化, 分轮修改.
+
+细分任务按需选读（下文的适用条件优先）　[章节逻辑](references/section-logic.md)
 
 Make the science easy to follow before making the prose elegant. Optimize in this order: scientific logic, reader comprehension, evidential precision, then style.
 

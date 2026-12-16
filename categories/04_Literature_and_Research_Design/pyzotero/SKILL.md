@@ -1,13 +1,16 @@
 ---
 name: pyzotero
-description: 'Manage Zotero libraries via pyzotero API (tags, PDFs, notes). Zotero文献库'
-description_zh: 文献库 导入 条目 文献同步
+description: 'Zotero文献库/文献同步 Manage items, tags, PDFs, notes via API · 保存的搜索/附件同步'
 allowed-tools: Read Write Edit Bash
 license: MIT License
 metadata:
   skill-author: K-Dense Inc.
 ---
 # Pyzotero
+
+**适用范围** 文献库 导入 条目 文献同步
+
+细分任务按需选读（下文的适用条件优先）　[保存的搜索](references/saved-searches.md) · [附件同步](references/files-attachments.md)
 
 Pyzotero is a Python wrapper for the [Zotero API v3](https://www.zotero.org/support/dev/web_api/v3/start). Use it to programmatically manage Zotero libraries: read items and collections, create and update references, upload attachments, manage tags, and export citations.
 

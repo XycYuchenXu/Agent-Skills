@@ -1,10 +1,13 @@
 ---
 name: safe-destructive-changes
-description: 'Safety gate before bulk delete/rename/migration: baseline, rollback. 危险操作回滚'
-description_zh: 在执行任何规模化、破坏性或难以回退的操作之前（批量删除、移动、改名、覆盖、就地重写、依赖或语言迁移、跨多文件批改）：先取基线、先定回滚方案、每条删除都要能用一句话证明其安全。适用于一次改动触及大量路径、即将覆盖或删除内容、或"反正能回退"正在代替论证的场景。不用于决定事后重新验证的范围。
+description: '批量删除/危险操作回滚 Rename, migrate, baseline, rollback · 路径核对/批量改名'
 license: CC-BY-NC-SA-4.0
 ---
 # Safe Destructive Changes
+
+**适用范围** 在执行任何规模化、破坏性或难以回退的操作之前（批量删除、移动、改名、覆盖、就地重写、依赖或语言迁移、跨多文件批改）：先取基线、先定回滚方案、每条删除都要能用一句话证明其安全。适用于一次改动触及大量路径、即将覆盖或删除内容、或"反正能回退"正在代替论证的场景。不用于决定事后重新验证的范围。
+
+细分任务按需选读（下文的适用条件优先）　[路径核对/批量改名](references/execution-safety.md)
 
 A large change is a large number of small destructive operations. This skill governs the ones that cannot be undone by remembering what you did.
 

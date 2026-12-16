@@ -1,10 +1,11 @@
 ---
 name: repomix
-description: 'Pack a repository/directory into one AI-friendly Markdown/XML file. 代码库打包'
-description_zh: 整库代码与上下文 AI 极速打包器：将整个代码仓库或多级目录打包为 AI 友好的单个 Markdown/XML 结构文件。 适用场景与触发词：repomix, 代码库打包, 仓库上下文导出, 单文件代码dump, 全库投喂ai。
+description: '代码仓库打包 Pack repo into one AI-friendly Markdown/XML file · 整库上下文/打包目录'
 license: CC-BY-NC-SA-4.0
 ---
 # Repomix Skill
+
+**适用范围** 整库代码与上下文 AI 极速打包器：将整个代码仓库或多级目录打包为 AI 友好的单个 Markdown/XML 结构文件。 适用场景与触发词：repomix, 代码库打包, 仓库上下文导出, 单文件代码dump, 全库投喂ai。
 
 Repomix packs entire repositories into single, AI-friendly files. Perfect for feeding codebases to LLMs like Claude, ChatGPT, and Gemini.
 
