@@ -38,7 +38,7 @@ For the mechanics a closeout may need — baseline capture, the removal bar, sea
 
 ## Finish
 
-Check affected local links, execution paths, output consumers, and provenance consistency. Run checks proportionate to the work: document navigation for a move, the affected entrypoint for a code change, numerical and meaningful end-to-end comparisons for a migration. Reuse a completed check only when nothing after it could have invalidated it.
+Check affected local links, execution paths, output consumers, and provenance consistency. Run checks proportionate to the work: document navigation for a move, a targeted test or affected stage for a code change, numerical and meaningful end-to-end comparisons for a migration. Reuse a completed check only when nothing after it could have invalidated it.
 
 Preserve required package layouts and explicitly requested deliverables.
 

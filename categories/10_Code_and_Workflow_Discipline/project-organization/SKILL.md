@@ -135,6 +135,6 @@ Two invariants hold in every mode:
 
 ## Finish
 
-Update loaders, paths, commands, document links, output consumers, and provenance mappings together. Run the affected entrypoint and relevant checks; verify retained evidence is still accessible. Remove abandoned scaffolding and redundant copies only after references are repaired. Report the actual structure and the validation limits.
+Update loaders, paths, commands, document links, output consumers, and provenance mappings together. After intermediate edits and before handoff, rerun only the stages and checks needed to refresh affected outputs and verify the changes. Reuse still-valid results without locking them. Run the full pipeline only when necessary or explicitly requested. Verify retained evidence is still accessible. Remove abandoned scaffolding and redundant copies only after references are repaired. Report the actual structure and the validation limits.
 
 For end-of-task maintenance, use `project-organization`. For merge decisions, use `project-organization`. For baseline, removals, staging, and rollback, use `safe-destructive-changes`.
