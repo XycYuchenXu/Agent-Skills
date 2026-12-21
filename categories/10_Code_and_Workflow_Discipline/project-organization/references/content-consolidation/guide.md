@@ -6,6 +6,8 @@ The default action for newly produced or newly encountered related content is **
 
 Adding a file is cheap. Consolidating twenty files later is not. The economics only work if the merge decision happens at write time.
 
+During cleanup and integration, first apply the [retention rules](../../SKILL.md#cleanup-and-integration). The preservation checks below cover material still needed. Delete retired sources even when they contain unique obsolete details.
+
 **Merge by structure, not by similarity.** The default action for related documents and related code is not "keep them all". Understand what each thing *is*, then decide whether these are separate things or one thing that has been written down repeatedly.
 
 ## The default shape

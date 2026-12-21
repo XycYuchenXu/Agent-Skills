@@ -2,6 +2,8 @@
 
 A task that changed persistent state is complete when **both** the requested work and the affected on-disk state are coherent. Apply this as a final pass on any task that modifies files. A read-only answer needs no manufactured edits.
 
+When integrating finished work, apply the [cleanup rules](../../SKILL.md#cleanup-and-integration). Delete superseded code, outputs and writeups across the affected workflow. Revise any part as needed without lock or unlock steps. Keep maintenance details out of project prose except for necessary handoff or memory notes or an explicit request.
+
 Three things must be true before you hand back.
 
 **The current documents describe the state as it now is.** Fold useful work into the authoritative files that already serve each purpose; do not add a report per session.

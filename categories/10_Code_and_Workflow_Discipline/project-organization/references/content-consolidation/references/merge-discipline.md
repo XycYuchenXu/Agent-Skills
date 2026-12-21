@@ -85,24 +85,20 @@ If a row's third column is empty, ask again whether the file needed to exist —
 
 ## Deletion dispositions
 
-For each source, pick one and record it:
+Assess each source during review. Keep the working inventory out of project files.
 
 | Disposition | When | What is retained |
 | --- | --- | --- |
 | **Merged forward** | Content is current and belongs in the survivor | Everything distinct, in the merged document |
 | **Removed as duplicate** | Byte- or content-exact duplicate of a retained copy | The retained copy; the digest proving equivalence |
-| **Preserved verbatim** | The original *is* the evidence (a "before" capture, a superseded receipt, a historical record) | The file, unchanged, with a note on why it stays |
-| **Removed outright** | Content is redundant **and** carried nothing unique | The correction lesson in the merged notes |
+| **Preserved verbatim** | A current claim requires the exact original (a "before" capture, a superseded receipt, a historical record) | The file, unchanged, with a note on why it stays |
+| **Removed outright** | Retired with no remaining dependency or evidence requirement | Nothing |
 
 Do not collapse "merged forward" and "removed as duplicate". The first is a content judgement, the second is a proof.
 
-## Frozen originals are not stale documents
+## Historical evidence
 
-A superseded file kept deliberately as a record is **evidence**. If it contains links to an old layout, rewriting those links destroys exactly the property that makes it evidence: that it records the state as it actually was.
-
-Keep it byte-identical and label it. A reader following a dead link inside a "before" snapshot should be told they are looking at a photograph, not given a retouched one.
-
-Report the count of unresolved links that remain for this reason, and state that they are deliberate.
+Revise working files freely. If a current claim depends on an exact historical capture, identify it as such and report any intentionally unresolved links in chat. Delete the capture once that dependency ends.
 
 ## Scope discipline
 

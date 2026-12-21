@@ -35,7 +35,7 @@ project/
   figures/                  # figures if needed
 ```
 
-Current active result directories may isolate different frozen study protocols. This is compatible with flat topic archives: **protocol identity protects scientific evidence; round snapshots duplicate project state**. When flattening archived studies, keep non-colliding functional names and protocol/source identifiers. Do not overwrite materially different retained evidence; separately review nonpublication results whose current purpose has ended.
+Current active result directories may isolate distinct study protocols. This is compatible with flat topic archives: **protocol identity protects scientific evidence; round snapshots duplicate project state**. When flattening archived studies, keep non-colliding functional names and protocol/source identifiers. Do not overwrite materially different retained evidence; separately review nonpublication results whose current purpose has ended.
 
 ## R-first scientific implementation
 
@@ -55,5 +55,5 @@ Protect the minimal complete reproducibility bundle for selected paper claims an
 
 The suggested two-round window was explicitly an example, not a rule. Use two substantive updates as one possible reassessment point, or another cadence suited to the work. It is neither automatic expiry nor a required minimum retention time; avoid new round folders or repeated whole-project archives. Publication scope and active-dependency changes are stronger review triggers than elapsed time.
 
-An old seal or passing audit is a dependency/provenance record, not proof of permanent scientific value. Preserve required original seals and supplement them with concise intentional-retirement records; repair readers and distinguish exact deduplication from disposal of unique nonpublication data. Verify retained bytes and current consumers. Historical review summaries are not full reproducibility datasets; a retired study must be regenerated and validated before becoming paper evidence.
+An old seal or passing audit is a dependency/provenance record, not proof of permanent scientific value. Update provenance for retained studies; repair readers and distinguish exact deduplication from disposal of unique nonpublication data. Verify retained bytes and current consumers. Historical review summaries are not full reproducibility datasets; a retired study must be regenerated and validated before becoming paper evidence.
 

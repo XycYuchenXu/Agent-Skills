@@ -34,11 +34,11 @@ Confusing "this content is a restatement of that content" with "this content is 
 
 Retain useful history under a topic with one consolidated notes document, and flat scripts and results. No whole-round and no whole-session snapshots.
 
-**Preserve frozen originals verbatim.** A superseded file kept deliberately as evidence — a "before" capture, a historical receipt — stays byte-identical, including links that no longer resolve. Rewriting a path inside it destroys the property that makes it evidence. Label it so a reader knows they are looking at a record, not at current documentation.
+Keep a historical capture only while a specific comparison or evidence requirement depends on its original contents. Delete it when that need ends.
 
 ## Check the links you changed
 
-After moving or merging anything, check that affected local links resolve. Where links are intentionally left unresolved inside frozen artifacts, report the count and the reason rather than reporting "0 broken links" while quietly allowlisting files.
+After moving or merging anything, check that affected local links resolve. Where links are intentionally left unresolved inside retained historical captures, report the count and the reason rather than reporting "0 broken links" while quietly allowlisting files.
 
 ## Report the actual structure
 
