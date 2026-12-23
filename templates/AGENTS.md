@@ -7,18 +7,19 @@
 
 - 共享技能入口为 `~/.agents/skills/`，客户端也可通过各自的挂载点访问同一来源。不要另建同名技能副本，也不要把技能内容抄进本文件。
 - 修改文件前检查项目根到目标目录的适用指令。同一层优先采用客户端支持的覆盖文件，更具体的项目约定优先。
-- 同一个项目目录里不要同时放 `AGENTS.md` 与 `CLAUDE.md`——有的客户端会两份都加载，等于双倍 token。
+- 同一层不要放两份内容不同的 `AGENTS.md` 与 `CLAUDE.md`（有的客户端会两份都加载）；需要时用相对软链 `CLAUDE.md -> AGENTS.md`，客户端会按相同内容去重。
 
-## 1. 开工先读共享上下文
+## 1. 项目自举与共享上下文
 
-若项目根存在下列文件，先读它们，再决定是否扫描目录：
+进入项目目录（有 `.git` / 项目标记）后，回答前先运行 `python3 ~/.agents/bin/project_ctx.py ensure --cwd "$PWD"`；它幂等创建根 `AGENTS.md`、`CLAUDE.md -> AGENTS.md`、`.ai/workspace.toml` 与当前执行 unit 的 state，不覆盖已有文件。先读共享上下文（不存在的文件跳过），再决定是否扫描目录：
 
-1. `.ai/index.md` — 文件地图（章节、标签、函数签名、行号）
-2. `.ai/state/handoff.md` — 上一个 Agent 留下的交接（< 40 行）
-3. `.ai/state/decisions.md` — 已定结论（只追加）
-4. `.ai/state/dead_ends.md` — 已失败的做法（不要重试）
+1. `.ai/index.md` — 文件地图（章节、标签、函数签名、行号），存在先读。
+2. 当前执行 unit 的 `.ai/state/<unit>/handoff.md` — 上一个 Agent 留下的交接（< 40 行）。
+3. `.ai/state/<unit>/decisions.md` — 已定结论（只追加）；`dead_ends.md` — 已失败的做法（不要重试），按需读。
 
-不存在就跳过，不要为了"补齐结构"自行创建空文件。
+- 当前执行子项目按 `.ai/workspace.toml` 中最长路径匹配（任意深度、可嵌套）；`projects/`、`relation-induced-geometry/` 这类多层工作区里，程序级与方向级各有 state。跨共享目录归父级／程序级 unit。
+- 未登记的 unit 用 `python3 ~/.agents/bin/project_ctx.py add-unit --path <相对路径> --parent <父 unit>` 登记。除 `ensure` 生成的骨架外，不要自行补空 state 文件。
+- 迁移旧状态/handoff、目录重构或 `ensure` 识别不符时，按需读 `~/.agents/references/project-context.md`；正常推进不需要读。
 
 ### 项目推进中的主动评审
 
@@ -33,13 +34,13 @@
 
 ## 3. 收工交接（触发词：handoff）
 
-用户要求 `handoff` 或项目成果达到里程碑时，在授权范围内写回 `.ai/state/`。只读巡检、临时输出和仅限项目外的计划不触发交接。
+用户要求 `handoff` 或项目成果达到里程碑时，在授权范围内写回当前 unit 的 `.ai/state/`。只读巡检、临时输出和仅限项目外的计划不触发交接。
 
-- **覆盖** `.ai/state/handoff.md`（< 40 行）：当前目标 / 改动的文件 / 跑过的检查 / 未决问题 / 下一步。
-- **追加** `.ai/state/decisions.md`：定下来的写法与理由；被推翻的旧决定标 `superseded`。
-- **追加** `.ai/state/dead_ends.md`：失败的尝试与原因，避免下一个 Agent 重试。
+- **覆盖** `.ai/state/<unit>/handoff.md`（< 40 行）：当前目标 / 改动的文件 / 跑过的检查 / 未决问题 / 下一步。
+- **追加** `.ai/state/<unit>/decisions.md`：定下来的写法与理由；被推翻的旧决定标 `superseded`。跨 unit／共享资产的结论追加到父级 unit。
+- **追加** `.ai/state/<unit>/dead_ends.md`：失败的尝试与原因，避免下一个 Agent 重试。
 
-其余时机不要往 `.ai/` 写东西。
+其余时机不要往 `.ai/` 写东西；不得覆盖其他 unit 的状态。
 
 ## 4. 多 Agent 并发安全
 

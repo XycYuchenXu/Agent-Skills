@@ -59,6 +59,8 @@
 
 技能之外还有一层可共享物：全局规则文件。挂载点、证据与注意事项见
 **[docs/GLOBAL-RULES.md](GLOBAL-RULES.md)**（脚本：`scripts/link_global_rules.py`，源：`~/.agents/AGENTS.md`）。
+同一脚本把按需参考文档 [docs/PROJECT-CONTEXT.md](PROJECT-CONTEXT.md) 软链到
+`~/.agents/references/project-context.md`。
 
 ## 6. 池的单一来源（2026-12-10 修复）
 

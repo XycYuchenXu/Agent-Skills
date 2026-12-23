@@ -11,7 +11,7 @@
 | 无需挂载 | DeepSeek Harness | `~/.dsh/AGENTS.md`、`~/.agents/AGENTS.md` | `dsh-agent-instructions`：用户级根含 `dshHome` 与 `agentsHome`，两处都读 |
 | `symlink` | Codex | `~/.codex/AGENTS.md` | 二进制：`codex-home/src/instructions/mod.rs`、`Failed to read global AGENTS.md instructions from` |
 | `symlink` | Antigravity | `~/.gemini/config/rules/00-shared.md` | `language_server`：全局 customization root 下的 `rules/`，或独立 `AGENTS.md` / `GEMINI.md` |
-| `symlink` | WorkBuddy | `~/.codebuddy/rules/00-shared.md` | asar：`renderProjectRulesXml` —「Project and user rules discovered under .codebuddy/rules/」|
+| `symlink` | WorkBuddy 5.13.2+ | `~/.workbuddy/rules/00-shared.md` | asar：`loadProjectRules` 调 `resolveUserConfigDir("rules", configDir)`；`getWorkbuddyRuntimeConfigDir()` 默认 `~/.workbuddy`；项目级规则另在 `<project>/.codebuddy/rules/` |
 | `import` | Claude Code | `~/.claude/CLAUDE.md` 内一行 `@/…/.agents/AGENTS.md` | Claude 只读 `CLAUDE.md`（支持 `@path` include），不读 `AGENTS.md` |
 
 ## 2. 与技能挂载的差别
@@ -32,14 +32,24 @@
 
 `~/.agents/AGENTS.md` 定义的是**跨 Agent 的协作协议**，不是项目知识：
 
-1. 开工先读项目根 `.ai/index.md` 与 `.ai/state/{handoff,decisions,dead_ends}.md`；
+1. 进入项目目录先运行 `project_ctx.py ensure --cwd "$PWD"`，再读当前执行 unit 的 `.ai/state/{handoff,decisions,dead_ends}.md` 与 `.ai/index.md`；
 2. 混合 `.tex` / `.md` / `R` / `.py` 项目按行号读片段，不整篇灌；
-3. 用户要求 `handoff` 或完成项目里程碑时才在授权范围内交接（`handoff.md` 覆盖、`decisions.md` 与 `dead_ends.md` 追加）；
+3. 用户要求 `handoff` 或完成项目里程碑时才在授权范围内交接（覆盖当前 unit 的 `handoff.md`、追加 `decisions.md` 与 `dead_ends.md`，不覆盖其他 unit）；
 4. 多 Agent 同目录时禁用 `git stash` / `git clean` / `git reset --hard` / `git checkout -- .`；
 5. 保留个人 TeX 约定，限制扫描范围，验收或排障时按需查看产物。
+
+## 5. 项目级共享上下文（`project_ctx.py`）
+
+脚本在 `scripts/project_ctx.py`，安装时软链到 `~/.agents/bin/project_ctx.py`，由全局规则在会话开始时调用：
+
+- `ensure --cwd <路径>` 幂等创建缺失结构：`.ai/workspace.toml`、`.ai/state/<unit>/{handoff,decisions,dead_ends}.md`、根 `AGENTS.md`（含受管路由表）以及相对软链 `CLAUDE.md -> AGENTS.md`；已有文件不覆盖，`--dry-run` 只预览。
+- 迁移与重构细则、命令选项及限制见 [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md)；仅需要处理这些边界情况时按需读取。参考文档由安装脚本链接到 `~/.agents/references/project-context.md`。
+- `.ai/workspace.toml` 显式列出执行 unit 的 `id`、`path`、`parent`（可选 `globs`）。路径可以是任意深度、可嵌套，不依赖 `projects/` 或目录命名；当前 unit 按最长路径匹配。
+- 程序级与方向级 unit 各自有独立 state；跨共享目录的任务归父／程序级 unit。未登记的 unit 用 `add-unit --path <相对路径>` 懒登记。
+- 旧状态/handoff 迁移与目录重构协调：由 `ensure` 幂等处理（并入后删除旧文件，不留副本/软链；重构后平移、归档或登记 unit 并更新路由表）；操作细节与触发条件见 [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md)。
 
 项目推进时，主 Agent 即使只收到“继续推进项目”，也会根据主稿和待决问题判断是否调用 [开发评审](../categories/03_Review_and_Rebuttal/academic-paper-reviewer/references/development-review.md)。例如，正在决定要不要扩大模拟研究时，主稿的关键假设可能值得独立质疑。只修公式编号时跳过。全局协议只负责触发，评审方法与意见取舍由技能维护。
 
 维护建议仅在有需求时采用。纯文本通常用 `.ai/index.md` 配合 `rg` 即可。四个以上 Agent 长期协作且需要跨会话记忆时，再评估本地 MCP 记忆服务。
 
-项目专属内容（入口文件、编译命令、数据路径）写进各项目自己的 `AGENTS.md`，不要塞进全局文件。
+项目专属内容（入口文件、编译命令、数据路径）写进工作区根 `AGENTS.md` 或 unit 的 state，不要塞进全局文件。

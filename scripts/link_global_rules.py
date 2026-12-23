@@ -6,7 +6,8 @@ Layout:
   ~/.codex/AGENTS.md             -> symlink   (Codex global instructions)
   ~/.claude/CLAUDE.md            -> import    (@/abs/path, Claude user memory)
   ~/.gemini/config/rules/00-shared.md  -> symlink (Antigravity global customization root)
-  ~/.codebuddy/rules/00-shared.md      -> symlink (WorkBuddy user rules)
+  ~/.workbuddy/rules/00-shared.md      -> symlink (WorkBuddy 5.13.2+ user rules)
+  ~/.agents/references/project-context.md -> symlink (conditional reference, repo docs/PROJECT-CONTEXT.md)
 
 DeepSeek Harness needs no mount: dsh-agent-instructions already reads <dshHome>/AGENTS.md
 and <agentsHome>/AGENTS.md, i.e. ~/.dsh/AGENTS.md and ~/.agents/AGENTS.md.
@@ -21,6 +22,7 @@ import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(REPO_ROOT, 'templates', 'AGENTS.md')
+REFERENCE = os.path.join(REPO_ROOT, 'docs', 'PROJECT-CONTEXT.md')
 DEFAULT_SOURCE = '~/.agents/AGENTS.md'
 
 
@@ -30,8 +32,8 @@ TARGETS = [
      'codex-home/src/instructions/mod.rs: global AGENTS.md from CODEX_HOME'),
     ('Antigravity', '~/.gemini/config/rules/00-shared.md', 'link',
      'language_server: rules/ under the global customization root'),
-    ('WorkBuddy', '~/.codebuddy/rules/00-shared.md', 'link',
-     'renderProjectRulesXml: project and user rules discovered under .codebuddy/rules/'),
+    ('WorkBuddy', '~/.workbuddy/rules/00-shared.md', 'link',
+     'asar loadProjectRules: resolveUserConfigDir("rules", runtimeConfigDir); default ~/.workbuddy'),
     ('Claude Code', '~/.claude/CLAUDE.md', 'import',
      'CLAUDE.md supports @path includes; Claude does not read AGENTS.md'),
 ]
@@ -107,10 +109,12 @@ def main():
             do_link(label, target, source, args.dry_run or args.check, results)
         else:
             do_import(label, target, source, args.dry_run or args.check, results)
+    do_link('Project context reference', '~/.agents/references/project-context.md',
+            REFERENCE, args.dry_run or args.check, results)
 
     print('--- Status ---')
     for label, target, mode, status in results:
-        print('  %-14s [%-42s] %-8s : %s' % (label, target, mode, status))
+        print('  %-24s [%-42s] %-8s : %s' % (label, target, mode, status))
 
     print('\nEvidence for each path: see docs/MOUNTS.md (section: global rule files).')
     if any(status.startswith('conflict') for *_, status in results):

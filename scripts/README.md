@@ -1,6 +1,6 @@
 # scripts/ —— 仓库工具说明
 
-> **可选维护工具**：本目录下的 10 个脚本主要用于 macOS / Linux 多客户端软链挂载与仓库发布前校验。如果只是直接复用单个技能文件，或让本机 Agent（含 Windows）学习本库架构并本地化，**无需运行这些脚本**。
+> **可选维护工具**：本目录下的 11 个脚本主要用于 macOS / Linux 多客户端软链挂载、项目上下文初始化与仓库发布前校验。如果只是直接复用单个技能文件，或让本机 Agent（含 Windows）学习本库架构并本地化，**无需运行这些脚本**。
 > 所有脚本都以仓库根为基准（由 `__file__` 推两级），可从任意目录运行，均幂等。
 
 ## 1. 一览
@@ -16,6 +16,7 @@
 | `prepublish_scan.py` | 开源前扫描：个人信息、邮箱、专有许可、疑似密钥、大文件 | 对外发布前 | 核心阻塞（`--check`） |
 | `link_all_agents.py` | 把技能池挂到各客户端 skills 目录（`dir` / `entries` 两种模式） | 换机器、加客户端、改挂载表后 | 改动脚本时单测 |
 | `link_global_rules.py` | 把 `~/.agents/AGENTS.md` 挂到各客户端全局规则位置 | 换机器、改协议后 | 改动脚本时单测 |
+| `project_ctx.py` | 幂等初始化/查看项目级共享上下文（`.ai/workspace.toml`、unit 状态、根 AGENTS/CLAUDE 链接） | 首次进入项目、登记新 unit | 改动脚本时单测 |
 | `normalize_discovery.py` | 只读列出池冲突、缺链和原生重名，不改变共享源 | 诊断时 | — |
 
 ## 2. `audit.py` 三个视角
@@ -55,6 +56,11 @@ python3 scripts/link_all_agents.py --target shared
 # 可重复指定 --target，不指定时选全部六项。已有实体目录逐项挂载。
 # 全局协议选装，预览后再决定是否应用
 python3 scripts/link_global_rules.py --dry-run
+
+# 项目级上下文（首次或登记新 unit）；迁移/重构细则见 docs/PROJECT-CONTEXT.md
+python3 scripts/project_ctx.py ensure --cwd <项目目录> --dry-run
+python3 scripts/project_ctx.py status --cwd <项目目录>
+python3 scripts/project_ctx.py add-unit --cwd <项目目录> --path <相对路径>
 
 # 对外发布前
 python3 scripts/prepublish_scan.py --check
