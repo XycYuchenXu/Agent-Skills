@@ -86,7 +86,7 @@
   `.dws-skill-state.json`、`.temp`，不能整目录挂载）。
 - **扫描证据**：
   - 运行日志 `~/Library/Application Support/QwenWorkCN/logs/202612221213/main.log`：
-    `skills.list completed {"scanned":33,"afterProfileFilter":30,"final":30,"dir":"/Users/yuchenxu/.qwenworkcn/skills"}`。
+    `skills.list completed {"scanned":33,"afterProfileFilter":30,"final":30,"dir":"~/.qwenworkcn/skills"}`（日志中的家目录已缩写）。
   - `app.asar` 的 `out/main/main.js`：`getManagedSkillsDir()` 返回 `getQoderworkPath("skills")`；
     `isDirEntry()` 对 `Dirent.isSymbolicLink()` 走 `fs.stat` 跟随，故逐条目目录软链会被扫描。
   - 登录后技能 watcher 有两个根：托管目录与身份目录 `~/.qwenworkcn/v2/1/identities/<hash>/skills`（空）；
