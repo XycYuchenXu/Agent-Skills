@@ -165,6 +165,8 @@ class Governance(unittest.TestCase):
         self.call(LINK, '--purge-dangling')
         self.assertTrue((work / 'third').is_symlink())
         self.assertFalse((work / 'old').is_symlink())
+        qwenwork = self.home / '.qwenworkcn' / 'skills'
+        self.assertTrue((qwenwork / 'demo').is_symlink())
         state = self.snapshot()
         self.call(LINK)
         self.call(RULES)
@@ -186,6 +188,7 @@ class Governance(unittest.TestCase):
         self.assertEqual((root / 'demo').resolve(), self.skill)
         self.assertEqual((self.home / '.claude/skills').resolve(), self.pool)
         self.assertFalse((self.home / '.workbuddy').exists())
+        self.assertFalse((self.home / '.qwenworkcn').exists())
         self.assertIn('0 changes', self.call(LINK, *args))
 
     def test_unknown_content(self):

@@ -8,7 +8,8 @@ Two mounting modes:
   entries  Create one symlink per skill inside <root>, leaving every file the
            client keeps there untouched. Use it when the client stores its own
            state or bundled skills next to user skills (WorkBuddy writes
-           .*_migration.json markers there; Kimi Code keeps a real .system/).
+           .*_migration.json markers there; QwenWork keeps bundled skills and
+           .dws-skill-state.json there; Kimi Code keeps a real .system/).
 
 Usage:
   python3 link_all_agents.py [--target shared] [--dry-run] [--purge-dangling]
@@ -25,6 +26,7 @@ TARGETS = {
     'shared': 'Shared agents root', 'claude': 'Claude Code',
     'qoder': 'Qoder IDE', 'qoderwork': 'QoderWork',
     'antigravity': 'Antigravity', 'workbuddy': 'WorkBuddy',
+    'qwenwork': 'QwenWork',
 }
 
 DIR_TARGETS = [
@@ -60,6 +62,12 @@ ENTRY_TARGETS = [
     #   .skill-list-cache.json 的 filePath 全在 ~/.workbuddy/skills/<name>/SKILL.md
     #   （397 条），没有任何 .agents 来源 —— 它不读共享根，必须单独挂；
     #   目录内另有 WorkBuddy 自写的 .*_migration.json，只能逐条目建链。
+
+    ('QwenWork', '~/.qwenworkcn/skills'),
+    #   QwenWorkCN 2.8.1（2026-12-23 复核，docs/MOUNTS.md §8）：
+    #   getManagedSkillsDir() -> ~/.qwenworkcn/skills，skills.list 日志确认扫描此目录；
+    #   isDirEntry() 对目录软链 fs.stat 跟随，逐条目软链可被识别。
+    #   目录内另有内置技能、dingtalk-* 与 .dws-skill-state.json/.temp，只能逐条目建链。
 ]
 
 
@@ -95,7 +103,7 @@ def main():
     ap.add_argument('--purge-dangling', action='store_true',
                     help='Remove only broken entries pointing to this pool by name')
     ap.add_argument('--target', action='append', choices=TARGETS,
-                    help='Mount only this target (repeatable, default: all six)')
+                    help='Mount only this target (repeatable, default: all targets)')
     args = ap.parse_args()
     selected = {TARGETS[key] for key in args.target or TARGETS}
     changes, blocked = [], []

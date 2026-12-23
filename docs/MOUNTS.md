@@ -7,7 +7,7 @@
 > 1. 有代码证据才挂；
 > 2. 客户端自己就读共享根 `~/.agents/skills` 的，**不再重复挂它的自有目录**，只在下表登记。
 
-## 1. 当前挂载（6 个）
+## 1. 当前挂载（7 个）
 
 | 模式 | 客户端 | 路径 | 证据 |
 |---|---|:--|:--|
@@ -17,6 +17,7 @@
 | `dir` | QoderWork | `~/.qoderwork/skills` | `join(homedir(), ".qoderwork", "skills")`；不读 `.agents` |
 | `dir` | Antigravity | `~/.gemini/config/skills` | 原生 `language_server`：`~/.gemini/config/skills/<name>/`；`.agents` 仅 workspace 级 |
 | `entries` | WorkBuddy | `~/.workbuddy/skills` | `.skill-list-cache.json` 397 条 `filePath` 全在此目录，无 `.agents` 来源 |
+| `entries` | QwenWork | `~/.qwenworkcn/skills` | `skills.list` 日志确认扫描此目录；`isDirEntry()` 跟随目录软链（见 §8） |
 
 ## 2. 由共享根覆盖的客户端（不单独挂载，仅登记）
 
@@ -48,8 +49,9 @@
 
 ## 4. 有意不挂载
 
-- **Qwen / 千问**：用户级没有技能根。App 自管 `…/Qianwen/qwen-agent/<instance>/skills`（云端清单 `.cloud-skills.json`），
+- **Qwen / 千问（旧桌面版）**：用户级没有技能根。App 自管 `…/Qianwen/qwen-agent/<instance>/skills`（云端清单 `.cloud-skills.json`），
   另有项目级 `<cwd>/.qwen-agent/skills` 与 `<cwd>/skills`。要加技能只能放进项目目录或走云端。
+  注意：这与 2026-12-23 新增的 QwenWorkCN（`~/.qwenworkcn`）是两个产品，后者已挂载，见 §8。
 - **Gemini.app**：无默认技能目录，只认用户在设置里选的文件夹与内置插件。
 - **客户端内部目录**：`~/.codex/vendor_imports/skills`、`~/.vscode/extensions/**/skills` 等，属客户端自管。
 
@@ -77,3 +79,26 @@
 
 客户端升级可能改变扫描根。复核方法：在其 bundle/二进制里搜 `SKILL.md`/`skills` 的**路径拼接**，
 只接受「代码里真的 join 出这个目录」的证据；确认后改 `scripts/link_all_agents.py` 并更新本文件。
+
+## 8. QwenWorkCN 2.8.1（2026-12-23 补充）
+
+- **路径**：`~/.qwenworkcn/skills`，`entries` 模式（目录内已有内置技能、17 个 `dingtalk-*` 技能及
+  `.dws-skill-state.json`、`.temp`，不能整目录挂载）。
+- **扫描证据**：
+  - 运行日志 `~/Library/Application Support/QwenWorkCN/logs/202612221213/main.log`：
+    `skills.list completed {"scanned":33,"afterProfileFilter":30,"final":30,"dir":"/Users/yuchenxu/.qwenworkcn/skills"}`。
+  - `app.asar` 的 `out/main/main.js`：`getManagedSkillsDir()` 返回 `getQoderworkPath("skills")`；
+    `isDirEntry()` 对 `Dirent.isSymbolicLink()` 走 `fs.stat` 跟随，故逐条目目录软链会被扫描。
+  - 登录后技能 watcher 有两个根：托管目录与身份目录 `~/.qwenworkcn/v2/1/identities/<hash>/skills`（空）；
+    `scanUserSkills()` 合并两者，同名时身份目录优先。
+  - 项目级根另有 `<project>/.qoder/skills`；不扫描 `~/.agents/skills`（底层 CLI 的
+    `loadSkillsFromAgentsDirectory` 在 SDK 模式默认关闭）。
+- **运行时**：个人身份模式会把用户技能（含软链目录）按 `dereference: true` 复制进
+  `~/.qwenworkcn/cache/identity-plugin-runtime/base-skills/<hash>`，再作为插件技能供 qoder-cli/opencode 读取；
+  目录签名 `treeSignature` 跟随软链并取目标文件 stat，仓库内容变更可刷新缓存。
+- **注意**：
+  - 不要从 QwenWork 的 UI 对这些技能点禁用/编辑：`disableSkill` 会 `readFile` 后把 `disabled: true`
+    写回 `~/.qwenworkcn/skills/<name>/SKILL.md`，`fs.writeFile` 会穿过软链改到本仓源文件。
+  - 本仓技能缺 `name_zh`、`description_zh`、`argument-hint` 与 `.skill-metadata.yaml`，QwenWork 界面
+    回退显示英文且没有推荐问法卡片，但不影响加载与调用。
+  - 技能名与已装/内置技能无冲突；仅 `deep-research` 与未安装的市场技能同名，若从市场安装会冲突。

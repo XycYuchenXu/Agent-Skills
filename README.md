@@ -93,22 +93,23 @@ flowchart LR
     S -->|rebuild| A
     S -->|rebuild| I
     A -->|"dir × 5"| D1["共享根 · Claude Code<br/>Qoder IDE · QoderWork · Antigravity"]
-    A -->|"entries × 1"| D2["WorkBuddy"]
+    A -->|"entries × 2"| D2["WorkBuddy · QwenWork"]
 ```
 
 `categories/`（领域技能）与 `meta/`（独立元技能）是手写源；`all_skills/` 是生成物，客户端只需把自己的 skills 目录指向它。
 
 ## <a id="mounts"></a>🔌 挂载覆盖
 
-`scripts/link_all_agents.py` 是唯一的挂载实现，**6 个挂载点**，两种模式：
+`scripts/link_all_agents.py` 是唯一的挂载实现，**7 个挂载点**，两种模式：
 
 | 模式 | 做法 | 用在 |
 |---|---|---|
 | `dir` | 把 `<root>` 整体软链到 `all_skills/` | 目标目录尚不存在且允许整目录挂载 |
-| `entries` | 在 `<root>` 内逐技能建软链，目录里其余文件原样保留 | WorkBuddy 或已有的实体目录 |
+| `entries` | 在 `<root>` 内逐技能建软链，目录里其余文件原样保留 | WorkBuddy、QwenWork 或已有的实体目录 |
 
 > [!NOTE]
-> `entries` 不是可选项：WorkBuddy 会往 `~/.workbuddy/skills/` 写 `.*_migration.json`，Kimi 桌面版在
+> `entries` 不是可选项：WorkBuddy 会往 `~/.workbuddy/skills/` 写 `.*_migration.json`，QwenWork 在
+> `~/.qwenworkcn/skills/` 存放内置技能与 `.dws-skill-state.json`，Kimi 桌面版在
 > `daimon-share/daimon/skills/` 放 15 个内置技能，Kimi Code 在 `~/.kimi-code/skills/.system/` 保留系统技能。
 > 整目录软链会把这些状态挤进 `all_skills/` 污染共享池。
 
@@ -116,9 +117,10 @@ flowchart LR
 > 每个挂载点都要能在客户端自身代码里找到扫描证据，逐项核查记录见 [docs/MOUNTS.md](docs/MOUNTS.md)。
 > 2026-12-10 复核后从 30 个收敛到 6 个：删掉了 18 个「按命名推测、代码里根本不存在」的路径，
 > 以及 6 个「客户端自己就读共享根、重复挂载」的目录（Codex / DSH / Kimi / CodeBuddy）。
+> 2026-12-23 新增 QwenWork（`~/.qwenworkcn/skills`，逐条目软链），共 7 个。
 
 <details>
-<summary><b>全部 6 个挂载点 + 由共享根覆盖的客户端</b>（点击展开）</summary>
+<summary><b>全部 7 个挂载点 + 由共享根覆盖的客户端</b>（点击展开）</summary>
 
 | 模式 | 客户端 | 路径 | 扫描证据 |
 |---|:--|:--|:--|
@@ -128,6 +130,7 @@ flowchart LR
 | `dir` | QoderWork | `~/.qoderwork/skills` | `join(homedir(), ".qoderwork", "skills")` |
 | `dir` | Antigravity | `~/.gemini/config/skills` | `language_server`: `~/.gemini/config/skills/<name>/` |
 | `entries` | WorkBuddy | `~/.workbuddy/skills` | `.skill-list-cache.json` 397 条记录全在此 |
+| `entries` | QwenWork | `~/.qwenworkcn/skills` | `skills.list` 日志确认扫描此目录；`isDirEntry()` 跟随目录软链 |
 
 **不单独挂载**（它们自己就读共享根，重复挂会让同一技能出现两份）：
 
