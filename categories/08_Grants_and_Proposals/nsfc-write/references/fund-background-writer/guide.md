@@ -72,6 +72,8 @@
 - 确保问题-方案一一对应
 - 向用户展示大纲，确认后进入撰写
 
+> **青年 C / 短篇幅分支**：若模板未固定 1.1、1.2，可按“连贯三拍”组织（方向与前期进展 → 1–2 个具体卡点 → 所以必须解决 XXX），政策/统计数据仅在支撑处出现；A–F 六段仍为面上/重点及目标导向类默认。具体写法见 `nsfc-write/references/project-sections.md` §1 与本指南 `references/boastful_expression_guidelines.md` 的空泛缺口条。
+
 ### Step 6：撰写完整立项依据
 
 严格遵循 `writing_style_guide.md` 的风格规范：
