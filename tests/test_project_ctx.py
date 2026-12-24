@@ -1,6 +1,7 @@
 """Test project_ctx.py only inside disposable directories."""
 import json
 import os
+from datetime import date, timedelta
 from pathlib import Path
 import subprocess
 import sys
@@ -299,6 +300,75 @@ class ProjectContext(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
             self.assertFalse((root / '.ai/state/background').exists())
             self.assertNotIn('background', (root / 'AGENTS.md').read_text(encoding='utf-8'))
+
+    def test_log_retention_rules(self):
+        today = date(2026, 12, 24)
+        preamble = '# 决策\n\n（只追加。）\n\n'
+
+        def make(date_text, label, pin=False):
+            mark = ' [长期]' if pin else ''
+            return '## %s%s %s\n\nbody %s\n\n' % (date_text, mark, label, label)
+
+        old = preamble + ''.join(
+            make((date(2026, 11, 1) + timedelta(days=i)).isoformat(), str(i), pin=(i == 0))
+            for i in range(12))
+        new, info = project_ctx.compact_log(old, today=today)
+        self.assertEqual(info, {'total': 12, 'kept': 11, 'removed': 1})
+        self.assertIn('body 0', new)
+        self.assertNotIn('body 1\n', new)
+        self.assertIn('body 11', new)
+        self.assertTrue(new.startswith(preamble))
+
+        week = preamble + ''.join(
+            make((today - timedelta(days=i % 7)).isoformat(), 'w%d' % i)
+            for i in range(12))
+        new, info = project_ctx.compact_log(week, today=today)
+        self.assertEqual(info, {'total': 12, 'kept': 12, 'removed': 0})
+
+        burst = preamble + ''.join(make(today.isoformat(), 'b%d' % i, pin=(i == 0))
+                                   for i in range(60))
+        new, info = project_ctx.compact_log(burst, today=today)
+        self.assertEqual(info['kept'], 50)
+        self.assertIn('body b0', new)
+        self.assertNotIn('body b1\n', new)
+        self.assertIn('body b59', new)
+
+        plain = ('# 决策\n\n2026-12-23 · old plain\n\n## 2026-12-24 [长期] pinned\n\n'
+                 '## Undated legacy\n\nkeep me\n')
+        entries = project_ctx.split_log_entries(plain)[1]
+        self.assertEqual(len(entries), 3)
+        self.assertEqual(entries[0]['date'], date(2026, 12, 23))
+        self.assertTrue(entries[1]['pinned'])
+        self.assertIsNone(entries[2]['date'])
+
+    def test_prune_command_compacts_active_unit_logs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / '.git').mkdir()
+            write(root / 'README.md', '# Workspace\n')
+            write(root / 'proj/README.md', '# Project\n')
+            write(root / 'proj/notes/a.md', 'a\n')
+            p = run('ensure', '--cwd', str(root))
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            today = date.today()
+            entries = ''.join(
+                '## %s%s %02d\n\nbody\n\n' % (
+                    (today - timedelta(days=30 + i)).isoformat(),
+                    ' [长期]' if i == 0 else '', i)
+                for i in range(12))
+            write(root / '.ai/state/proj/decisions.md', '# 决策\n\n' + entries)
+            p = run('prune', '--cwd', str(root / 'proj'), '--dry-run')
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            self.assertIn('would prune:', p.stdout)
+            self.assertEqual((root / '.ai/state/proj/decisions.md').read_text(encoding='utf-8'),
+                             '# 决策\n\n' + entries)
+            p = run('prune', '--cwd', str(root / 'proj'))
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            self.assertIn('pruned:', p.stdout)
+            text = (root / '.ai/state/proj/decisions.md').read_text(encoding='utf-8')
+            self.assertIn(' 00\n', text)
+            self.assertNotIn(' 01\n', text)
+            self.assertIn(' 11\n', text)
 
     def test_skip_non_project(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -61,6 +61,7 @@ python3 scripts/link_global_rules.py --dry-run
 python3 scripts/project_ctx.py ensure --cwd <项目目录> --dry-run
 python3 scripts/project_ctx.py status --cwd <项目目录>
 python3 scripts/project_ctx.py add-unit --cwd <项目目录> --path <相对路径>
+python3 scripts/project_ctx.py prune --cwd <项目目录> [--dry-run]
 
 # 对外发布前
 python3 scripts/prepublish_scan.py --check

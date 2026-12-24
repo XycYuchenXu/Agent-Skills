@@ -34,7 +34,7 @@
 
 1. 进入项目目录先运行 `project_ctx.py ensure --cwd "$PWD"`，再读当前执行 unit 的 `.ai/state/{handoff,decisions,dead_ends}.md` 与 `.ai/index.md`；
 2. 混合 `.tex` / `.md` / `R` / `.py` 项目按行号读片段，不整篇灌；
-3. 用户要求 `handoff` 或完成项目里程碑时才在授权范围内交接（覆盖当前 unit 的 `handoff.md`、追加 `decisions.md` 与 `dead_ends.md`，不覆盖其他 unit）；
+3. 用户要求 `handoff` 或完成项目里程碑时才在授权范围内交接（覆盖当前 unit 的 `handoff.md`、追加 `decisions.md` 与 `dead_ends.md`，不覆盖其他 unit），并用 `project_ctx.py prune` 按有界保留规则清理日志；
 4. 多 Agent 同目录时禁用 `git stash` / `git clean` / `git reset --hard` / `git checkout -- .`；
 5. 保留个人 TeX 约定，限制扫描范围，验收或排障时按需查看产物。
 
@@ -47,6 +47,7 @@
 - `.ai/workspace.toml` 显式列出执行 unit 的 `id`、`path`、`parent`（可选 `globs`）。路径可以是任意深度、可嵌套，不依赖 `projects/` 或目录命名；当前 unit 按最长路径匹配。
 - 程序级与方向级 unit 各自有独立 state；跨共享目录的任务归父／程序级 unit。未登记的 unit 用 `add-unit --path <相对路径>` 懒登记。
 - 旧状态/handoff 迁移与目录重构协调：由 `ensure` 幂等处理（并入后删除旧文件，不留副本/软链；重构后平移、归档或登记 unit 并更新路由表）；操作细节与触发条件见 [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md)。
+- 日志保留：`decisions.md` / `dead_ends.md` 在交接时用 `prune` 清理，保留最近 7 天与最近 10 条中较多者（`[长期]` 与无日期条目始终保留，非长期项上限 50 条）；细则见 [PROJECT-CONTEXT.md](PROJECT-CONTEXT.md)。
 
 项目推进时，主 Agent 即使只收到“继续推进项目”，也会根据主稿和待决问题判断是否调用 [开发评审](../categories/03_Review_and_Rebuttal/academic-paper-reviewer/references/development-review.md)。例如，正在决定要不要扩大模拟研究时，主稿的关键假设可能值得独立质疑。只修公式编号时跳过。全局协议只负责触发，评审方法与意见取舍由技能维护。
 

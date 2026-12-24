@@ -45,12 +45,23 @@ unit 按工作区根下的最长路径匹配，路径任意深度、可嵌套；
 - 直接编辑 `.ai/workspace.toml` 修正 `path` / `parent` / `globs`，或运行 `add-unit --path <相对路径> --parent <父 unit>`；
 - 想手工合并/恢复归档 state 时操作 `.ai/state/_archived/` 后重跑 `ensure`。
 
-## 4. 常用命令
+## 4. decisions / dead_ends 保留与清理
+
+`handoff.md` 每次覆盖为当前状态；`decisions.md` 与 `dead_ends.md` 采用有界追加：
+
+- 每条记录以 `## YYYY-MM-DD ...` 开头（兼容旧版 `# YYYY-MM-DD` 与单独的 `YYYY-MM-DD` 起始行）；无日期条目始终保留，不参与自动删除。
+- 仍长期有效的条目在标题标记 `[长期]`，清理时无条件保留。
+- 清理规则：保留“含今天在内最近 7 个自然日内的全部记录”和“最近 10 条记录”中数量较多的那一组；非长期保留项最多 50 条，超出时保留最新的，仍保留所有 `[长期]` 与无日期条目。
+- 清理只在交接时执行：`python3 ~/.agents/bin/project_ctx.py prune --cwd "$PWD"`（默认作用于当前 unit 的 `decisions.md` 与 `dead_ends.md`；支持 `--dry-run` / `--json`）。`ensure` 与只读操作不自动删除。
+- 被清理的旧记录不会进入 git 历史。清理前若旧决策仍有效，应将其并入最新记录或 `handoff.md`，或给条目标 `[长期]`。
+
+## 5. 常用命令
 
 ```bash
 python3 ~/.agents/bin/project_ctx.py ensure --cwd "$PWD" [--dry-run] [--json]
 python3 ~/.agents/bin/project_ctx.py status --cwd "$PWD" [--json]
 python3 ~/.agents/bin/project_ctx.py add-unit --cwd <根> --path <相对路径> [--id ID] [--parent ID] [--glob PATTERN ...]
+python3 ~/.agents/bin/project_ctx.py prune --cwd "$PWD" [--dry-run] [--json]
 ```
 
 `ensure` 不覆盖已有 `AGENTS.md`、`CLAUDE.md` 和已有实质 state 文件（仅迁移/补骨架）；`--dry-run` 只列出计划动作。

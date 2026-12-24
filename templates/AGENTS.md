@@ -37,8 +37,9 @@
 用户要求 `handoff` 或项目成果达到里程碑时，在授权范围内写回当前 unit 的 `.ai/state/`。只读巡检、临时输出和仅限项目外的计划不触发交接。
 
 - **覆盖** `.ai/state/<unit>/handoff.md`（< 40 行）：当前目标 / 改动的文件 / 跑过的检查 / 未决问题 / 下一步。
-- **追加** `.ai/state/<unit>/decisions.md`：定下来的写法与理由；被推翻的旧决定标 `superseded`。跨 unit／共享资产的结论追加到父级 unit。
-- **追加** `.ai/state/<unit>/dead_ends.md`：失败的尝试与原因，避免下一个 Agent 重试。
+- **追加** `.ai/state/<unit>/decisions.md`：每条以 `## YYYY-MM-DD ...` 开头，写清定下来的写法与理由；被推翻的旧决定标 `superseded`。跨 unit／共享资产的结论追加到父级 unit；仍长期有效的标题加 `[长期]`。
+- **追加** `.ai/state/<unit>/dead_ends.md`：同上日期格式，记录失败的尝试与原因，避免下一个 Agent 重试。
+- **清理** 交接时运行 `python3 ~/.agents/bin/project_ctx.py prune --cwd "$PWD"`：保留最近 7 天全部记录与最近 10 条中较多者，`[长期]` 和无日期条目始终保留；非长期项最多 50 条。清理前把仍有效的旧结论并入 handoff 或标 `[长期]`。
 
 其余时机不要往 `.ai/` 写东西；不得覆盖其他 unit 的状态。
 

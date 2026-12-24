@@ -12,10 +12,12 @@ Usage:
   python3 project_ctx.py status [--cwd PATH] [--json]
   python3 project_ctx.py add-unit --path REL [--id ID] [--parent ID]
                                  [--glob PATTERN ...] [--cwd PATH] [--dry-run]
+  python3 project_ctx.py prune [--cwd PATH] [--dry-run] [--json]
 
 Only Python 3.9 standard library is used.
 """
 import argparse
+from datetime import date, timedelta
 import fcntl
 import fnmatch
 import json
@@ -430,6 +432,78 @@ def print_line(*parts):
     print(' '.join(str(p) for p in parts))
 
 
+LOG_DATE_RE = re.compile(r'^(?:#{1,2}\s+)?(\d{4}-\d{2}-\d{2})')
+
+
+def _is_log_entry_start(line):
+    stripped = line.strip()
+    if stripped.startswith('## '):
+        return True
+    if stripped.startswith('# ') and LOG_DATE_RE.match(stripped):
+        return True
+    return bool(re.match(r'^\d{4}-\d{2}-\d{2}(?=$|\s|[^\w])', stripped))
+
+
+def _log_entry_date(first_line):
+    match = LOG_DATE_RE.match(first_line.strip())
+    if not match:
+        return None
+    try:
+        return date.fromisoformat(match.group(1))
+    except ValueError:
+        return None
+
+
+def split_log_entries(text):
+    lines = text.splitlines(keepends=True)
+    starts = []
+    in_fence = False
+    for index, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped.startswith(('```', '~~~')):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if _is_log_entry_start(line):
+            starts.append(index)
+    if not starts:
+        return text, []
+    preamble = ''.join(lines[:starts[0]])
+    entries = []
+    for pos, start in enumerate(starts):
+        end = starts[pos + 1] if pos + 1 < len(starts) else len(lines)
+        first = lines[start].strip()
+        entries.append({
+            'text': ''.join(lines[start:end]),
+            'date': _log_entry_date(first),
+            'pinned': '[长期]' in first,
+        })
+    return preamble, entries
+
+
+def compact_log(text, today=None, days=7, keep_entries=10, max_entries=50):
+    preamble, entries = split_log_entries(text)
+    if not entries:
+        return text, {'total': 0, 'kept': 0, 'removed': 0}
+    today = today or date.today()
+    cutoff = today - timedelta(days=max(days - 1, 0))
+    protected = {i for i, entry in enumerate(entries)
+                 if entry['pinned'] or entry['date'] is None}
+    recent = {i for i, entry in enumerate(entries)
+              if entry['date'] is not None and entry['date'] >= cutoff}
+    latest = set(range(max(0, len(entries) - keep_entries), len(entries)))
+    keep = protected | recent | latest
+    if len(keep) > max_entries:
+        allowed = max(0, max_entries - len(protected))
+        optional = sorted(i for i in keep if i not in protected)
+        keep = protected | set(optional[-allowed:] if allowed else [])
+    new_text = preamble + ''.join(entries[i]['text']
+                                  for i in range(len(entries)) if i in keep)
+    return new_text, {'total': len(entries), 'kept': len(keep),
+                      'removed': len(entries) - len(keep)}
+
+
 def is_state_stub(text):
     return len(text) < 400 and ('（尚无交接记录' in text or '（只追加' in text)
 
@@ -820,6 +894,43 @@ def cmd_add_unit(args):
     return 0
 
 
+def cmd_prune(args):
+    start = Path(args.cwd).resolve()
+    root, reason = find_workspace_root(start)
+    if root is None:
+        print_line('skip:', reason)
+        return 0
+    manifest = read_manifest(root)
+    if manifest is None:
+        print_line('error: workspace is not initialized; run ensure first')
+        return 1
+    unit = resolve_unit(manifest, root, start)
+    results = {}
+    for name in ('decisions.md', 'dead_ends.md'):
+        path = state_dir(root, unit['id']) / name
+        if not path.is_file():
+            continue
+        old = path.read_text(encoding='utf-8')
+        new, info = compact_log(old, days=args.days, keep_entries=args.keep,
+                                max_entries=args.max)
+        changed = new != old
+        if changed and not args.dry_run:
+            path.write_text(new, encoding='utf-8')
+        results[name] = dict(info, changed=changed, path=str(path))
+        if not args.json:
+            action = ('would prune' if args.dry_run else 'pruned') if changed else 'unchanged'
+            print_line('%s: %s (kept %d/%d, removed %d)' % (
+                action, path, info['kept'], info['total'], info['removed']))
+    if args.json:
+        print(json.dumps({
+            'workspace_root': str(root),
+            'unit': unit['id'],
+            'dry_run': args.dry_run,
+            'results': results,
+        }, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -845,6 +956,15 @@ def main(argv=None):
     p.add_argument('--glob', action='append', default=[])
     p.add_argument('--dry-run', action='store_true')
     p.set_defaults(func=cmd_add_unit)
+
+    p = sub.add_parser('prune', help='compact decisions/dead_ends logs for active unit')
+    p.add_argument('--cwd', default=os.getcwd())
+    p.add_argument('--dry-run', action='store_true')
+    p.add_argument('--json', action='store_true')
+    p.add_argument('--days', type=int, default=7)
+    p.add_argument('--keep', type=int, default=10)
+    p.add_argument('--max', type=int, default=50)
+    p.set_defaults(func=cmd_prune)
 
     args = parser.parse_args(argv)
     return args.func(args)
