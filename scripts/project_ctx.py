@@ -130,6 +130,9 @@ def dump_manifest(data):
     lines = ['version = %d' % data.get('version', 1), '', '[workspace]']
     workspace = data.get('workspace') or {}
     lines.append('name = %s' % q(workspace.get('name', '')))
+    ignores = workspace.get('ignore') or []
+    if ignores:
+        lines.append('ignore = [%s]' % ', '.join(q(g) for g in ignores))
     lines.append('')
     for unit in sorted(data.get('units', []), key=lambda u: (u.get('path', ''), u.get('id', ''))):
         lines.append('[[units]]')
@@ -284,7 +287,8 @@ def find_workspace_root(start):
     return None, 'no project marker'
 
 
-def detect_unit_paths(root, max_depth=2):
+def detect_unit_paths(root, max_depth=2, ignore=None):
+    ignores = list(ignore or [])
     found = []
     stack = [(root, 0)]
     while stack:
@@ -300,14 +304,16 @@ def detect_unit_paths(root, max_depth=2):
             rel = entry.relative_to(root)
             if len(rel.parts) > max_depth:
                 continue
+            if any(match_pattern(rel.as_posix(), item) >= 0 for item in ignores):
+                continue
             if looks_like_unit(entry):
                 found.append(rel.as_posix())
             stack.append((entry, depth + 1))
     return sorted(set(found))
 
 
-def build_manifest(root):
-    paths = detect_unit_paths(root)
+def build_manifest(root, ignore=None):
+    paths = detect_unit_paths(root, ignore=ignore)
     used = {WORKSPACE_UNIT}
     units = []
     path_to_id = {}
@@ -595,7 +601,8 @@ class Engine:
                 doc.unlink()
 
     def reconcile_manifest(self, manifest):
-        detected = detect_unit_paths(self.root)
+        ignores = (manifest.get('workspace') or {}).get('ignore') or []
+        detected = detect_unit_paths(self.root, ignore=ignores)
         units = list(manifest.get('units', []))
         claimed = {u['path'] for u in units}
         changed = False

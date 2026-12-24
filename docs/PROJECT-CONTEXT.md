@@ -8,7 +8,7 @@
 
 - `AGENTS.md` — 根指令 + 受管路由表（`<!-- project_ctx:managed:begin -->` 块）；已有自定义 `AGENTS.md` 原样保留，只替换受管块。
 - `CLAUDE.md -> AGENTS.md` — 相对软链；已存在的 `CLAUDE.md` 不覆盖。
-- `.ai/workspace.toml` — 显式 unit 表：`id`、`path`、`parent`，可选 `globs`。
+- `.ai/workspace.toml` — 显式 unit 表：`id`、`path`、`parent`，可选 `globs`；`[workspace]` 可用 `ignore = [...]` 排除不是执行单元的目录。
 - `.ai/state/<id>/{handoff,decisions,dead_ends}.md`；`_workspace` 为工作区级 state。
 
 unit 按工作区根下的最长路径匹配，路径任意深度、可嵌套；支持 `projects/foo`、`relation-induced-geometry/foo` 等任意布局。若上层工作区 manifest 明确把当前目录列为 unit，则从嵌套目录/嵌套 git 仓库进入时仍解析到上层工作区（避免嵌套 `.ai` 抢根）。旧项目遗留 `.ai/state/{handoff,decisions,dead_ends}.md` 会按 `ensure` 迁移并清理。
@@ -35,9 +35,10 @@ unit 按工作区根下的最长路径匹配，路径任意深度、可嵌套；
 
 1. **平移**：manifest 中路径不存在，但检测到唯一一个未认领、同名（basename 相同）的新目录 → 更新该 unit 的 `path`，state 跟随 unit id 不动。
 2. **归档**：路径消失且无唯一同名候选 → 该 unit 的 state 目录移动到 `.ai/state/_archived/<id>`（重名加 `-2` 等序号），并从 manifest 移除。
-3. **新增**：检测到未登记、且看起来像 unit 的目录（含 `.git` / `.ai`，或 README + 约定信号/代码文件）→ 自动登记，id 取目录名（冲突则加路径 slug），初始 parent 为 `_workspace`。
-4. **父级与路由**：按最长路径前缀重算 `parent`；根 `AGENTS.md` 受管块同步更新。
-5. **嵌套 git 仓库**：仅把顶层目录作为工作区并用 manifest 登记嵌套仓库为 unit 时，不移动/不修改其 `.git`；嵌套目录中的旧 `.ai` 状态会迁入外层 state，旧空目录清理；嵌套仓库原本的未提交变更不由 `ensure` 处理。
+3. **新增**：检测到未登记、且看起来像 unit 的目录（含 `.git` / `.ai`，或 README + 约定信号/代码文件）→ 自动登记，id 取目录名（冲突则加路径 slug），初始 parent 为 `_workspace`。匹配 `[workspace].ignore` 的目录及其子树不会登记。
+4. **非 unit 排除**：背景资料、参考实现、教学材料、归档、只读材料或子组件目录不要当 unit；把相对路径加入 `[workspace].ignore`（如 `ignore = ["background", "slides", "simulations"]`），同时从 `units` 和 `.ai/state/` 删除即可，后续 `ensure` 不会重建。
+5. **父级与路由**：按最长路径前缀重算 `parent`；根 `AGENTS.md` 受管块同步更新。
+6. **嵌套 git 仓库**：仅把顶层目录作为工作区并用 manifest 登记嵌套仓库为 unit 时，不移动/不修改其 `.git`；嵌套目录中的旧 `.ai` 状态会迁入外层 state，旧空目录清理；嵌套仓库原本的未提交变更不由 `ensure` 处理。
 
 自动检测只到工作区下两层（`max_depth=2`）且排除常见非 unit 目录名。若自动判断不符：
 

@@ -277,6 +277,29 @@ class ProjectContext(unittest.TestCase):
             self.assertEqual(Path(data['workspace_root']), root)
             self.assertEqual(data['active_unit'], 'nested-repo')
 
+    def test_manifest_ignore_prevents_bogus_units(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / '.git').mkdir()
+            write(root / 'README.md', '# Workspace\n')
+            write(root / 'alpha/README.md', '# Alpha\n')
+            write(root / 'alpha/notes/a.md', 'a\n')
+            write(root / 'background/README.md', '# Reference\n')
+            write(root / 'background/scripts/run.R', 'x <- 1\n')
+            manifest = project_ctx.build_manifest(root)
+            self.assertEqual({u['id'] for u in manifest['units']}, {'alpha', 'background'})
+            manifest['units'] = [u for u in manifest['units'] if u['id'] != 'background']
+            manifest['workspace']['ignore'] = ['background']
+            write(root / '.ai/workspace.toml', project_ctx.dump_manifest(manifest))
+            p = run('ensure', '--cwd', str(root))
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            self.assertTrue((root / '.ai/state/alpha/handoff.md').is_file())
+            self.assertFalse((root / '.ai/state/background').exists())
+            p = run('ensure', '--cwd', str(root))
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            self.assertFalse((root / '.ai/state/background').exists())
+            self.assertNotIn('background', (root / 'AGENTS.md').read_text(encoding='utf-8'))
+
     def test_skip_non_project(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = run('ensure', '--cwd', tmp)
