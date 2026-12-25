@@ -495,7 +495,7 @@ def compact_log(text, today=None, days=7, keep_entries=10, max_entries=50):
     latest = set(range(max(0, len(entries) - keep_entries), len(entries)))
     keep = protected | recent | latest
     if len(keep) > max_entries:
-        allowed = max(0, max_entries - len(protected))
+        allowed = max(0, max_entries)
         optional = sorted(i for i in keep if i not in protected)
         keep = protected | set(optional[-allowed:] if allowed else [])
     new_text = preamble + ''.join(entries[i]['text']

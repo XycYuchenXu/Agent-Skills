@@ -328,10 +328,18 @@ class ProjectContext(unittest.TestCase):
         burst = preamble + ''.join(make(today.isoformat(), 'b%d' % i, pin=(i == 0))
                                    for i in range(60))
         new, info = project_ctx.compact_log(burst, today=today)
-        self.assertEqual(info['kept'], 50)
+        self.assertEqual(info['kept'], 51)
         self.assertIn('body b0', new)
         self.assertNotIn('body b1\n', new)
         self.assertIn('body b59', new)
+
+        pinned_and_new = preamble + ''.join(
+            make((date(2026, 11, 1) + timedelta(days=i)).isoformat(), 'p%d' % i, pin=True)
+            for i in range(50)) + ''.join(
+            make(today.isoformat(), 'n%d' % i) for i in range(10))
+        new, info = project_ctx.compact_log(pinned_and_new, today=today)
+        self.assertEqual(info, {'total': 60, 'kept': 60, 'removed': 0})
+        self.assertIn('body n9', new)
 
         plain = ('# 决策\n\n2026-12-23 · old plain\n\n## 2026-12-24 [长期] pinned\n\n'
                  '## Undated legacy\n\nkeep me\n')
